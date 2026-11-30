@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-23",
-  "checked": 837,
+  "date": "2026-11-30",
+  "checked": 847,
   "counts": {
-    "ok": 737,
-    "gone": 3,
+    "ok": 744,
+    "gone": 6,
     "parked": 0,
     "taken": 1,
     "elsewhere": 4,
-    "blocked": 69,
-    "down": 23
+    "blocked": 74,
+    "down": 18
   },
   "problems": [
     {
@@ -53,12 +53,6 @@
       "finalUrl": "http://www.pmarinc.org",
       "error": "robots.txt asks us not to",
       "places": [
-        {
-          "kind": "listing",
-          "id": "pibbles-and-more-animal-rescue",
-          "name": "Pibbles & More Animal Rescue (PMAR)",
-          "field": "website"
-        },
         {
           "kind": "guide",
           "id": "breed-specific-dog-rescue",
@@ -564,6 +558,20 @@
       ]
     },
     {
+      "url": "https://www.bowwowbuddies.com",
+      "verdict": "blocked",
+      "status": 403,
+      "finalUrl": "https://www.bowwowbuddies.com/",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "bow-wow-buddies-foundation",
+          "name": "Bow Wow Buddies Foundation",
+          "field": "website"
+        }
+      ]
+    },
+    {
       "url": "https://www.dacvb.org",
       "verdict": "blocked",
       "status": 403,
@@ -978,6 +986,20 @@
       ]
     },
     {
+      "url": "https://www.metlifepetinsurance.com",
+      "verdict": "blocked",
+      "status": 403,
+      "finalUrl": "https://www.metlifepetinsurance.com/",
+      "places": [
+        {
+          "kind": "guide",
+          "id": "help-paying-for-care",
+          "name": "Help paying for veterinary care",
+          "field": "guide text"
+        }
+      ]
+    },
+    {
       "url": "https://www.nycourts.gov/courthelp/safety/orderOfProtection.shtml",
       "verdict": "blocked",
       "status": 403,
@@ -1142,6 +1164,36 @@
       ]
     },
     {
+      "url": "https://www.pmarinc.org",
+      "verdict": "blocked",
+      "status": 0,
+      "finalUrl": "https://www.pmarinc.org",
+      "error": "robots.txt asks us not to",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "pibbles-and-more-animal-rescue",
+          "name": "Pibbles & More Animal Rescue (PMAR)",
+          "field": "website"
+        }
+      ]
+    },
+    {
+      "url": "https://www.pmarinc.org/contact-us/",
+      "verdict": "blocked",
+      "status": 0,
+      "finalUrl": "https://www.pmarinc.org/contact-us/",
+      "error": "robots.txt asks us not to",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "pibbles-and-more-animal-rescue",
+          "name": "Pibbles & More Animal Rescue (PMAR)",
+          "field": "Contact form"
+        }
+      ]
+    },
+    {
       "url": "https://www.strayfromtheheart.org",
       "verdict": "blocked",
       "status": 0,
@@ -1171,37 +1223,36 @@
       ]
     },
     {
-      "url": "http://unitedyorkierescue.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "http://unitedyorkierescue.org",
-      "error": "fetch failed (EAI_AGAIN)",
+      "url": "https://www.vftafoundation.org",
+      "verdict": "blocked",
+      "status": 403,
+      "finalUrl": "https://www.vftafoundation.org/",
       "places": [
         {
           "kind": "listing",
-          "id": "united-yorkie-rescue",
-          "name": "United Yorkie Rescue",
+          "id": "voice-for-the-animals-foundation",
+          "name": "Voice for the Animals Foundation",
+          "field": "website"
+        }
+      ]
+    },
+    {
+      "url": "http://whippet-rescue.org",
+      "verdict": "down",
+      "status": 0,
+      "finalUrl": "http://whippet-rescue.org",
+      "error": "timed out after 15000ms",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "wrap-whippet-rescue-and-placement",
+          "name": "WRAP - Whippet Rescue and Placement",
           "field": "website"
         },
         {
           "kind": "guide",
           "id": "breed-specific-dog-rescue",
           "name": "Breed-specific dog rescue",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://browndogfoundation.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://browndogfoundation.org",
-      "error": "fetch failed (ECONNRESET)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "help-paying-for-care",
-          "name": "Help paying for veterinary care",
           "field": "guide text"
         }
       ]
@@ -1252,6 +1303,42 @@
           "kind": "guide",
           "id": "lost-and-found-cat",
           "name": "Lost or found a cat",
+          "field": "guide text"
+        }
+      ]
+    },
+    {
+      "url": "https://friendsandvetshelpingpets.org",
+      "verdict": "down",
+      "status": 0,
+      "finalUrl": "https://friendsandvetshelpingpets.org",
+      "error": "fetch failed (ERR_TLS_CERT_ALTNAME_INVALID)",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "friends-and-vets-helping-pets",
+          "name": "Friends & Vets Helping Pets",
+          "field": "website"
+        }
+      ]
+    },
+    {
+      "url": "https://greyhoundrescuerehab.org",
+      "verdict": "down",
+      "status": 0,
+      "finalUrl": "https://greyhoundrescuerehab.org",
+      "error": "fetch failed (UND_ERR_SOCKET)",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "greyhound-rescue-and-rehabilitation",
+          "name": "Greyhound Rescue and Rehabilitation",
+          "field": "website"
+        },
+        {
+          "kind": "guide",
+          "id": "breed-specific-dog-rescue",
+          "name": "Breed-specific dog rescue",
           "field": "guide text"
         }
       ]
@@ -1326,22 +1413,21 @@
       ]
     },
     {
-      "url": "https://peacelovepoms.rescuegroups.org",
+      "url": "https://taviandfriends.org",
       "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://peacelovepoms.rescuegroups.org",
-      "error": "fetch failed (ECONNRESET)",
+      "status": 500,
+      "finalUrl": "https://taviandfriends.org/",
       "places": [
         {
           "kind": "listing",
-          "id": "peace-love-and-poms-rescue",
-          "name": "Peace Love and Poms Rescue",
+          "id": "tavi-and-friends",
+          "name": "Tavi & Friends",
           "field": "website"
         },
         {
           "kind": "guide",
-          "id": "breed-specific-dog-rescue",
-          "name": "Breed-specific dog rescue",
+          "id": "cats-with-special-needs",
+          "name": "Cats needing specialist help",
           "field": "guide text"
         }
       ]
@@ -1358,27 +1444,6 @@
           "id": "the-toby-project",
           "name": "The Toby Project (Brooklyn feral coordinator)",
           "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.basenjirescue.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.basenjirescue.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "basenji-rescue-and-transport",
-          "name": "Basenji Rescue and Transport (BRAT)",
-          "field": "website"
-        },
-        {
-          "kind": "guide",
-          "id": "breed-specific-dog-rescue",
-          "name": "Breed-specific dog rescue",
-          "field": "guide text"
         }
       ]
     },
@@ -1413,37 +1478,17 @@
       ]
     },
     {
-      "url": "https://www.lapoflove.com/our-services/pet-loss-support",
-      "verdict": "down",
-      "status": 500,
-      "finalUrl": "https://www.lapoflove.com/our-services/pet-loss-support",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "dog-behavior-and-legal",
-          "name": "Dog behaviour, training and legal questions",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://www.malinoisrescue.org",
+      "url": "https://www.islandbirdcatdogvetgroup.com/",
       "verdict": "down",
       "status": 0,
-      "finalUrl": "https://www.malinoisrescue.org",
-      "error": "fetch failed (ECONNRESET)",
+      "finalUrl": "https://www.islandbirdcatdogvetgroup.com/",
+      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
       "places": [
         {
           "kind": "listing",
-          "id": "american-belgian-malinois-rescue",
-          "name": "American Belgian Malinois Rescue",
+          "id": "island-bird-cat-and-dog-vet-group",
+          "name": "Island Bird Cat & Dog Vet Group",
           "field": "website"
-        },
-        {
-          "kind": "guide",
-          "id": "breed-specific-dog-rescue",
-          "name": "Breed-specific dog rescue",
-          "field": "guide text"
         }
       ]
     },
@@ -1459,72 +1504,6 @@
           "id": "mighty-mutts-and-ollies-place",
           "name": "Mighty Mutts & Ollie's Place",
           "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.nycatcoal.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.nycatcoal.org",
-      "error": "fetch failed (ECONNRESET)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "nyc-cat-coalition",
-          "name": "NYC Cat Coalition (NYC Bronx Westchester Cat Coalition)",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.nymarinerescue.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.nymarinerescue.org",
-      "error": "timed out after 15000ms",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "ny-marine-mammal-and-sea-turtle-stranding-hotline",
-          "name": "NY Marine Mammal & Sea Turtle Stranding Hotline (NY Marine Rescue Center)",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.omcrescue.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.omcrescue.org",
-      "error": "fetch failed (ECONNRESET)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "cats-with-special-needs",
-          "name": "Cats needing specialist help",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://www.saveayorkierescue.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.saveayorkierescue.org",
-      "error": "fetch failed (ECONNRESET)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "save-a-yorkie-rescue",
-          "name": "Save A Yorkie Rescue",
-          "field": "website"
-        },
-        {
-          "kind": "guide",
-          "id": "breed-specific-dog-rescue",
-          "name": "Breed-specific dog rescue",
-          "field": "guide text"
         }
       ]
     },
@@ -1621,6 +1600,20 @@
       ]
     },
     {
+      "url": "https://saveapetusa.org/services",
+      "verdict": "gone",
+      "status": 404,
+      "finalUrl": "https://saveapetusa.org/services",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "save-a-pet-low-cost-veterinary-clinic",
+          "name": "Save-A-Pet Low-Cost Veterinary Clinic",
+          "field": "website"
+        }
+      ]
+    },
+    {
       "url": "https://www.animalsprotectors.org",
       "verdict": "gone",
       "status": 404,
@@ -1651,6 +1644,36 @@
           "id": "rebound-hounds",
           "name": "Rebound Hounds (Rebound Hounds Res-Q)",
           "field": "Apply"
+        }
+      ]
+    },
+    {
+      "url": "https://www.reeniesrabbitrescue.com",
+      "verdict": "gone",
+      "status": 0,
+      "finalUrl": "https://www.reeniesrabbitrescue.com",
+      "error": "fetch failed (ENOTFOUND)",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "reenies-rabbit-rescue",
+          "name": "Reenie's Rabbit Rescue",
+          "field": "website"
+        }
+      ]
+    },
+    {
+      "url": "https://www.reeniesrabbitrescue.com/contact/",
+      "verdict": "gone",
+      "status": 0,
+      "finalUrl": "https://www.reeniesrabbitrescue.com/contact/",
+      "error": "fetch failed (ENOTFOUND)",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "reenies-rabbit-rescue",
+          "name": "Reenie's Rabbit Rescue",
+          "field": "Contact form"
         }
       ]
     },

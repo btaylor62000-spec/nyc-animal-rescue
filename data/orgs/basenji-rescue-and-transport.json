@@ -39,9 +39,9 @@
   "source_files": [
     "research/NYC_Dog_Rescue_Reference.xlsx"
   ],
-  "last_checked": "2026-11-23",
-  "check_status": "unreachable",
-  "consecutive_failures": 1,
+  "last_checked": "2026-11-30",
+  "check_status": "ok",
+  "consecutive_failures": 0,
   "change_log": [],
   "privacy_hold": false,
   "community": null

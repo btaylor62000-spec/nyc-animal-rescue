@@ -50,8 +50,8 @@
   "source_files": [
     "research/NYC_Cat_Rescue_TNR_Reference.xlsx"
   ],
-  "last_checked": "2026-11-23",
-  "check_status": "manual-only",
+  "last_checked": "2026-11-30",
+  "check_status": "unchecked",
   "consecutive_failures": 0,
   "change_log": [
     {
