@@ -14,12 +14,11 @@ name: Monthly discovery
 
 on:
   schedule:
-    # The first of each month, after the weekly check has had its turn, with
-    # a second try on the 2nd in case GitHub drops the first (it queues jobs
-    # set on the hour behind everyone else's). The second stands down if the
-    # first already succeeded.
-    - cron: '23 9 1 * *'
-    - cron: '23 9 2 * *'
+    # Every two hours on the 1st to the 4th, off the hour. Two tries were not
+    # enough: on 2026-12-01 GitHub had not started the first eleven hours
+    # later. A try after a successful one stops within seconds, and the
+    # watchdog workflow starts it outright if the month still has none.
+    - cron: '41 */2 1-4 * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -48,9 +47,14 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           since=$(date -u +%Y-%m-01T00:00:00Z)
-          done=$(gh run list --repo "$REPO" --workflow monthly-discovery.yml --limit 10 --json conclusion,createdAt,databaseId \
-            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.conclusion == \"success\") | select(.createdAt >= \"$since\")] | length")
-          if [ "$done" = "0" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          runs=$(gh run list --repo "$REPO" --workflow monthly-discovery.yml --limit 60 --json conclusion,createdAt,databaseId \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.createdAt >= \"$since\")]")
+          done=$(echo "$runs" | jq '[.[] | select(.conclusion == "success")] | length')
+          failed=$(echo "$runs" | jq '[.[] | select(.conclusion == "failure")] | length')
+          echo "Since $since: $done successful, $failed failed."
+          # Two failures in a month is a pattern: stop retrying (and writing
+          # to the owner) until someone looks.
+          if [ "$done" = "0" ] && [ "$failed" -lt 2 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
   discover:
     needs: due
@@ -132,8 +136,26 @@ jobs:
             });
             const issue = existing.data.find(i => i.title === title);
 
+            // Only a month with something for a person tells the owner, by a
+            // comment that mentions them (rewriting an issue emails nobody):
+            // new candidates to decide, a source that could not be searched,
+            // or a run that failed. A quiet month sends nothing.
+            const found = Number((body.match(/Found \*\*(\d+)\*\*/) || [])[1] || 0);
+            const failed = '${{ job.status }}' !== 'success';
+            const unsearched = /could not be searched|was not searched/.test(body);
+            const needsAttention = found > 0 || failed || unsearched;
+
+            let number = issue?.number;
             if (issue) {
-              await github.rest.issues.update({ owner, repo, issue_number: issue.number, body, state: 'open' });
+              await github.rest.issues.update({ owner, repo, issue_number: number, body, state: needsAttention ? 'open' : 'closed' });
             } else {
-              await github.rest.issues.create({ owner, repo, title, body, labels: ['monthly-discovery'] });
+              number = (await github.rest.issues.create({ owner, repo, title, body, labels: ['monthly-discovery'] })).data.number;
+              if (!needsAttention) await github.rest.issues.update({ owner, repo, issue_number: number, state: 'closed' });
+            }
+            if (needsAttention) {
+              const what = failed ? 'Monthly discovery failed this month; the logs are linked from the Actions tab.'
+                : found > 0 ? `Monthly discovery found ${found} new organization${found === 1 ? '' : 's'} for you to look at.`
+                : 'Monthly discovery could not search one of its sources this month.';
+              await github.rest.issues.createComment({ owner, repo, issue_number: number,
+                body: `@${owner} ${what} Details are in this issue, above.` });
             }

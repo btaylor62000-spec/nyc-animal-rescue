@@ -24,12 +24,12 @@ on:
     # run was dropped on 2026-11-09 and started 9.5 hours late on 2026-11-16,
     # and the owner had to start it by hand. Each try below checks first
     # whether this week's check already ran, so only one does the work.
-    # Monday 07:23 and 13:23, Tuesday 07:23 and 13:23 UTC (early morning and
-    # mid-morning in New York), off the hour.
-    - cron: '23 7 * * 1'
-    - cron: '23 13 * * 1'
-    - cron: '23 7 * * 2'
-    - cron: '23 13 * * 2'
+    # Four tries were not enough either: on 2026-11-30 the first to start did
+    # so 13 hours late. Now every two hours from Monday to Wednesday (UTC),
+    # off the hour; a try after a successful one stops within seconds. The
+    # watchdog workflow starts it outright if a week still goes by without
+    # one.
+    - cron: '23 */2 * * 1-3'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -74,10 +74,15 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           monday=$(TZ=America/New_York date -d "$(TZ=America/New_York date +%F) -$(( $(TZ=America/New_York date +%u) - 1 )) days" +%F)
           since=$(date -u -d "TZ=\"America/New_York\" $monday 00:00" +%Y-%m-%dT%H:%M:%SZ)
-          done=$(gh run list --repo "$REPO" --workflow weekly-check.yml --limit 20 --json conclusion,createdAt,databaseId \
-            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.conclusion == \"success\") | select(.createdAt >= \"$since\")] | length")
-          echo "Successful runs since $since: $done"
-          if [ "$done" = "0" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          runs=$(gh run list --repo "$REPO" --workflow weekly-check.yml --limit 40 --json conclusion,createdAt,databaseId \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.createdAt >= \"$since\")]")
+          done=$(echo "$runs" | jq '[.[] | select(.conclusion == "success")] | length')
+          failed=$(echo "$runs" | jq '[.[] | select(.conclusion == "failure")] | length')
+          echo "Since $since: $done successful, $failed failed."
+          # With a try every two hours, a check that fails for a real reason
+          # (the safety valve) would run, and write to the owner, all week.
+          # Two failures in one week is a pattern, not bad luck: stop there.
+          if [ "$done" = "0" ] && [ "$failed" -lt 2 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
   check:
     needs: due
@@ -287,7 +292,7 @@ jobs:
 
             if (!issue) {
               if (needsAttention) {
-                await github.rest.issues.create({ owner, repo, title, body, labels: ['weekly-check'] });
+                await github.rest.issues.create({ owner, repo, title, body: `@${owner} the weekly check needs a person.\n\n${body}`, labels: ['weekly-check'] });
               }
               return;
             }
@@ -296,6 +301,19 @@ jobs:
               owner, repo, issue_number: issue.number, body,
               state: needsAttention ? 'open' : 'closed',
             });
+
+            // Rewriting an issue sends nobody anything, so for weeks the owner
+            // had to come and look (2026-12-01). When a person is needed, say
+            // so in a comment that mentions the owner: that is what GitHub
+            // emails. A week that needs nobody sends nothing.
+            if (needsAttention) {
+              const n = (body.match(/## Needs a person \((\d+)\)/) || [])[1];
+              const what = /safety valve/i.test(body)
+                ? 'The weekly check stopped itself and saved nothing.'
+                : `The weekly check needs a person for ${n} item${n === '1' ? '' : 's'}.`;
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                body: `@${owner} ${what} The list is in this issue, above.` });
+            }
 
       - name: Fail the run if the safety valve tripped
         if: steps.check.outcome == 'failure'
