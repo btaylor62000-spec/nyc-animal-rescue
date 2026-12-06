@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "correct",
+  "org_id": "usfws-wildlife-crime-tip-line",
+  "submitted_at": "2026-12-06T17:31:01.411Z",
+  "submitter_email": null,
+  "reason": null,
+  "fields": {
+    "website": "https://www.fws.gov/story/how-report-wildlife-crime",
+    "phone": "8443978477",
+    "what": "https://www.fws.gov/wildlife-crime-tips",
+    "boroughs": [
+      "manhattan",
+      "brooklyn",
+      "queens",
+      "bronx",
+      "staten-island"
+    ],
+    "animals": [
+      "fish",
+      "wildlife"
+    ]
+  },
+  "check": {
+    "page": "https://www.fws.gov/story/how-report-wildlife-crime",
+    "phone_seen": true,
+    "email_seen": false,
+    "site_read": true,
+    "note": null,
+    "checked_at": "2026-12-06T17:31:01.411Z"
+  }
+}
