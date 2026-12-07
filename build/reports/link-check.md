@@ -1,18 +1,16 @@
-# Link check, 2026-11-30
+# Link check, 2026-12-07
 
-847 links checked: 744 ok, 6 gone, 0 parked, 1 taken, 4 elsewhere, 74 blocked, 18 down.
+847 links checked: 741 ok, 4 gone, 0 parked, 1 taken, 4 elsewhere, 77 blocked, 20 down.
 
 ## the address now belongs to someone else (spam or gambling): remove the link now (1)
 
 - https://www.spicycats.org -> https://www.spicycats.org/ (200) -- guide cats-with-special-needs (guide text)
 
-## page not found, or the site no longer exists (6)
+## page not found, or the site no longer exists (4)
 
 - https://saveapetusa.org/services (404) -- listing save-a-pet-low-cost-veterinary-clinic (website)
 - https://www.animalsprotectors.org -> https://www.animalsprotectors.org/ (404) -- listing american-alliance-for-protection-of-animals (website); guide save-an-at-risk-animal (guide text)
 - https://www.reboundhounds.org/adoption-application.html (404) -- listing rebound-hounds (Apply)
-- https://www.reeniesrabbitrescue.com (fetch failed (ENOTFOUND)) -- listing reenies-rabbit-rescue (website)
-- https://www.reeniesrabbitrescue.com/contact/ (fetch failed (ENOTFOUND)) -- listing reenies-rabbit-rescue (Contact form)
 - https://zanisfurryfriends.org/contact (404) -- listing zanis-furry-friends (Contact page and applications)
 
 ## sends readers to a different site (4)
@@ -22,33 +20,37 @@
 - https://wholeyou.nyc -> https://healthsolutions.org/find-services/wholeyounyc/ (200) -- guide keep-your-pet-if-you-lose-your-home (guide text)
 - https://www.reportband.gov -> https://www.pwrc.usgs.gov/BBL/Bander_portal/login/reportband.php (200) -- guide found-wildlife (guide text)
 
-## did not answer this time (server error or timeout) (18)
+## did not answer this time (server error or timeout) (20)
 
-- http://whippet-rescue.org (timed out after 15000ms) -- listing wrap-whippet-rescue-and-placement (website); guide breed-specific-dog-rescue (guide text)
 - https://donatenyc.org (fetch failed (UND_ERR_CONNECT_TIMEOUT)) -- guide keeping-your-cat (guide text); guide keeping-your-dog (guide text)
 - https://forms.gle/ozHex3uqvNkQt2dq9” -> https://forms.gle/ozHex3uqvNkQt2dq9%E2%80%9D (400) -- guide save-an-at-risk-animal (guide text)
 - https://found.org/owners (fetch failed (UND_ERR_CONNECT_TIMEOUT)) -- guide lost-and-found-cat (guide text)
 - https://friendsandvetshelpingpets.org (fetch failed (ERR_TLS_CERT_ALTNAME_INVALID)) -- listing friends-and-vets-helping-pets (website)
-- https://greyhoundrescuerehab.org (fetch failed (UND_ERR_SOCKET)) -- listing greyhound-rescue-and-rehabilitation (website); guide breed-specific-dog-rescue (guide text)
 - https://neighborhoodcats.org/how-to-tnr -> https://www.neighborhoodcats.org/how-to-tnr (500) -- guide starting-tnr (guide text)
 - https://ny-petrescue.org (fetch failed (UND_ERR_CONNECT_TIMEOUT)) -- listing pet-rescue (website)
 - https://nycfci.happyfox.com/new (406) -- listing nyc-feral-cat-initiative-bideawee (7-day helpdesk for certified caretakers); guide low-cost-clinics-and-trap-banks (guide text); guide starting-tnr (guide text)
 - https://nycgovparks.org -> https://www.nycgovparks.org/ (405) -- guide found-wildlife (guide text)
 - https://taviandfriends.org -> https://taviandfriends.org/ (500) -- listing tavi-and-friends (website); guide cats-with-special-needs (guide text)
+- https://thepetfund.com -> https://thepetfund.com/ (500) -- listing the-pet-fund (website); guide help-paying-for-care (guide text)
 - https://tobyproject.org (fetch failed (ETIMEDOUT)) -- listing the-toby-project (website)
+- https://vetbilling.com -> https://vetbilling.com/ (504) -- guide help-paying-for-care (guide text)
 - https://www.empireofthedog.com (fetch failed (CERT_HAS_EXPIRED)) -- guide dog-behavior-and-legal (guide text)
 - https://www.humanelongisland.org (fetch failed (ETIMEDOUT)) -- guide rehoming-an-exotic-pet (guide text)
 - https://www.islandbirdcatdogvetgroup.com/ (fetch failed (UND_ERR_CONNECT_TIMEOUT)) -- listing island-bird-cat-and-dog-vet-group (website)
 - https://www.mightymutts.org (fetch failed (ERR_TLS_CERT_ALTNAME_INVALID)) -- listing mighty-mutts-and-ollies-place (website)
+- https://www.reeniesrabbitrescue.com (fetch failed (ECONNREFUSED)) -- listing reenies-rabbit-rescue (website)
+- https://www.reeniesrabbitrescue.com/contact/ (fetch failed (ECONNREFUSED)) -- listing reenies-rabbit-rescue (Contact form)
 - https://www.tobyproject.org (timed out after 15000ms) -- listing the-toby-project-feral-spay-neuter-clinic (website)
 - https://www.tobyproject.org/services (timed out after 15000ms) -- guide low-cost-dog-care (guide text)
 
-## refuses automated checks; a person needs to open it (74)
+## refuses automated checks; a person needs to open it (77)
 
+- http://bigcitylittlekitty.blogspot.com -> http://www.google.com/sorry/index?continue=http://bigcitylittlekitty.blogspot.com/&q=EgSsrsf4GOf12dgGIi30b5uhE7felZ3lju9CNu07a4pupxg9BgQlrkuwUmvc-hJ3zmPlC9UOTOUAAqUyAnJSWgFDYNfv-c6Ii9nNFA (429) -- listing big-city-little-kitty (website)
 - http://fosterlings.org (robots.txt asks us not to) -- guide cats-with-special-needs (guide text)
 - http://rescuedogsrescuesoldiers.org -> http://rescuedogsrescuesoldiers.org/ (200) -- listing rescue-dogs-rescue-soldiers (website); guide save-an-at-risk-animal (guide text)
 - http://www.pmarinc.org (robots.txt asks us not to) -- guide breed-specific-dog-rescue (guide text)
 - https://aav.org -> https://aav.org/ (403) -- guide exotic-pet-emergency (guide text)
+- https://cairnrescue.blogspot.com -> https://www.google.com/sorry/index?continue=https://cairnrescue.blogspot.com/&q=EgSsrsf4GPD12dgGIi1GhbzybY7S99oSgBzIeAzBWUA_XgTfC41FU_mE9250FCsDqCniZ42yHU8LzdwyAnJSWgFDYLOY2YOUheGNpAE (429) -- listing col-potter-cairn-rescue-network (website); guide breed-specific-dog-rescue (guide text)
 - https://canine.org -> https://canine.org/ (403) -- guide dog-behavior-and-legal (guide text)
 - https://catstoria.com -> https://catstoria.com/ (403) -- listing catstoria-cat-rescue-inc (website); guide cats-with-special-needs (guide text)
 - https://crimestoppers.nypdonline.org (fetch failed (redirect count exceeded)) -- listing nypd-crime-stoppers (website); guide report-animal-abuse (guide text)
@@ -77,6 +79,7 @@
 - https://petpartners.org -> https://petpartners.org/ (403) -- guide dog-behavior-and-legal (guide text)
 - https://urbanwildlifenyc.org -> https://urbanwildlifenyc.org/ (403) -- listing urban-wildlife-alliance (website); guide found-wildlife (guide text)
 - https://vetcoclinics.com -> https://vetcoclinics.com/ (403) -- listing petco-vetco-vetco-vaccine-clinics (website); guide low-cost-dog-care (guide text)
+- https://www.airtwiga.org (robots.txt asks us not to) -- listing air-twiga-animal-rescue (website); guide breed-specific-dog-rescue (guide text); guide save-an-at-risk-animal (guide text)
 - https://www.allaboutbirds.org/news/why-birds-hit-windows-and-how-you-can-help-prevent-it/# -> https://www.allaboutbirds.org/news/why-birds-hit-windows-and-how-you-can-help-prevent-it/ (403) -- guide found-an-injured-bird (guide text)
 - https://www.bowwowbuddies.com -> https://www.bowwowbuddies.com/ (403) -- listing bow-wow-buddies-foundation (website)
 - https://www.dacvb.org -> https://www.dacvb.org/ (403) -- guide keeping-your-cat (guide text)

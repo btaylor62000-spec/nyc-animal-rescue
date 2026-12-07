@@ -44,12 +44,12 @@
   "source_urls": [
     "https://www.mirandaspeople.org/FinancialAssistance.htm"
   ],
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-07",
   "section": "EMERGENCY VETS JUST OUTSIDE THE CITY - from AmbuVet's after-hours list (2026-11-15), each checked on its own site; for nights when one of these is the nearest 24-hour hospital",
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
   ],
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-07",
   "check_status": "ok",
   "consecutive_failures": 0,
   "change_log": [],

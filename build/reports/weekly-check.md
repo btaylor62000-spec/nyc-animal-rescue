@@ -1,26 +1,26 @@
-# Weekly data check — 2026-11-30
+# Weekly data check — 2026-12-07
 
 Checked **520** organizations.
 
 | Outcome | Count |
 | --- | ---: |
-| Unchanged | 424 |
-| …of those, contacts re-confirmed on their own site | 230 |
+| Unchanged | 423 |
+| …of those, contacts re-confirmed on their own site | 231 |
 | Flagged for a person | 2 |
-| Website unreachable | 5 |
-| Site turns automated checks away (a person checks these) | 13 |
+| Website unreachable | 4 |
+| Site turns automated checks away (a person checks these) | 15 |
 | Not checkable (social only, or no website) | 77 |
 
 ## Needs a person (2)
 
 Nothing here has been changed. The checker reports what it saw and a person decides what it means.
 
-- Halo Veterinary Hospital (Albertson): The recorded phone number is no longer on their site, and there are 20 other numbers there. Someone needs to pick the right one. (https://www.haloveterinaryhospital.com/)  
-  [entry](https://nycanimalrescue.org/org/halo-veterinary-hospital) · `data/orgs/halo-veterinary-hospital.json`
-- Reenie's Rabbit Rescue: the website's domain no longer exists (https://www.reeniesrabbitrescue.com). The organization may have moved to a new site; find it and record it in the overlay by hand.  
-  [entry](https://nycanimalrescue.org/org/reenies-rabbit-rescue) · `data/orgs/reenies-rabbit-rescue.json`
+- Pet Rescue (Harrison, NY): website unreachable for 3 weeks running  
+  [entry](https://nycanimalrescue.org/org/pet-rescue) · `data/orgs/pet-rescue.json`
+- VEG Greenwich (Connecticut): The recorded phone number is no longer on their site, and there are 97 other numbers there. Someone needs to pick the right one. (https://www.veg.com/locations/connecticut/greenwich-cos-cob)  
+  [entry](https://nycanimalrescue.org/org/veg-greenwich) · `data/orgs/veg-greenwich.json`
 
-## Addresses not seen on their own site (30)
+## Addresses not seen on their own site (29)
 
 The stored street address was not found on the pages read. Often that only means the site shows it on a map or a page the check did not open, so this is a list to look through, not a set of errors. If an organization has moved, record the new address or close the old entry by hand.
 
@@ -43,7 +43,6 @@ The stored street address was not found on the pages read. Often that only means
 - VEG Carle Place (Long Island): 204b Glen Cove Road (https://www.veg.com/locations/new-york/carle-place)
 - VEG Chelsea: 735 6th Avenue (https://www.veg.com/locations/new-york/chelsea)
 - VEG Clifton (New Jersey): 790 New Jersey 3 (https://www.veg.com/locations/new-jersey/clifton)
-- VEG Greenwich (Connecticut): 409 East Putnam Avenue (https://www.veg.com/locations/connecticut/greenwich-cos-cob)
 - VEG Hoboken (New Jersey): 1327 Willow Avenue (https://www.veg.com/locations/new-jersey/hoboken)
 - VEG Millburn (New Jersey): 720 Morris Tpke (https://www.veg.com/locations/new-jersey/millburn)
 - VEG Nanuet (Rockland): 123 NY-59 (https://www.veg.com/locations/new-york/nanuet)
@@ -55,12 +54,13 @@ The stored street address was not found on the pages read. Often that only means
 - VEG Williamsburg: 87 Kent Ave (https://www.veg.com/locations/new-york/williamsburg)
 - YMCA Community Market - Coney Island: 2980 West 29th St. (https://ymcanyc.org)
 
-## Checked by a person only (13)
+## Checked by a person only (15)
 
 These sites are up but show automated checks a bot test or "access denied", so the checker cannot read them. They are not counted as failures. Each one is flagged above once nobody has confirmed it for 90 days. To record a check, open the site in a normal browser, confirm the contacts, and set `last_verified` for it in `data/agent-overlay.json` with a `manual` change-log entry.
 
 | Entry | Site | Last confirmed by a person |
 | --- | --- | --- |
+| Col. Potter Cairn Rescue Network | https://cairnrescue.blogspot.com | never |
 | Catstoria Cat Rescue Inc. (Kitty Haven) | https://catstoria.com | 2026-11-04 |
 | Korean K9 Rescue (KK9R) | https://www.koreank9rescue.org | 2026-11-04 |
 | Lost Cat (lost-cat.org) | https://www.lost-cat.org/en-us/ | 2026-11-04 |
@@ -74,6 +74,7 @@ These sites are up but show automated checks a bot test or "access denied", so t
 | Bow Wow Buddies Foundation | https://www.bowwowbuddies.com | 2026-11-23 |
 | Pibbles & More Animal Rescue (PMAR) | https://www.pmarinc.org | 2026-11-23 |
 | Voice for the Animals Foundation | https://www.vftafoundation.org | 2026-11-23 |
+| Air Twiga Animal Rescue | https://www.airtwiga.org | 2026-11-30 |
 
 ---
 

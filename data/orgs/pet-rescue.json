@@ -56,9 +56,9 @@
   "hours": null,
   "notes": "A volunteer-run no-kill group founded in 1982. It cares for dogs, cats, puppies, kittens and animals with special needs until they are adopted, many of them in volunteers' foster homes, and has a kennel and a space for adult cats in Harrison. Its animals come from owners who can no longer keep them, from kill shelters and from the streets. Mailing address: P.O. Box 393, Larchmont, NY 10538. Bully Baby Rescue brings dogs to New York through it. Outside the city, in Westchester.",
   "type_raw": "Cat and dog rescue and adoption, foster-based, with its own kennel",
-  "confidence": "High",
-  "status": "active",
-  "status_note": null,
+  "confidence": "Medium",
+  "status": "verify",
+  "status_note": "This organization may no longer be active — their website has not responded for several weeks.",
   "source_urls": [
     "https://ny-petrescue.org"
   ],
@@ -67,10 +67,27 @@
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
   ],
-  "last_checked": "2026-11-30",
-  "check_status": "unreachable",
-  "consecutive_failures": 2,
-  "change_log": [],
+  "last_checked": "2026-12-07",
+  "check_status": "needs-review",
+  "consecutive_failures": 3,
+  "change_log": [
+    {
+      "date": "2026-12-07",
+      "field": "confidence",
+      "from": "High",
+      "to": "Medium",
+      "source": "weekly-check",
+      "note": "Their website has been unreachable for 3 weekly checks running."
+    },
+    {
+      "date": "2026-12-07",
+      "field": "status",
+      "from": "active",
+      "to": "verify",
+      "source": "weekly-check",
+      "note": "Their website has been unreachable for 3 weekly checks running."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }
