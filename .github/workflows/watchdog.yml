@@ -16,10 +16,22 @@ on:
     - cron: '47 4 * * *'
     - cron: '47 16 * * *'
   workflow_dispatch:
+    inputs:
+      test_notice:
+        description: 'Only send a test notice, so you can see that it arrives'
+        type: boolean
+        default: false
 
 permissions:
   actions: write
   issues: write
+
+# Who GitHub emails when a person is needed. The owner reads GitHub as
+# boombaporiginalrap; btaylor62000-spec owns the repository. Every notice went
+# to the second alone until 2026-12-09, and the owner never received one.
+# Mentions are what GitHub emails, so both are mentioned (and assigned).
+env:
+  NOTIFY: boombaporiginalrap btaylor62000-spec
 
 jobs:
   watch:
@@ -31,6 +43,11 @@ jobs:
           REPO: ${{ github.repository }}
           OWNER: ${{ github.repository_owner }}
         run: |
+          WHO=$(for u in $NOTIFY; do printf "@%s " "$u"; done)
+          if [ "${{ inputs.test_notice }}" = "true" ]; then
+            gh api "repos/$REPO/issues/1/comments" -f body="$WHO TEST ONLY: this is how the scheduled checks tell you something needs you. Nothing needs you now." >/dev/null
+            echo "Sent a test notice to: $WHO"; exit 0
+          fi
           now=$(date -u +%s)
           # When a workflow last finished successfully, in seconds; 0 if never.
           last_ok() {
@@ -50,10 +67,10 @@ jobs:
             [ "$(date -u +%H)" -ge 12 ] || return 0
             num=$(gh api "repos/$REPO/issues?labels=$1&state=all&per_page=10" --jq "[.[] | select(.title == \"$2\")][0].number // empty")
             if [ -z "$num" ]; then
-              gh api "repos/$REPO/issues" -f title="$2" -f body="@$OWNER $3" -f "labels[]=$1" >/dev/null
+              gh api "repos/$REPO/issues" -f title="$2" -f body="$WHO $3" -f "labels[]=$1" >/dev/null
             else
               gh api -X PATCH "repos/$REPO/issues/$num" -f state=open >/dev/null
-              gh api "repos/$REPO/issues/$num/comments" -f body="@$OWNER $3" >/dev/null
+              gh api "repos/$REPO/issues/$num/comments" -f body="$WHO $3" >/dev/null
             fi
           }
 
