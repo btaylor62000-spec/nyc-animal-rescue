@@ -34,6 +34,13 @@ permissions:
   contents: write
   issues: write
 
+# Who GitHub emails when a person is needed. The owner reads GitHub as
+# boombaporiginalrap; btaylor62000-spec owns the repository. Every notice went
+# to the second alone until 2026-12-09, and the owner never received one.
+# Mentions are what GitHub emails, so both are mentioned (and assigned).
+env:
+  NOTIFY: boombaporiginalrap btaylor62000-spec
+
 jobs:
   due:
     runs-on: ubuntu-latest
@@ -157,5 +164,5 @@ jobs:
                 : found > 0 ? `Monthly discovery found ${found} new organization${found === 1 ? '' : 's'} for you to look at.`
                 : 'Monthly discovery could not search one of its sources this month.';
               await github.rest.issues.createComment({ owner, repo, issue_number: number,
-                body: `@${owner} ${what} Details are in this issue, above.` });
+                body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} ${what} Details are in this issue, above.` });
             }

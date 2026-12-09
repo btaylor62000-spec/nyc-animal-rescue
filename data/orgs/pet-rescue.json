@@ -62,15 +62,25 @@
   "source_urls": [
     "https://ny-petrescue.org"
   ],
-  "last_verified": "2026-11-18",
+  "last_verified": "2026-12-09",
   "section": "EMERGENCY VETS JUST OUTSIDE THE CITY - from AmbuVet's after-hours list (2026-11-15), each checked on its own site; for nights when one of these is the nearest 24-hour hospital",
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
   ],
   "last_checked": "2026-11-30",
   "check_status": "unreachable",
-  "consecutive_failures": 2,
-  "change_log": [],
+  "consecutive_failures": 0,
+  "change_log": [
+    {
+      "date": "2026-12-09",
+      "field": "last_verified",
+      "from": null,
+      "to": "\"2026-12-09\"",
+      "evidence_url": "https://ny-petrescue.org/",
+      "source": "manual",
+      "note": "Read 2026-12-09: the site is up and shows both numbers, (914) 835-3332 for dogs and (914) 835-4133 for cats, and the shelter at 7 Harrison Ave, Harrison NY 10528. The weekly check's 'unreachable for 3 weeks' was the check failing to reach it, not the site being gone."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }

@@ -55,7 +55,12 @@ permissions:
 
 # Every data-changing run lands on this one branch, replaced each week, so
 # there is only ever one pull request to look at.
+# Who GitHub emails when a person is needed. The owner reads GitHub as
+# boombaporiginalrap; btaylor62000-spec owns the repository. Every notice went
+# to the second alone until 2026-12-09, and the owner never received one.
+# Mentions are what GitHub emails, so both are mentioned (and assigned).
 env:
+  NOTIFY: boombaporiginalrap btaylor62000-spec
   PROPOSAL_BRANCH: weekly-check
 
 jobs:
@@ -221,9 +226,9 @@ jobs:
             // repository owner and mention them in a comment each week: both
             // send GitHub's email, new or updated.
             const tell = async (number) => {
-              try { await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: [owner] }); } catch {}
+              try { await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: process.env.NOTIFY.split(' ') }); } catch {}
               await github.rest.issues.createComment({ owner, repo, issue_number: number,
-                body: `@${owner} this week's check is ready: ${title}. Nothing changes on the site until you merge it.` });
+                body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} this week's check is ready: ${title}. Nothing changes on the site until you merge it.` });
             };
 
             const open = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${head}`, base, per_page: 5 });
@@ -292,7 +297,7 @@ jobs:
 
             if (!issue) {
               if (needsAttention) {
-                await github.rest.issues.create({ owner, repo, title, body: `@${owner} the weekly check needs a person.\n\n${body}`, labels: ['weekly-check'] });
+                await github.rest.issues.create({ owner, repo, title, body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} the weekly check needs a person.\n\n${body}`, labels: ['weekly-check'] });
               }
               return;
             }
@@ -312,7 +317,7 @@ jobs:
                 ? 'The weekly check stopped itself and saved nothing.'
                 : `The weekly check needs a person for ${n} item${n === '1' ? '' : 's'}.`;
               await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
-                body: `@${owner} ${what} The list is in this issue, above.` });
+                body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} ${what} The list is in this issue, above.` });
             }
 
       - name: Fail the run if the safety valve tripped
