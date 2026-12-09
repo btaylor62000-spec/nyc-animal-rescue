@@ -2,7 +2,7 @@
 title: "Found injured or orphaned wildlife"
 slug: found-wildlife
 summary: "Squirrels, rabbits, raccoons, deer, turtles and seals: who to call, and what not to do. Birds have their own guide."
-topics: ["injured wildlife","baby squirrel","baby rabbit","wild animal","rehabber","raccoon","bat","deer","turtle","seal"]
+topics: ["injured wildlife","baby squirrel","baby rabbit","wild animal","rehabber","raccoon","bat","deer","turtle","seal","bit me","bitten by","scratched me","bit my"]
 source: "research/NYC_Exotic_SmallAnimal_Wildlife_Reference.xlsx — Wildlife rehabilitation"
 ---
 # Found injured or orphaned wildlife

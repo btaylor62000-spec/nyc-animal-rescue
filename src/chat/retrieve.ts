@@ -12,7 +12,7 @@
  */
 import { servesBoroughs, servesZip } from '../data/area.ts';
 import { compareListing, leadFor, matchesTopic, type Lead } from '../data/topics.ts';
-import { understand } from '../data/understand.ts';
+import { understand, personBitten, BITTEN_ANSWER } from '../data/understand.ts';
 import MiniSearch from 'minisearch';
 import { MINISEARCH_OPTIONS, processQuery, runSearch, type SearchRecordLike } from '../data/search.ts';
 import { ANIMAL_SYNONYMS, NEED_SYNONYMS, SPANISH_ANIMALS, SPANISH_NEEDS } from '../data/synonyms.ts';
@@ -211,17 +211,6 @@ const HOUSING_RE =
 /** Hurt or ill, not only poisoned: a vet comes before poison control. */
 const INJURED_RE = /\b(hurt|injur\w*|bleed\w*|blood|hit by|broken|limp\w*|seizure\w*|collaps\w*|can.?t (breathe|walk|stand)|very (ill|sick)|ill|sick|wound\w*|attack\w*|bitten)\b/i;
 const DISASTER_RE = /\b(disasters?|evacuat\w*|hurricanes?|flood\w*|heat ?waves?|extreme heat|blackouts?|power (cut|outage)s?|coastal storms?)\b/i;
-/*
- * A person bitten or scratched by an animal that is not their own pet. The
- * answer is one line in the city Health Department's words (see a doctor,
- * report it to 311), in the wildlife guide's "If an animal bites or scratches
- * you" section (owner, 2026-12-09: a line, not a guide, and no medical advice).
- */
-const PERSON_BITTEN_RE = /\b(bit|bites|bitten|scratched)\s+(me|us|him|her|my (son|daughter|child|kid|baby|husband|wife|partner|friend|mom|dad|mother|father|brother|sister))\b|\b(i|we|he|she|they|my \w+) (was|were|got|have been|has been) (bitten|scratched)\b/i;
-const OWN_PET_RE = /\bmy (own )?(dog|cat|pet|puppy|kitten|rabbit|bunny|parrot|bird|ferret|hamster)\b/i;
-const BITE_SECTION = 'If an animal bites or scratches you';
-// Someone's dog biting a person has its own reporting rules, in the dog guide.
-const personBitten = (q: string) => PERSON_BITTEN_RE.test(q) && !OWN_PET_RE.test(q) && !(/\bdogs?\b/i.test(q) && !/\bstray\b/i.test(q));
 
 const TRAPPED_RE = /\b(is|are|was|were|got|gets|get|been)\s+(trapped|stuck)\b|\b(trapped|stuck)\s+(in|under|inside|behind|between)\b|\bcan.?t get (it )?out\b/i;
 const BIRD_WORDS_RE = /\b(birds?|pigeons?|sparrows?|hawks?|owls?|ducks?|goose|geese|swans?|robins?|fledgl\w*|gulls?|herons?|starlings?|blue ?jays?|cardinals?|nestlings?)\b/i;
@@ -419,6 +408,8 @@ export interface Retrieved {
    * cards come only from it, and "see all" opens the same list.
    */
   topic: { keys: string[]; headings: string[]; count: number; href: string; area: string | null } | null;
+  /** The cards are the whole answer (a person bitten: 311), so no "see all". */
+  complete?: boolean;
 }
 
 function toSearchRecord(o: CorpusOrg): SearchRecordLike {
@@ -816,6 +807,11 @@ export class Retriever {
           area: where ? ('zip' in where ? where.zip! : where.boroughs!.join(', ')) : null,
         }
       : null;
+    // A person bitten: 311 takes the report; the guide gives the city's line.
+    if (personBitten(question)) {
+      const orgs = BITTEN_ANSWER.map((id) => this.byId.get(id)).filter((o): o is CorpusOrg => Boolean(o));
+      return { orgs, guide: this.bestGuide(question, signals), origin, drive, signals, topic: null, complete: true };
+    }
     return {
       orgs: filterNeed
         ? leadIds(scored.map((x) => x.org).filter((o) => candidates.has(o.id)), leadFor(this.corpus.leads ?? [], filterNeed, filterAnimals), this.byId, limit)
@@ -915,6 +911,8 @@ export class Retriever {
     if (s.atRisk) return 'save-an-at-risk-animal';
 
     if (personBitten(q)) return 'found-wildlife';
+    // A dog that bit someone: the dog guide's bite-reporting section.
+    if (/\bdogs?\b/i.test(q) && /\b(bit|bites|bitten|biting)\b/i.test(q) && !/\bstray\b/i.test(q)) return 'dog-behavior-and-legal';
     if (DISASTER_RE.test(q)) return 'pets-in-a-disaster';
     if (TRAPPED_RE.test(q) && !/glue trap/i.test(q)) return 'animal-trapped';
     // Kittens found outdoors: a kitten rescue decides, from that guide.
@@ -999,7 +997,7 @@ export class Retriever {
 
     // Within the chosen guide, pick the section that best fits the question.
     if (routed === 'found-wildlife' && personBitten(question)) {
-      const bite = [...this.chunks.values()].find((c) => c.slug === routed && c.heading.startsWith(BITE_SECTION));
+      const bite = [...this.chunks.values()].find((c) => c.slug === routed && c.heading.startsWith('If an animal bites or scratches you'));
       if (bite) return { slug: bite.slug, title: bite.title, heading: bite.heading, text: bite.text };
     }
     if (routed) {

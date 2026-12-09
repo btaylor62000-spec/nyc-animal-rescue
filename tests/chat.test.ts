@@ -218,3 +218,13 @@ test('a person bitten by a wild or stray animal is told the city\'s advice: a do
   assert.equal(r.retrieve('a dog bit my daughter', 10).guide?.slug, 'dog-behavior-and-legal');
   assert.doesNotMatch(r.retrieve('my dog bit me', 10).guide?.heading ?? '', /^If an animal bites/);
 });
+
+test('a person bitten gets 311 as the whole answer, with no "see all"', () => {
+  const corpus = JSON.parse(readFileSync('data/chat-corpus.json', 'utf8')) as Corpus;
+  const r = new Retriever(corpus);
+  for (const q of ['a stray cat bit me', 'a bat bit me']) {
+    const got = r.retrieve(q, 10);
+    assert.deepEqual(got.orgs.map((o) => o.id), ['nyc-311'], q);
+    assert.equal(got.complete, true, q);
+  }
+});
