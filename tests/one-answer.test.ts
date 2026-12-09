@@ -110,3 +110,13 @@ test('the reader understands everyday wording', () => {
     if (animals) assert.deepEqual(u.animals.sort(), [...animals].sort(), q);
   }
 });
+
+test('a person bitten is 311 and the wildlife guide, in Find help and the assistant alike', async () => {
+  // Owner, 2026-12-09: "a stray cat bit me" was read as a TNR question.
+  const { personBitten, understand: read } = await import('../src/data/understand.ts');
+  for (const q of ['a stray cat bit me', 'a bat bit me', 'a raccoon scratched my son', 'a stray dog bit my son', 'I was bitten by a squirrel']) {
+    assert.ok(personBitten(q), q);
+    assert.equal(read(q).need, null, q);
+  }
+  for (const q of ['my dog bit me', 'a dog bit my daughter', 'my cat scratched me', 'my dog bites people']) assert.ok(!personBitten(q), q);
+});

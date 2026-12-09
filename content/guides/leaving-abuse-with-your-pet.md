@@ -29,8 +29,8 @@ If someone at home is hurting you, or threatening your pet to control you, you d
 - Safe Horizon works with animal shelters, foster homes and boarding to keep a survivor's pet safe. Ask when you call the hotline.
 - Domestic violence shelters in the city work with foster homes that care for a pet for a while and then return it to you (the Safe Haven programme). A caseworker or the hotline can connect you.
 - PAWS NY arranges emergency fostering for survivors: referrals@pawsny.org, (212) 203-4760 ext. 306.
-- Helping Pets and People in Crisis, from the Mayor's Alliance for NYC's Animals, boards the pets of New Yorkers in a crisis.
 - Animal Haven helps people at risk of losing their animal because of domestic violence.
+- Animal Care Centers of NYC (ACC) lists help for "pet owners who are hospitalized, incarcerated, escaping domestic violence, or experiencing similar situations". Call 212-788-4000 and say what is happening (https://www.nycacc.org/services/surrender/).
 - RedRover Relief's Safe Escape grants help pay for boarding while a survivor gets to safety. Ask your advocate to apply.
 - Before you hand your pet to anyone, ask how long they will keep it, what happens if you cannot take it back in time, and whether you could lose ownership. Get the answers in writing.
 

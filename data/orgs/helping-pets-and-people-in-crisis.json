@@ -44,8 +44,8 @@
   "notes": "The Mayor's Alliance for NYC's Animals' crisis programme, (212) 252-2350: boarding for the pets of New Yorkers in a crisis such as domestic violence or losing their home. Listed in AWI's Safe Havens for Pets directory (last re-checked by AWI 2025-04-13). Contacts as AWI's directory gives them, read 2026-11-04; not yet confirmed on the organization's own site.",
   "type_raw": "Temporary boarding for pets of New Yorkers in a crisis",
   "confidence": "Medium",
-  "status": "active",
-  "status_note": null,
+  "status": "retired",
+  "status_note": "This programme has ended. The Mayor's Alliance's own page describes it in the past tense, and says its toolkit is being handed to another organization that will be linked from that page once the move is finished. For boarding in a crisis, see Animal Haven, ACC's Community Pets programme and PAWS NY.",
   "source_urls": [
     "https://www.safehavensforpets.org/"
   ],
@@ -57,7 +57,17 @@
   "last_checked": "2026-11-30",
   "check_status": "ok",
   "consecutive_failures": 0,
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-09",
+      "field": "status",
+      "from": "active",
+      "to": "retired",
+      "evidence_url": "https://www.animalalliancenyc.org/about-us/crisis/",
+      "source": "manual",
+      "note": "Owner, 2026-12-09, from the Mayor's Alliance's own page: \"Helping Pets and People in Crisis program provided assistance to individuals and families fleeing domestic violence; seniors requiring medical care outside of their home; and families facing eviction or other temporary setbacks.\" and \"The Helping Pets and People in Crisis Toolkit currently is being transferred to another non-profit organization ... Once the transition has been completed, we will provide access to the updated information via a link on this page.\" Its domestic violence page now points to URI PALS, the hotlines, SAF-T, ACC's Community Pets Program and Safe Havens. The monthly guide audit re-reads the crisis page for that link."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }
