@@ -19,7 +19,7 @@ you change them, recount rather than adjust.
 | Repository | `btaylor62000-spec/nyc-animal-rescue` (public) |
 | Hosting | Cloudflare Pages, auto-deploys on every push to `main` |
 | Assistant | Working, with Workers AI and Turnstile both switched on |
-| Scheduled checks | Both active and both self-starting since 2026-12-01: the weekly check tries every two hours Monday to Wednesday (UTC), discovery every two hours on the 1st to the 4th, and `.github/workflows/watchdog.yml` starts either one outright if it is overdue. **The owner is emailed only when a person is needed** (a comment mentioning `NOTIFY` in each workflow: boombaporiginalrap, the account the owner reads GitHub as, and btaylor62000-spec, which owns the repository; until 2026-12-09 only the second was mentioned and no notice ever reached the owner on the weekly issue, the discovery issue or the weekly pull request); quiet weeks send nothing. Rewriting an issue's text emails nobody, which is how flagged items went unseen until then. Weekly ran for the first time 2026-09-21 and **pushed five wrong changes to production** — see below. Since 2026-09-22 it opens a pull request for anything a reader could see; only bookkeeping goes to `main` |
+| Scheduled checks | All three on GitHub and self-starting: the weekly check tries every two hours Monday to Wednesday (UTC), discovery and the guide audit (since 2026-12-09; needs the `CLAUDE_CODE_OAUTH_TOKEN` secret) every two hours on the 1st to the 4th, and `.github/workflows/watchdog.yml` starts any one outright if it is overdue. **The owner is emailed only when a person is needed** (a comment mentioning `NOTIFY` in each workflow: boombaporiginalrap, the account the owner reads GitHub as, and btaylor62000-spec, which owns the repository; until 2026-12-09 only the second was mentioned and no notice ever reached the owner on the weekly issue, the discovery issue or the weekly pull request); quiet weeks send nothing. Rewriting an issue's text emails nobody, which is how flagged items went unseen until then. Weekly ran for the first time 2026-09-21 and **pushed five wrong changes to production** — see below. Since 2026-09-22 it opens a pull request for anything a reader could see; only bookkeeping goes to `main` |
 | Sources | Three reference workbooks, the wildlife document, the city's pet food pantry list, and `research/NYC_Reviewer_Additions.xlsx` for what reviewers found missing:  85 rows as of 2026-11-05, each checked on the organization's own site or marked as supplied by a reviewer where the site turns robots away. It carries optional **Hours** and **Address** columns |
 | Guides | 26 (*When a pet dies* and the legality guide removed by the owner 2026-11-15; four added 2026-11-15: found kittens, when a pet dies, an animal left alone, an animal trapped; *Leaving an abusive home with your pet* added 2026-11-05, out of the housing guide; the separate Animal Help Now page removed 2026-11-06, its answers woven into the guides where each belongs, `AHNOW_WEAVE` in `guide-pages.ts`, tested). Since 2026-11-15 every guide is on the home page as a numbered line, most urgent first (`GUIDE_TIERS`, tested; before that, since 2026-11-05, by situation in `GUIDE_GROUPS`, which is still tested and now supplies the "just need a phone number?" links), every listed organization a guide names links to its listing with a per-section contacts box built from the records (`src/data/guide-mentions.ts`), and every question on ahnow.org/resources.php is linked from the guide it belongs in. One written 2026-11-04 from NYC Emergency Management's own guidance (pets in a disaster); three from reviewers' material: reporting abuse, the shelter's urgent ("at-risk") list -- renamed 2026-11-04 because nobody outside rescue knows "New Hope" -- and keeping your pet when facing homelessness (checked line by line against the city's 311 and DHS pages on 2026-11-04) |
 | Directory | Recounted 2026-11-15: 428 listed of 445 records (closed, moved-away and two guidance-only reporting lines are not listed; their pages still exist). 424 listed entries carry a date they were last confirmed; 4 never have. 46 emergency vets, every one with hours, 33 of them open 24/7, including four just outside the city added 2026-11-15 (Garden State Woodbridge, Oradell, VEG Greenwich, Long Island Veterinary Specialists) and the New Jersey, Long Island, Westchester and Rockland VEG hospitals. Hours that only *say* 24 hours somewhere, unconfirmed, never show "Open now" -- see `DOUBTFUL` in `src/data/hours.ts`. CompleteCare turned out to be a daytime vet and Elmhurst has closed (reviewer's calls, 2026-11-04); Urgent Vets Queens was confirmed 24/7 on the same calls. No hospital in the Bronx is confirmed 24 hours. Ordered open now, then nearest (device location, a typed zip, or a zip in the question), then evidence -- see *Nearest, open now, best evidenced* |
@@ -246,12 +246,11 @@ rule. Now:
 
 ### Changed 2026-12-09: the audit tells the owner; wildlife crime reports
 
-- **The monthly guide audit** is a Claude scheduled task that runs as the
-  owner's own GitHub account, and GitHub emails nobody about their own pull
-  request or comment. On 2026-12-01 it failed at once on a usage limit and
-  nobody knew. The watchdog now announces each open `guide-audit-*` pull
-  request once (as the Actions bot, mentioning `NOTIFY`), and from the 3rd
-  opens an issue if the month's audit has not appeared.
+- **The monthly guide audit moved to GitHub** (`guide-audit.yml`; see *A
+  guide audit runs every month*). As a Claude scheduled task it ran as the
+  owner's own account, so GitHub emailed nobody, and on 2026-12-01 it failed
+  on a usage limit unseen. The job's own bot comment now tells the owner;
+  the watchdog starts an overdue audit and says once a month if none came.
 - **The federal wildlife crime tip line is listed** (it was guidance-only).
   Tagged "Report cruelty or neglect" for wildlife, wild birds, marine life and
   fish, and nothing else. It is second, after 311, on the wildlife guide's
@@ -513,17 +512,30 @@ someone asks. **Find help's tick-boxes are the source of truth.**
   The live evals (`--live`) need a Cloudflare API token with Workers AI
   access, which this project does not have yet.
 
-### A guide audit runs every month (since 2026-11-15)
+### A guide audit runs every month (on GitHub since 2026-12-09)
 
-A scheduled task ("Monthly guide audit", owner's claude.ai account) runs on
-the 1st of each month at 12:42pm New York time, in the `nyc-animal-rescue`
-cloud environment, whose network allows the official sites it checks. It
-re-checks the emergency contacts and the at-a-glance cards against the
-organizations' own sites, compares AmbuVet's after-hours vet list with the
-directory, lists situations no guide covers, and opens a pull request on a
-`guide-audit-YYYY-MM` branch with `docs/guide-audit-YYYY-MM.md`. It never
-merges: the owner does. The first audit's findings (2026-11-15) are in that
-session's report; the open gaps it found are written into the task's prompt.
+`.github/workflows/guide-audit.yml` runs Claude (anthropics/claude-code-action)
+on the 1st to the 4th, every two hours until one succeeds, with the
+instructions in `.github/guide-audit/prompt.md`. It re-checks the emergency
+contacts and the at-a-glance cards against the organizations' own sites,
+compares AmbuVet's after-hours vet list with the directory, lists situations
+no guide covers and the two Council bills' status, and commits on a
+`guide-audit-YYYY-MM` branch with `docs/guide-audit-YYYY-MM.md`. The job then
+opens the pull request and comments mentioning `NOTIFY` with the report's
+"Needs the owner" section, so the email says what is needed. It never
+merges: the owner does. The watchdog starts it if the month has none by the
+2nd and tells the owner once from the 5th.
+
+It needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (the owner's Claude
+subscription, made with `claude setup-token`; never an API key, rule 7).
+Without it the job opens an issue saying so. To change what the audit
+checks, edit the prompt file, not the workflow.
+
+Until 2026-12-09 it was a scheduled task in the owner's claude.ai account.
+That task failed on a usage limit on 2026-12-01, and when started again it
+finished the audit but could not push (the task had no write access to the
+repository). The owner asked for it to be on GitHub with the other checks;
+the Claude task is disabled. Do not move it back.
 
 **Personal contacts are settled; do not reopen them.** People whose consent
 is recorded under `cleared` in `data/privacy-holds.json` stay listed as
