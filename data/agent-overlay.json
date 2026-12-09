@@ -6556,7 +6556,19 @@
     "pet-rescue": {
       "last_checked": "2026-11-30",
       "check_status": "unreachable",
-      "consecutive_failures": 2
+      "consecutive_failures": 0,
+      "last_verified": "2026-12-09",
+      "change_log": [
+        {
+          "date": "2026-12-09",
+          "field": "last_verified",
+          "from": null,
+          "to": "\"2026-12-09\"",
+          "evidence_url": "https://ny-petrescue.org/",
+          "source": "manual",
+          "note": "Read 2026-12-09: the site is up and shows both numbers, (914) 835-3332 for dogs and (914) 835-4133 for cats, and the shelter at 7 Harrison Ave, Harrison NY 10528. The weekly check's 'unreachable for 3 weeks' was the check failing to reach it, not the site being gone."
+        }
+      ]
     },
     "petamberalert": {
       "last_checked": "2026-11-30",
@@ -8987,7 +8999,19 @@
     "veg-greenwich": {
       "last_checked": "2026-11-30",
       "check_status": "ok",
-      "consecutive_failures": 0
+      "consecutive_failures": 0,
+      "change_log": [
+        {
+          "date": "2026-12-09",
+          "field": "flag-reviewed",
+          "from": null,
+          "to": "\"2026-12-09\"",
+          "evidence_url": "https://www.veg.com/locations/connecticut/greenwich-cos-cob",
+          "source": "manual",
+          "note": "Settled 2026-12-09: the listed number, (203) 909-6560, is on the hospital's own page (eight times). The other numbers on the page belong to VEG's other hospitals."
+        }
+      ],
+      "last_verified": "2026-12-09"
     },
     "veg-hoboken": {
       "last_checked": "2026-11-30",

@@ -50,7 +50,7 @@
   "source_urls": [
     "https://www.veg.com/locations/connecticut/greenwich-cos-cob"
   ],
-  "last_verified": "2026-11-15",
+  "last_verified": "2026-12-09",
   "section": "EMERGENCY VETS JUST OUTSIDE THE CITY - from AmbuVet's after-hours list (2026-11-15), each checked on its own site; for nights when one of these is the nearest 24-hour hospital",
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
@@ -58,7 +58,17 @@
   "last_checked": "2026-11-30",
   "check_status": "ok",
   "consecutive_failures": 0,
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-09",
+      "field": "flag-reviewed",
+      "from": null,
+      "to": "\"2026-12-09\"",
+      "evidence_url": "https://www.veg.com/locations/connecticut/greenwich-cos-cob",
+      "source": "manual",
+      "note": "Settled 2026-12-09: the listed number, (203) 909-6560, is on the hospital's own page (eight times). The other numbers on the page belong to VEG's other hospitals."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }
