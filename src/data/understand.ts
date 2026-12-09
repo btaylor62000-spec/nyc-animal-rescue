@@ -40,6 +40,9 @@ const NEED_RULES: Array<[string, RegExp]> = [
   // Someone harming an animal is a report, whatever the animal ("a man
   // kicking pigeons" is not a wildlife rescue), and so is a business keeping
   // animals badly.
+  // Someone selling, killing or trapping wildlife is a crime to report (the
+  // federal tip line), not a wildlife rescue (owner, 2026-12-09).
+  ['report-cruelty', /\bwildlife (crime|traffick\w*)\b|\bpoach\w*\b|\b(report\w*|tip line)\b.*\b(sell\w*|kill\w*|shoot\w*|traffick\w*|smuggl\w*)\b/i],
   ['report-cruelty', /\b(report\w*|tip line|complain\w*)\b.*\b(cruel\w*|abus\w*|neglect\w*|fighting|mistreat\w*|filthy|dirty|cages?)\b|\b(cruelty|animal abuse|animal neglect|dog ?fighting|cock ?fighting|kick(ing|ed|s)|beat(ing|s)? (his|her|their|a|the|my)|tortur\w*|starving (his|her|their|a|the)|abus(e|es|ed|ing) (his|her|their|a|an|the)|chained up|scam\w*|puppy mill)\b|\b(pet (store|shop)|breeder)\b.*\b(complain\w*|report\w*|filthy|dirty|sick|cages?)\b/i],
   ['retrovirus', /\b(fiv|felv)\b/i],
   ['neonatal', /\b(newborn|neonat\w*|bottle[- ]?(baby|babies|feed\w*)|nursing (kittens|mother)|pregnant (cat|stray)|kittens? (outside|in my yard|found|alone)|found (some |a litter of )?kittens?)\b/i],

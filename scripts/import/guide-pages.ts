@@ -676,7 +676,7 @@ function wildlifeWhoToCall(orgs: Org[]): string[] {
     `    - **An animal stuck in a glue trap, or with mange:** do not pull it off; call a rehabber. [Glue traps](${AH}gluetrap), [mange](${AH}animalmange).`,
     `6. **Nobody answering?** Ask to join ${link(fb, 'NYC Emergency Animal Rescue')} on Facebook (https://www.facebook.com/groups/nycemergencyanimalrescue/) and post the animal, where it is and a photo: members across the city help find a rehabber or transport. Keep calling the numbers above too.`,
     '',
-    `**To report** someone keeping, selling or killing protected wildlife: ${link(usfws, 'the federal tip line')}, ${phoneOf(usfws)}, anonymously if you like, or ${link(decNyc, 'DEC Region 2')}.`,
+    `**To report** someone keeping, selling or killing protected wildlife: ${link(usfws, 'the federal tip line')}, ${phoneOf(usfws)}${usfws.intake_urls?.[0] ? ` or its online tip form, ${usfws.intake_urls[0].url}` : ''}, anonymously if you like, or ${link(decNyc, 'DEC Region 2')}.`,
     '',
     'The rest of this page explains each of these, animal by animal.',
     '',

@@ -9,10 +9,12 @@
   ],
   "animals": [
     "wildlife",
+    "bird-wild",
+    "marine",
     "fish"
   ],
   "needs": [
-    "legal"
+    "report-cruelty"
   ],
   "boroughs": [
     "manhattan",

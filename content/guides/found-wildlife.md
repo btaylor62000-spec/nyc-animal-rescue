@@ -24,7 +24,7 @@ _Squirrels, rabbits, raccoons, deer, turtles and seals: who to call, and what no
     - **An animal stuck in a glue trap, or with mange:** do not pull it off; call a rehabber. [Glue traps](https://ahnow.org/resources.php#gluetrap), [mange](https://ahnow.org/resources.php#animalmange).
 6. **Nobody answering?** Ask to join [NYC Emergency Animal Rescue](/org/nyc-emergency-animal-rescue) on Facebook (https://www.facebook.com/groups/nycemergencyanimalrescue/) and post the animal, where it is and a photo: members across the city help find a rehabber or transport. Keep calling the numbers above too.
 
-**To report** someone keeping, selling or killing protected wildlife: [the federal tip line](/org/usfws-wildlife-crime-tip-line), (844) 397-8477, anonymously if you like, or [DEC Region 2](/org/nys-dec-region-2).
+**To report** someone keeping, selling or killing protected wildlife: [the federal tip line](/org/usfws-wildlife-crime-tip-line), (844) 397-8477 or its online tip form, https://www.fws.gov/wildlife-crime-tips, anonymously if you like, or [DEC Region 2](/org/nys-dec-region-2).
 
 The rest of this page explains each of these, animal by animal.
 

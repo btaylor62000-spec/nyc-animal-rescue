@@ -83,6 +83,16 @@ export const GUIDE_LISTINGS: Record<string, ListingBlock[]> = {
     animals: ['wildlife', 'marine'],
     // As the wildlife card: find one open now, then the city's main rehab.
     lead: ['animal-help-now-wildlife-emergency-finder', 'the-wild-bird-fund'],
+  }, {
+    // Someone killing, trapping or selling wildlife: 311 first, as on every
+    // report list, then the federal tip line, which takes crimes against
+    // protected species (owner asked, 2026-12-09, why the tip line had been
+    // put first; there was no good reason). Birds are included: wild birds
+    // are protected by federal law too.
+    heading: 'Report a wildlife crime',
+    need: 'report-cruelty',
+    animals: ['wildlife', 'bird-wild', 'marine'],
+    lead: ['nyc-311', 'usfws-wildlife-crime-tip-line'],
   }],
   'found-kittens-outside': [
     { heading: 'Kitten nurseries: newborn kittens and pregnant cats', need: 'neonatal', animals: ['cat'] },

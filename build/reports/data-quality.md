@@ -25,12 +25,12 @@ Generated 2026-12-09 from the source workbooks and the wildlife guide.
 | wildlife | 41 |
 | farm | 40 |
 | small-mammal | 40 |
-| bird-wild | 29 |
+| bird-wild | 30 |
 | amphibian | 21 |
 | fish | 21 |
 | equine | 19 |
 | pigeon | 18 |
-| marine | 17 |
+| marine | 18 |
 | invertebrate | 17 |
 
 ### By need
@@ -52,8 +52,8 @@ Generated 2026-12-09 from the source workbooks and the wildlife guide.
 | colony-care | 36 |
 | financial-aid | 30 |
 | medical-special-needs | 28 |
-| legal | 25 |
 | education | 25 |
+| legal | 24 |
 | senior | 23 |
 | sanctuary | 20 |
 | lost-found | 18 |
@@ -62,8 +62,8 @@ Generated 2026-12-09 from the source workbooks and the wildlife guide.
 | behavior-training | 14 |
 | transport | 13 |
 | microchip | 12 |
+| report-cruelty | 12 |
 | domestic-violence | 11 |
-| report-cruelty | 11 |
 | pet-loss | 9 |
 | neonatal | 7 |
 | trap-bank | 5 |
@@ -406,7 +406,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Pets in a disaster or evacuation | 4330 |
 | Keeping your pet if you are losing your home | 6488 |
 | Save a shelter animal from euthanasia: ACC's at-risk list (the New Hope Program) | 15801 |
-| Reporting animal abuse or neglect | 6987 |
+| Reporting animal abuse or neglect | 7351 |
 | Animal emergencies and poison control | 5129 |
 | Low-cost cat clinics and trap banks | 3864 |
 | Community cats, colonies and starting TNR | 7918 |
@@ -418,7 +418,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Dog behaviour, training and legal questions | 6166 |
 | Lost or found a dog | 3964 |
 | Breed-specific dog rescue | 20697 |
-| Found injured or orphaned wildlife | 17880 |
+| Found injured or orphaned wildlife | 17944 |
 | Exotic pet emergencies | 4076 |
 | Help paying for veterinary care | 9895 |
 | Rehoming a rabbit, bird, reptile or small animal | 3454 |
