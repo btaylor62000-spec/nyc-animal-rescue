@@ -254,8 +254,10 @@ rule. Now:
   opens an issue if the month's audit has not appeared.
 - **The federal wildlife crime tip line is listed** (it was guidance-only).
   Tagged "Report cruelty or neglect" for wildlife, wild birds, marine life and
-  fish, and nothing else. It leads the wildlife guide's new list "Report a
-  wildlife crime" (then 311), is a line in the report-abuse guide with its
+  fish, and nothing else. It is second, after 311, on the wildlife guide's
+  new list "Report a wildlife crime" (311 leads every report list; it was
+  first for an hour until the owner asked why, and there was no good
+  reason), is a line in the report-abuse guide with its
   online form, and the wildlife guide's sentence takes the form from the
   record. `understand.ts` reads "report someone selling/killing wildlife",
   "poaching" and "wildlife crime" as a report, not a rescue (tested).
