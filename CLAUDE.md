@@ -244,6 +244,22 @@ rule. Now:
   every borough) **and Int. 1098** (vets posting prices), and checks the
   one-topic rule with the assistant harness.
 
+### Changed 2026-12-09: the audit tells the owner; wildlife crime reports
+
+- **The monthly guide audit** is a Claude scheduled task that runs as the
+  owner's own GitHub account, and GitHub emails nobody about their own pull
+  request or comment. On 2026-12-01 it failed at once on a usage limit and
+  nobody knew. The watchdog now announces each open `guide-audit-*` pull
+  request once (as the Actions bot, mentioning `NOTIFY`), and from the 3rd
+  opens an issue if the month's audit has not appeared.
+- **The federal wildlife crime tip line is listed** (it was guidance-only).
+  Tagged "Report cruelty or neglect" for wildlife, wild birds, marine life and
+  fish, and nothing else. It leads the wildlife guide's new list "Report a
+  wildlife crime" (then 311), is a line in the report-abuse guide with its
+  online form, and the wildlife guide's sentence takes the form from the
+  record. `understand.ts` reads "report someone selling/killing wildlife",
+  "poaching" and "wildlife crime" as a report, not a rescue (tested).
+
 ### Changed 2026-11-26: the Mayor's Office of Animal Welfare answered
 
 Asked by the owner in writing, the Mayor's Office of Animal Welfare said: a

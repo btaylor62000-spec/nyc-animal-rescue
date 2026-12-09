@@ -14,10 +14,15 @@ import type { Org } from '../types.ts';
  * avian-flu reporting line as if it were help for the bird, or a
  * law-enforcement tip line as if it were a rescue. The injured-bird guide
  * cites both, with the context that says what they are for.
+ *
+ * The federal wildlife crime tip line left this list on 2026-12-09 (owner:
+ * a resource updated on its page must show the same in Find help, Ask and
+ * the guides). It is tagged only "Report cruelty or neglect" for wildlife,
+ * so it appears to someone reporting a wildlife crime and to nobody looking
+ * for help with an animal.
  */
 export const GUIDANCE_ONLY: ReadonlySet<string> = new Set([
   'usda-report-sick-birds-line',
-  'usfws-wildlife-crime-tip-line',
 ]);
 
 /**

@@ -25,6 +25,7 @@ on:
 permissions:
   actions: write
   issues: write
+  pull-requests: read
 
 # Who GitHub emails when a person is needed. The owner reads GitHub as
 # boombaporiginalrap; btaylor62000-spec owns the repository. Every notice went
@@ -113,4 +114,26 @@ jobs:
               tell monthly-discovery "Monthly discovery — new resources and coverage" \
                 "Monthly discovery has not completed this month, and starting it automatically has not worked. Its runs are on the Actions tab; the most recent failure says why."
             fi
+          fi
+
+          # The monthly guide audit runs as a Claude scheduled task under the
+          # owner's own GitHub account, and GitHub emails nobody about their
+          # own pull request or their own comment. On 2026-12-01 it failed at
+          # once on a usage limit and nobody knew for eight days. So this bot
+          # announces each audit pull request, once, and says when a month's
+          # audit has not appeared by the 3rd.
+          month=$(date -u +%Y-%m)
+          gh api "repos/$REPO/pulls?state=open&per_page=50" \
+            --jq '.[] | select(.head.ref | startswith("guide-audit-")) | "\(.number) \(.title)"' |
+          while read -r num title; do
+            told=$(gh api "repos/$REPO/issues/$num/comments?per_page=100" --jq '[.[] | select(.user.login == "github-actions[bot]")] | length')
+            if [ "$told" = "0" ]; then
+              gh api "repos/$REPO/issues/$num/comments" -f body="$WHO the monthly guide audit is ready for you: $title. What it checked, fixed and could not settle is in docs/ in this pull request. Nothing changes on the site until you merge it." >/dev/null
+              echo "Announced audit pull request #$num."
+            fi
+          done
+          audits=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref | startswith(\"guide-audit-$month\"))] | length")
+          if [ "$day" -ge 3 ] && [ "$audits" = "0" ]; then
+            tell guide-audit "Monthly guide audit has not run" \
+              "This month's guide audit has not opened its pull request. It is a scheduled task in your Claude account (Monthly guide audit), not on GitHub; it can be started again from Claude, or ask Claude to run it."
           fi
