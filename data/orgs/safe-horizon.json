@@ -34,8 +34,14 @@
   "region_note": "SHELTERS - missing from the site, found on the Mayor's Alliance surrender page and checked on the shelter's own site 2026-11-04",
   "phones": [
     {
+      "value": "8006214673",
+      "display": "(800) 621-4673",
+      "label": "24/7 hotline (HOPE)"
+    },
+    {
       "value": "2125777700",
-      "display": "(212) 577-7700"
+      "display": "(212) 577-7700",
+      "label": "Head office, business hours only"
     }
   ],
   "emails": [],
@@ -45,7 +51,7 @@
   "geo": null,
   "address": null,
   "hours": null,
-  "notes": "Main line (212) 577-7700; its 24-hour domestic violence hotline is the city's, 1-800-621-4673. Listed in AWI's Safe Havens for Pets directory (last re-checked by AWI 2025-12-03) as partnering with animal shelters, foster programmes and boarding for survivors' pets. Ask about keeping your pet safe when you call. Contacts as AWI's directory gives them, read 2026-11-04; not yet confirmed on the organization's own site.",
+  "notes": "Runs the city's 24/7 hotline, 1-800-621-4673 (HOPE), for anyone who has experienced domestic violence, abuse or crime; ask about keeping your pet safe when you call. (212) 577-7700 is its head office, business hours only: not for a crisis. Listed in AWI's Safe Havens for Pets directory (last re-checked by AWI 2025-12-03) as partnering with animal shelters, foster programmes and boarding for survivors' pets.",
   "type_raw": "Domestic violence and crime victim services; partners with animal shelters, foster programmes and boarding so a pet is kept safe while its owner seeks safety",
   "confidence": "Medium",
   "status": "active",
@@ -53,7 +59,7 @@
   "source_urls": [
     "https://www.safehavensforpets.org/"
   ],
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-09",
   "section": "SHELTERS - missing from the site, found on the Mayor's Alliance surrender page and checked on the shelter's own site 2026-11-04",
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
@@ -61,7 +67,17 @@
   "last_checked": "2026-11-30",
   "check_status": "ok",
   "consecutive_failures": 0,
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-09",
+      "field": "phones",
+      "from": "(212) 577-7700",
+      "to": "(800) 621-4673 (24/7 hotline), (212) 577-7700 (head office, business hours)",
+      "evidence_url": "https://www.safehorizon.org/contact-us/",
+      "source": "manual",
+      "note": "Monthly guide audit, read in a browser 2026-12-09. Safe Horizon's contact page: \"Safe Horizon operates the NYC Hotline, a 24/7, 365 day a year number ... Call the Hotline 800-621-4673 (HOPE)\" and \"For any other inquiries, contact our administrative headquarters during business hours at 212-577-7700\". The card sends survivors to Safe Horizon, so the hotline comes first; the head-office number is kept and labelled, not removed."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }

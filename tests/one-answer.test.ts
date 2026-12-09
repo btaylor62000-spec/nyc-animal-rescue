@@ -95,6 +95,14 @@ test('the reader understands everyday wording', () => {
     ['my landlord says no pets', 'legal', []],
     ['found kittens in my yard', 'neonatal', ['cat']],
     ['my parrot is sick', 'exotic-vet', ['bird-companion']],
+    // Monthly audit, 2026-12: an emergency must not become a referral question.
+    ['my dog ate rat poison, who do I call?', 'poison-control', ['dog']],
+    ['my cat was hit by a car, who should I call?', 'emergency-vet', ['cat']],
+    ['I need legal help with my dog', 'legal', ['dog']],
+    ['my partner hurts me and my pet', 'domestic-violence', []],
+    ['I am losing my home, where can my pet stay?', 'boarding', []],
+    ['where is a vet for my parrot?', 'exotic-vet', ['bird-companion']],
+    ['who do I call?', 'referral', []],
   ];
   for (const [q, need, animals] of cases) {
     const u = understand(q);

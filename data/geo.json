@@ -494,10 +494,10 @@
    "matched": "1215 2ND AVE, NEW YORK, NY, 10065"
   },
   "veg-carle-place": {
-   "query": "204b Glen Cove Road, Carle Place, NY 11514",
-   "lat": 40.74775,
-   "lon": -73.61769,
-   "matched": "204B GLEN COVE RD, CARLE PLACE, NY, 11514"
+   "query": "210 Glen Cove Road 2A, Carle Place, NY 11514",
+   "lat": 40.74813,
+   "lon": -73.61778,
+   "matched": "210 GLEN COVE RD, CARLE PLACE, NY, 11514"
   },
   "veg-chelsea": {
    "query": "735 6th Avenue, New York, NY 10010",
