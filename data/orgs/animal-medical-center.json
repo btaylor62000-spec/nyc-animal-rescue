@@ -52,7 +52,8 @@
     },
     {
       "value": "2128387053",
-      "display": "(212) 838-7053"
+      "display": "(212) 838-7053",
+      "label": "Appointments: press 9 for other departments"
     }
   ],
   "emails": [
@@ -139,6 +140,15 @@
       "evidence_url": "https://www.amcny.org/pet-owners/specialties/urgent-care/",
       "source": "manual",
       "note": "AMC's own urgent care page: '24/7 Urgent Care Hotline. Our experienced ER staff is on hand to answer your questions before you arrive at AMC. Call us 24/7 at 212-329-8608.' Added as a second line; the main line stays first."
+    },
+    {
+      "date": "2026-12-09",
+      "field": "phones",
+      "from": "(212) 838-7053",
+      "to": "(212) 838-7053, labelled appointments",
+      "evidence_url": "https://www.amcny.org",
+      "source": "manual",
+      "note": "The owner rang it on 2026-12-09: it is mainly the line to make or change an appointment, and pressing 9 reaches other departments. Kept, and labelled, though no AMC page read on 2026-12-09 shows it (the December audit's question)."
     }
   ],
   "privacy_hold": false,

@@ -66,6 +66,11 @@ The rule first: only NYS-licensed wildlife rehabilitators may legally handle wil
 
 There are NO NYC-licensed wildlife rehabilitators who can take raccoons, skunks or bats, because these are classified as Rabies Vector Species (RVS) in New York and require a special RVS license. Licensed RVS rehabbers exist in surrounding counties - find them via the DEC rehabber search (select 'bats, raccoons, or skunks' and search county by county). For an RVS animal in the city: stay away, do not touch or feed it, call 311 and ask for the Urban Park Rangers, and file the parks online report; call 911 too if there's a risk to people or the animal. About raccoons only, the Mayor’s Office of Animal Welfare wrote to us in November 2026: “For sightings of raccoons, please do not call 311, 911, DEC or “a professional” unless the raccoon is clearly injured or sick. Raccoons picked up by authorities or pest control companies are automatically euthanized because they are a rabies vector species, even if they are perfectly healthy. In other words, if you see a raccoon (even during the day, which just means they are hungry), please leave them alone.” If you've had contact with an RVS animal, contact your doctor immediately. Any mammal can carry rabies. (For coyote questions: Gotham Coyote Project - seeing a coyote in NYC is usually not cause for alarm.)
 
+## If an animal bites or scratches you
+
+- If a wild or stray animal bites or scratches you, wash the wound with soap and water, call your doctor, and call 311 to report the bite. That is [the city Health Department's advice](https://www.nyc.gov/site/doh/health/health-topics/rabies.page).
+- The Health Department also says to tell your doctor if you woke up to find a bat in the room, or found one in a room where a child had been alone.
+
 ## Seals, whales, dolphins and sea turtles
 
 - NY Marine Mammal & Sea Turtle Stranding Hotline: 631-369-9829 (24 hours), operated by the New York Marine Rescue Center (Riverhead), the only NY facility permitted to rehabilitate marine mammals and sea turtles. Keep your distance, keep dogs away, and call - do NOT attempt to move the animal. A seal resting ('hauled out') on a beach is often healthy; reporting lets trained responders assess it. Program contact: mmontello@nymarinerescue.org.

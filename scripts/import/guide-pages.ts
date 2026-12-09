@@ -251,6 +251,9 @@ export const GUIDE_PAGES: TabSpec[] = [
       'A second directory',
       'More situations',
       'Raccoons, skunks and bats',
+      // A person bitten: one line in the city Health Department's words, not
+      // a guide of its own (owner, 2026-12-09: the site gives no medical advice).
+      'If an animal bites or scratches you',
       'Seals, whales',
       'Wild turtles',
       'Hawks, owls',

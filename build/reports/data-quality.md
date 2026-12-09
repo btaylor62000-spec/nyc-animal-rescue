@@ -7,7 +7,7 @@ Generated 2026-12-09 from the source workbooks and the wildlife guide.
 - **520** organizations after de-duplication
 - **92** duplicate clusters merged
 - **26** guide pages generated
-- **18** entries flagged as not currently active
+- **19** entries flagged as not currently active
 - **3** entries with no way at all to make contact
 - **1** personal contact details withheld
 
@@ -94,8 +94,8 @@ Generated 2026-12-09 from the source workbooks and the wildlife guide.
 
 | Status | Organizations |
 | --- | ---: |
-| active | 502 |
-| retired | 12 |
+| active | 501 |
+| retired | 13 |
 | hiatus | 3 |
 | relocated | 3 |
 
@@ -198,6 +198,7 @@ Mostly entries extracted from guide prose, which carried no verification date of
 - **Elmhurst Animal Emergency Hospital** — `retired`: Closed: its phone number is out of service (checked by phone on 2026-11-04). For an emergency in Queens, see the 24-hour hospitals in the directory.
 - **Feather Friends Parrot Adoption Services** — `retired`: Not listed: we could find no sign it is still taking birds. For a parrot, see Northeast Avian Rescue or the Long Island Parrot Society.
 - **Harlem Cats** — `hiatus`: Checked 2026-11-04: its Instagram says the group is on a hiatus while travelling the world, and its website (harlemcats.com) no longer exists. Message it on Instagram or Facebook before relying on it.
+- **Helping Pets and People in Crisis (Mayor's Alliance)** — `retired`: This programme has ended. The Mayor's Alliance's own page describes it in the past tense, and says its toolkit is being handed to another organization that will be linked from that page once the move is finished. For boarding in a crisis, see Animal Haven, ACC's Community Pets programme and PAWS NY.
 - **Magnificat Cat Rescue and Rehoming** — `retired`: Closed: its last post, in 2023, says so.
 - **MeowRoof** — `retired`: No longer operating as far as we can tell: New York State lists its corporation as inactive, and its website no longer exists.
 - **Muffin's Pet Connection - MAMA Program** — `retired`: This programme's website now belongs to an unrelated business, and nothing shows the coupon still runs. For low-cost spay/neuter, see the guide Low-cost clinics and trap banks.
@@ -402,9 +403,9 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | An animal is trapped | 3637 |
 | Found kittens outside | 2512 |
 | An animal left alone in a home | 2558 |
-| Leaving an abusive home with your pet | 4662 |
+| Leaving an abusive home with your pet | 4789 |
 | Pets in a disaster or evacuation | 4330 |
-| Keeping your pet if you are losing your home | 6488 |
+| Keeping your pet if you are losing your home | 6335 |
 | Save a shelter animal from euthanasia: ACC's at-risk list (the New Hope Program) | 15801 |
 | Reporting animal abuse or neglect | 7351 |
 | Animal emergencies and poison control | 5129 |
@@ -418,7 +419,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Dog behaviour, training and legal questions | 6166 |
 | Lost or found a dog | 3964 |
 | Breed-specific dog rescue | 20697 |
-| Found injured or orphaned wildlife | 17944 |
+| Found injured or orphaned wildlife | 18383 |
 | Exotic pet emergencies | 4076 |
 | Help paying for veterinary care | 9895 |
 | Rehoming a rabbit, bird, reptile or small animal | 3454 |
