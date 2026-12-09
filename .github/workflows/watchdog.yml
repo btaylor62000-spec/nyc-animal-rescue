@@ -133,7 +133,8 @@ jobs:
             fi
           done
           audits=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref == \"guide-audit-$month\")] | length")
-          if [ "$audits" = "0" ] && [ "$day" -ge 2 ]; then
+          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
+          if [ "$audits" = "0" ] && [ -z "$reported" ] && [ "$day" -ge 2 ]; then
             au_fail=$(fails guide-audit.yml "$month_start")
             if [ "$au_fail" -lt 2 ] && ! busy guide-audit.yml; then
               gh workflow run guide-audit.yml --repo "$REPO" && echo "Started the guide audit."

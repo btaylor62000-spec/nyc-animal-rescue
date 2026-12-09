@@ -53,7 +53,10 @@ jobs:
         run: |
           month=$(date -u +%Y-%m)
           opened=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref == \"guide-audit-$month\")] | length")
-          if [ "$opened" != "0" ]; then echo "This month's audit pull request already exists."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Done already: a pull request this month, or this month's report on
+          # main (an audit opened from another branch, as December 2026 was).
+          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
+          if [ "$opened" != "0" ] || [ -n "$reported" ]; then echo "This month's audit already exists."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           since=$(date -u +%Y-%m-01T00:00:00Z)
           failed=$(gh run list --repo "$REPO" --workflow guide-audit.yml --limit 60 --json conclusion,createdAt,databaseId \
