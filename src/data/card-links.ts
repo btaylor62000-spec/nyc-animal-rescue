@@ -62,6 +62,9 @@ export const CARD_ALIASES: Record<string, string> = {
   'ASPCA’s same-day waitlist': 'aspca-spay-neuter-nyc',
   'ASPCA Spay/Neuter': 'aspca-spay-neuter-nyc',
   'ASPCA’s free clinics': 'aspca-community-veterinary-clinic',
+  // Monthly audit, 2026-12: named in the low-cost dog care and wildlife cards, unlinked.
+  'VIP Petcare': 'vip-petcare-clinics',
+  DEC: 'nys-dec-region-2',
 };
 
 /*

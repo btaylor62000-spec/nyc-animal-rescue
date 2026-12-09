@@ -1,0 +1,171 @@
+# Monthly guide audit.
+#
+# Claude re-checks every guide and "at a glance" card against the
+# organizations' own sites, fixes what it can, and writes what it could not
+# settle to docs/guide-audit-YYYY-MM.md. This job then opens a pull request
+# and mentions the owner, so GitHub emails them. Nothing is live until the
+# owner merges it.
+#
+# Until 2026-12-09 this was a scheduled task in the owner's Claude account.
+# It failed twice without anyone knowing: on 2026-12-01 at once on a usage
+# limit, and when started again it did the whole audit and then could not
+# push, because that task had no write access to the repository. The owner
+# asked for it to be scheduled on GitHub with the other checks, so it is.
+#
+# It needs one repository secret, CLAUDE_CODE_OAUTH_TOKEN, which runs Claude
+# on the owner's own Claude subscription: no API key and no bill (rule 7).
+# Without it the job says so once, in an issue that mentions the owner.
+name: Monthly guide audit
+
+on:
+  schedule:
+    # Every two hours on the 1st to the 4th, off the hour, as discovery does:
+    # GitHub drops and delays scheduled starts. A try after a successful one
+    # stops within seconds, and the watchdog starts it if the month has none.
+    - cron: '19 */2 1-4 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: guide-audit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+# Who GitHub emails when a person is needed: the account the owner reads
+# GitHub as, and the one that owns the repository.
+env:
+  NOTIFY: boombaporiginalrap btaylor62000-spec
+
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.month.outputs.run }}
+    steps:
+      - id: month
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          month=$(date -u +%Y-%m)
+          opened=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref == \"guide-audit-$month\")] | length")
+          # Done already: a pull request this month, or this month's report on
+          # main (an audit opened from another branch, as December 2026 was).
+          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
+          if [ "$opened" != "0" ] || [ -n "$reported" ]; then echo "This month's audit already exists."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u +%Y-%m-01T00:00:00Z)
+          failed=$(gh run list --repo "$REPO" --workflow guide-audit.yml --limit 60 --json conclusion,createdAt,databaseId \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.createdAt >= \"$since\") | select(.conclusion == \"failure\")] | length")
+          # Two failures this month mean another try will not help; the
+          # watchdog tells the owner instead of trying every two hours.
+          if [ "$failed" -lt 2 ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "Failed $failed times this month; standing down."; echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
+  audit:
+    needs: due
+    if: needs.due.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check the Claude token is set
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -n "$TOKEN" ] && exit 0
+          WHO=$(for u in $NOTIFY; do printf "@%s " "$u"; done)
+          title="Monthly guide audit has not run"
+          msg="$WHO the monthly guide audit now runs on GitHub, and it needs one setting before it can: a repository secret named CLAUDE_CODE_OAUTH_TOKEN, which lets it use your Claude subscription (no API key, no bill). Ask Claude to walk you through it; it is set once and never again."
+          num=$(gh api "repos/$REPO/issues?state=all&per_page=50" --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -z "$num" ]; then gh api "repos/$REPO/issues" -f title="$title" -f body="$msg" -f "labels[]=guide-audit" >/dev/null
+          else gh api -X PATCH "repos/$REPO/issues/$num" -f state=open >/dev/null; gh api "repos/$REPO/issues/$num/comments" -f body="$msg" >/dev/null; fi
+          echo "::error::CLAUDE_CODE_OAUTH_TOKEN is not set."; exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Start this month's branch
+        id: branch
+        run: |
+          b="guide-audit-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$b"
+          echo "name=$b" >> "$GITHUB_OUTPUT"
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # The same browser the weekly check uses, for pages drawn by JavaScript.
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+        continue-on-error: true
+
+      - name: Read the audit instructions
+        id: prompt
+        run: |
+          {
+            echo 'text<<END_OF_AUDIT_PROMPT'
+            cat .github/guide-audit/prompt.md
+            echo "Today is $(date -u +%Y-%m-%d); this month's report is docs/guide-audit-$(date -u +%Y-%m).md."
+            echo 'END_OF_AUDIT_PROMPT'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Audit
+        id: claude
+        continue-on-error: true
+        timeout-minutes: 150
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_args: >-
+            --max-turns 500
+            --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,TodoWrite"
+
+      - name: Open the pull request and tell the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+          BASE: ${{ steps.branch.outputs.base }}
+          FINISHED: ${{ steps.claude.outcome }}
+        run: |
+          WHO=$(for u in $NOTIFY; do printf "@%s " "$u"; done)
+          month=${BRANCH#guide-audit-}
+          report="docs/guide-audit-$month.md"
+          # Anything Claude left uncommitted is still its work: keep it.
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Guide audit $month: work left uncommitted when the audit ended"
+          if [ "$(git rev-list --count "$BASE"..HEAD)" = "0" ]; then
+            echo "::error::The audit produced nothing to review (Claude step: $FINISHED)."; exit 1
+          fi
+          git push -u origin "$BRANCH"
+          body="The monthly check of every guide and \"at a glance\" card against the organizations' own sites. What was checked, what was fixed and what needs a person are in \`$report\`. Nothing changes on the site until this is merged."
+          [ "$FINISHED" = "success" ] || body="$body
+
+          **The audit did not finish** (it may have hit a usage limit or the time limit). What it did is here; the report says how far it got."
+          num=$(gh api "repos/$REPO/pulls" -f title="Guide audit $month" -f head="$BRANCH" -f base=main -f body="$body" --jq .number)
+          gh api -X POST "repos/$REPO/issues/$num/assignees" $(for u in $NOTIFY; do printf -- "-f assignees[]=%s " "$u"; done) >/dev/null || true
+          # The owner's part, in the report's own words, so the email says it.
+          needs=""
+          [ -f "$report" ] && needs=$(awk '/^## Needs the owner/{f=1;next} /^## /{f=0} f' "$report" | sed '/^[[:space:]]*$/d' | head -40)
+          [ -n "$needs" ] || needs="See $report."
+          [ "$FINISHED" = "success" ] || needs="The audit did not finish; what it did is here.
+          $needs"
+          gh api "repos/$REPO/issues/$num/comments" -f body="$WHO the monthly guide audit is ready for you.
+
+          $needs" >/dev/null
+          # It ran: close the "has not run" notice if one is open.
+          old=$(gh api "repos/$REPO/issues?state=open&labels=guide-audit&per_page=20" --jq '[.[] | select(.title == "Monthly guide audit has not run")][0].number // empty')
+          [ -z "$old" ] || gh api -X PATCH "repos/$REPO/issues/$old" -f state=closed >/dev/null
+          [ "$FINISHED" = "success" ]

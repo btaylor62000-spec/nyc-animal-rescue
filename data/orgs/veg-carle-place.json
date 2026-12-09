@@ -32,12 +32,12 @@
   "intake_urls": [],
   "social": [],
   "geo": {
-    "lat": 40.74775,
-    "lon": -73.61769,
+    "lat": 40.74813,
+    "lon": -73.61778,
     "precision": "address"
   },
   "address": {
-    "street": "204b Glen Cove Road",
+    "street": "210 Glen Cove Road 2A",
     "city": "Carle Place",
     "zip": "11514"
   },
@@ -50,7 +50,7 @@
   "source_urls": [
     "https://www.veg.com/locations/new-york/carle-place"
   ],
-  "last_verified": "2026-11-04",
+  "last_verified": "2026-12-09",
   "section": "SHELTERS - missing from the site, found on the Mayor's Alliance surrender page and checked on the shelter's own site 2026-11-04",
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
@@ -58,7 +58,17 @@
   "last_checked": "2026-11-30",
   "check_status": "ok",
   "consecutive_failures": 0,
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-09",
+      "field": "address",
+      "from": "204b Glen Cove Road, Carle Place 11514",
+      "to": "210 Glen Cove Road 2A, Carle Place 11514",
+      "evidence_url": "https://www.veg.com/locations/new-york/carle-place",
+      "source": "manual",
+      "note": "Monthly guide audit, 2026-12-09: read in a browser (the page draws its details with JavaScript). VEG's own page gives \"210 Glen Cove Road 2A, Carle Place, NY 11514\", in the Plaza 200 shopping center at Glen Cove Road and Voice Rd; \"204\" is nowhere on it. Phone (516) 693-8859 and \"OPEN 24/7\" unchanged."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }

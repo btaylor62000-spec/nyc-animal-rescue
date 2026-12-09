@@ -36,7 +36,7 @@ const NEED_RULES: Array<[string, RegExp]> = [
   ['exotic-vet', /\b(exotic|avian|bird|rabbit|reptile) vets?\b|\bexotics vet\b/i],
   ['wildlife-rehab', /\bwildlife (rehab\w*|rescue\w*|cent(er|re))\b|\brehabber\w*\b|\bwildlife rehabilitat\w*\b/i],
   ['trap-bank', /\b(borrow|rent|loan|lend|get|need)( \w+)? (a |some )?(humane )?traps?\b|\btrap ?banks?\b|\bhumane traps?\b/i],
-  ['domestic-violence', /\b(domestic violence|abusive (home|partner|relationship|husband|wife|boyfriend|girlfriend)|leav\w* (an )?abus\w*|fleeing|my abuser|(husband|wife|partner|boyfriend|girlfriend) is abusive)\b/i],
+  ['domestic-violence', /\b(domestic violence|abusive (home|partner|relationship|husband|wife|boyfriend|girlfriend)|leav\w* (an )?abus\w*|fleeing|my abuser|(husband|wife|partner|boyfriend|girlfriend) is abusive|(husband|wife|partner|boyfriend|girlfriend|ex) (hurts|hits|beats|threatens|abuses) me)\b/i],
   // Someone harming an animal is a report, whatever the animal ("a man
   // kicking pigeons" is not a wildlife rescue), and so is a business keeping
   // animals badly.
@@ -61,22 +61,29 @@ const NEED_RULES: Array<[string, RegExp]> = [
   ['behavior-training', /\b(train\w*|behavio\w*|bit(ing|es) people|aggress\w*|reactiv\w*|barking|litter box|scratch\w* (furniture|everything))\b/i],
   ['lost-found', /\b(lost|missing|ran away|run away|found a (stray )?(dog|cat|pet|rabbit|parrot|bird)|stray (dog|cat))\b/i],
   ['surrender', /\b(give up|giving up|surrender\w*|rehom\w*|can.?t keep|new home for|find (a|my) \w+ a (new )?home)\b/i],
-  ['owner-support', /\b(help keep\w*|keep my (pet|cat|dog)|keeping (my|your) (pet|cat|dog)|help with my (pet|cat|dog))\b/i],
+  // "Legal help with my dog" is legal help (audit 2026-12), not owner support.
+  ['owner-support', /\b(help keep\w*|keep my (pet|cat|dog)|keeping (my|your) (pet|cat|dog)|(?<!legal )help with my (pet|cat|dog))\b/i],
   ['foster', /\bfoster\w*\b/i],
   ['adoption', /\badopt\w*\b/i],
-  ['boarding', /\b(board\w*|pet ?sit\w*|sitters?|kennel\w*|temporary care|somewhere (for|to keep) my)\b/i],
+  ['boarding', /\b(board\w*|pet ?sit\w*|sitters?|kennel\w*|temporary care|somewhere (for|to keep) my|where can my (pet|cat|dog) stay)\b/i],
   ['sanctuary', /\bsanctuar(y|ies)\b/i],
   ['transport', /\b(transport\w*|pet taxi|ride to the vet|ambulance|get (my|the) (pet|cat|dog) to)\b/i],
   ['legal', /\b(legal|lawyer|attorney|court|landlord|lease|evict\w*|no pets? (rule|clause|policy))\b/i],
   ['education', /\b(humane )?educat\w*\b|\b(class|classes|workshop\w*)\b/i],
   ['advocacy', /\badvoca\w*\b|\bat[- ]risk list\b|\bnew hope\b|\bkill list\b|\bdeath row\b/i],
   ['pet-loss', /\b(pet loss|grief|griev\w*|bereave\w*|passed away|my (pet|cat|dog) died)\b/i],
-  ['referral', /\breferral\w*\b|\bwho (do|should) i call\b|\bwhere do i start\b/i],
+  ['referral', /\breferral\w*\b/i],
   // Situations, when no service is named.
   ['wildlife-rehab', /\b(wild (animal|bird)s?|wildlife|squirrel\w*|raccoon\w*|opossum\w*|possum\w*|skunk\w*|deer|fox(es)?|coyote\w*|bats?|seal\w*|sea turtle\w*|whale\w*|dolphin\w*|pigeon\w*|sparrow\w*|hawk\w*|owl\w*|robin\w*|fledgl\w*|baby birds?|nestling\w*|injured birds?|hurt birds?|birds? (hit|that hit|hit our|on the (ground|sidewalk|pavement)))\b/i],
   ['poison-control', /\b(poison\w*|toxic|swallow\w*|ingest\w*|ate (a |an |some |my |the )?\w+|eaten|lil(y|ies)|antifreeze|chocolate|xylitol|rat bait|rodenticide)\b/i],
   ['emergency-vet', /\b(emergency|hit by (a )?(car|bike|truck|bus)|bleed\w*|seizure\w*|collaps\w*|can.?t (breathe|walk|stand)|not breathing|broken (leg|bone)|hurt|injur\w*|very (sick|ill)|dying|attack\w*|bitten|vomit\w*)\b/i],
   ['exotic-vet', /\b(rabbit|bunny|parrot|cockatiel|budgie|guinea pig|hamster|ferret|turtle|tortoise|lizard|snake|bearded dragon)\b.*\b(sick|ill|not eating|hurt|vet)\b/i],
+  ['exotic-vet', /\bvets? for (my|a|the|our) (rabbit|bunny|parrot|bird|cockatiel|budgie|guinea pig|hamster|ferret|turtle|tortoise|lizard|snake|bearded dragon)\b/i],
+  // Last (audit 2026-12): "who do I call" says nothing about what happened.
+  // It used to come before the situations, so "my dog ate rat poison, who do
+  // I call?" got the general referral list (311, the Better Business Bureau)
+  // instead of poison control.
+  ['referral', /\bwho (do|should) i call\b|\bwhere do i start\b/i],
 ];
 
 /*

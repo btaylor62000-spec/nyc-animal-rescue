@@ -919,6 +919,11 @@ export class Retriever {
       if (unwell && (/\b(my|your|our|pet|pets)\b/i.test(q) || !BIRD_WORDS_RE.test(q))) return 'exotic-pet-emergency';
     }
 
+    // A pet that ate poison is the emergency guide, even when the poison
+    // names an animal: "my dog ate rat poison" was routed to wildlife on
+    // "rat" (monthly audit, 2026-12).
+    if (has('poison-control') && (animal('dog') || animal('cat'))) return 'animal-emergency';
+
     // Wildlife first: it is the route people most often get wrong, and the
     // consequences of getting it wrong are the least reversible.
     if ((animal('wildlife') || animal('marine')) && !BIRD_WORDS_RE.test(q)) return 'found-wildlife';
