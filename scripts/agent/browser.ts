@@ -36,6 +36,7 @@ type Page = {
   goto(u: string, o: object): Promise<{ status(): number } | null>;
   waitForTimeout(ms: number): Promise<void>;
   content(): Promise<string>;
+  evaluate<T>(fn: () => T): Promise<T>;
   url(): string;
 };
 
@@ -87,7 +88,24 @@ async function render(url: string): Promise<RenderedPage | null> {
     // Numbers and addresses drawn by scripts arrive a moment after the page.
     await page.waitForTimeout(3000);
     const status = res?.status() ?? 0;
-    const html = (await page.content()).slice(0, AGENT.maxBytes);
+    // What a person sees, not the page's code. VEG's hospital pages grew past
+    // 1.5 MB of code in December 2026; cut to that length, each hospital's own
+    // number fell after the cut and what was left held ninety-odd tracking
+    // ids that look like phone numbers, so all 13 were flagged on 2026-12-14
+    // while every number was on screen. The visible text is small, has none
+    // of that, and leaves out hidden template links (the (212) 222-1234 of
+    // 2026-09-21). Escaped so htmlToText reads it back unchanged.
+    // Visible mailto: and tel: links too, for an address shown only as
+    // "Email us".
+    const visible = await page.evaluate(() => {
+      const links = [...document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]')]
+        .filter((a) => a.getClientRects().length > 0)
+        .map((a) => decodeURIComponent((a.getAttribute('href') ?? '').replace(/^(mailto|tel):/i, '').split('?')[0] ?? ''));
+      return `${document.body?.innerText ?? ''}\n${[...new Set(links)].join('\n')}`;
+    }).catch(() => null);
+    const html = visible
+      ? `<html><body>${visible.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</body></html>`.slice(0, AGENT.maxBytes)
+      : (await page.content()).slice(0, AGENT.maxBytes);
     return { url, finalUrl: page.url(), status, ok: status >= 200 && status < 400, html };
   } catch {
     return null;

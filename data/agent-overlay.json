@@ -4635,7 +4635,22 @@
     "lincoln-terrace-park-cats": {
       "last_checked": "2026-12-14",
       "check_status": "needs-review",
-      "consecutive_failures": 0
+      "consecutive_failures": 0,
+      "website": null,
+      "source_urls": [],
+      "confidence": "Medium",
+      "notes": "Hyper-local 501(c)(3) founded 2019. Colony care and rescue near Lincoln Terrace Park, Brooklyn. Its old website address now leads to an unrelated site, so reach it by email or Instagram.",
+      "change_log": [
+        {
+          "date": "2026-12-14",
+          "field": "website",
+          "from": "https://www.lincolnterraceparkcats.com",
+          "to": null,
+          "evidence_url": "https://www.lincolnterraceparkcats.com",
+          "source": "manual",
+          "note": "Weekly check 2026-12-14 flagged it; confirmed the same day: the domain answers 301 to https://mbah189art.vip/, whose page is titled 'MBAH189 | Forum Sepuh Khusus Orang Tua Encok' (an unrelated Indonesian site). The group lost the domain; nothing says it has stopped (Adopt-a-Pet still lists it, shelter 187104). Website and the /contact source removed so no reader is sent there; email and Instagram kept; confidence Medium because its own site can no longer confirm them."
+        }
+      ]
     },
     "lindas-feral-cat-assistance": {
       "last_checked": "2026-12-14",
@@ -5735,7 +5750,22 @@
     "north-brooklyn-cats": {
       "last_checked": "2026-12-14",
       "check_status": "needs-review",
-      "consecutive_failures": 0
+      "consecutive_failures": 0,
+      "website": null,
+      "source_urls": [],
+      "confidence": "Medium",
+      "notes": "All-volunteer 501(c)(3), no shelter. Help requests must include the location and one or two photos and come from the person needing help, not a third party. Its website was down on 2026-12-14 (the web host's blank page); reach it through Instagram or its adoption and foster form. Weekly adoption event Sundays 1-4pm at Bushwick Bark, 181 Irving Ave 11237 (check Instagram first).",
+      "change_log": [
+        {
+          "date": "2026-12-14",
+          "field": "website",
+          "from": "https://northbrooklyncats.org",
+          "to": null,
+          "evidence_url": "http://northbrooklyncats.org",
+          "source": "manual",
+          "note": "Weekly check 2026-12-14 flagged it; confirmed the same day: https answers with the web host's certificate (nyc007.arandomserver.com / hawkhost.com) and http with the host's default page (/cgi-sys/defaultwebpage.cgi), i.e. the site is no longer on its hosting. Nothing says the group has stopped (Petfinder NY922 and Adopt-a-Pet 78205 still list it); its monday.com adoption form answers 200. Website removed so no reader is sent to a blank page; the monthly guide audit re-checks the domain and restores it if the group's site returns."
+        }
+      ]
     },
     "northeast-avian-rescue": {
       "last_checked": "2026-12-14",

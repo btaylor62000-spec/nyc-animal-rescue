@@ -86,8 +86,8 @@ Generated 2026-12-14 from the source workbooks and the wildlife guide.
 
 | Confidence | Organizations |
 | --- | ---: |
-| Medium | 254 |
-| High | 217 |
+| Medium | 256 |
+| High | 215 |
 | Low | 49 |
 
 ### By operating status
@@ -113,7 +113,7 @@ These have neither phone, email, website, intake form nor a social channel. They
 - **Muffin's Pet Connection - MAMA Program** — SPAY/NEUTER & RESCUE CLINICS + MUNICIPAL SUPPORT
 - **VERG South** — BROOKLYN - 24-hour ER
 
-### Reachable only through social media (22)
+### Reachable only through social media (23)
 
 The weekly automated check cannot verify these, because Instagram and Facebook cannot be reliably scraped. They stay at Low confidence and carry a "verify via their social channel" note.
 
@@ -133,6 +133,7 @@ The weekly automated check cannot verify these, because Instagram and Facebook c
 - **Los Sures Cats Williamsburg** — instagram gatoslossures
 - **Midwood Kitty Cats / Cats of Midwood** — instagram midwood_kittycats
 - **Monroe Street Cats (Bed Stuy)** — instagram monroestreetcats
+- **North Brooklyn Cats** — instagram northbrooklyncats
 - **Oak Street Cat Gang / Death Row Cats NYC** — instagram oakstreetcatgang
 - **Ridgewood Rescue** — instagram ridgewoodrescue
 - **Sasha's Dream** — instagram sashasdreamccc
@@ -410,7 +411,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Reporting animal abuse or neglect | 7351 |
 | Animal emergencies and poison control | 5129 |
 | Low-cost cat clinics and trap banks | 3864 |
-| Community cats, colonies and starting TNR | 7918 |
+| Community cats, colonies and starting TNR | 7920 |
 | Cats needing specialist help | 6511 |
 | Lost or found a cat | 4407 |
 | Help keeping your cat | 8834 |

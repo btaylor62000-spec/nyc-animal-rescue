@@ -91,4 +91,4 @@ Most free services require you to be a Certified TNR Caretaker (free to become -
 
 ## Hands-on help (someone to trap with you, holding space, fosters):
 
-- Borough TNR groups that trap alongside you / take friendlies / hold (with contacts): Bronx Community Cats (bronxcommunitycats.org), ARQ (arqadopt.org), Ocean Hill Cats (info@oceanhillcats.com), Good Home (info@goodhomepetadoptions.org), Mama Chris SI (text 347-983-2240), Bushwick Street Cats (bushwickstreetcats@gmail.com), North Brooklyn Cats (northbrooklyncats.org/help), Flatbush Cats (help@flatbushcats.org). Match to the colony's neighborhood.
+- Borough TNR groups that trap alongside you / take friendlies / hold (with contacts): Bronx Community Cats (bronxcommunitycats.org), ARQ (arqadopt.org), Ocean Hill Cats (info@oceanhillcats.com), Good Home (info@goodhomepetadoptions.org), Mama Chris SI (text 347-983-2240), Bushwick Street Cats (bushwickstreetcats@gmail.com), North Brooklyn Cats (Instagram @northbrooklyncats), Flatbush Cats (help@flatbushcats.org). Match to the colony's neighborhood.
