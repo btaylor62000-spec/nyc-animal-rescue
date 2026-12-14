@@ -202,3 +202,29 @@ test('asked a guide line by name, the assistant answers from that guide', async 
   }
   assert.deepEqual(wrong, []);
 });
+
+test('a person bitten by a wild or stray animal is told the city\'s advice: a doctor and 311', () => {
+  // Owner, 2026-12-09: one line in the wildlife guide, not a guide of its own.
+  const corpus = JSON.parse(readFileSync('data/chat-corpus.json', 'utf8')) as Corpus;
+  const r = new Retriever(corpus);
+  for (const q of ['a bat bit me', 'a raccoon scratched my son', 'I was bitten by a squirrel', 'a stray cat bit me']) {
+    const g = r.retrieve(q, 10).guide;
+    assert.equal(g?.slug, 'found-wildlife', q);
+    assert.match(g?.heading ?? '', /^If an animal bites or scratches you/, q);
+    assert.match(g?.text ?? '', /doctor/, q);
+    assert.match(g?.text ?? '', /311/, q);
+  }
+  // Someone's dog, or one's own pet, keeps its own guide.
+  assert.equal(r.retrieve('a dog bit my daughter', 10).guide?.slug, 'dog-behavior-and-legal');
+  assert.doesNotMatch(r.retrieve('my dog bit me', 10).guide?.heading ?? '', /^If an animal bites/);
+});
+
+test('a person bitten gets 311 as the whole answer, with no "see all"', () => {
+  const corpus = JSON.parse(readFileSync('data/chat-corpus.json', 'utf8')) as Corpus;
+  const r = new Retriever(corpus);
+  for (const q of ['a stray cat bit me', 'a bat bit me']) {
+    const got = r.retrieve(q, 10);
+    assert.deepEqual(got.orgs.map((o) => o.id), ['nyc-311'], q);
+    assert.equal(got.complete, true, q);
+  }
+});

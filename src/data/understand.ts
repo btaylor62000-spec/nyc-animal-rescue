@@ -111,9 +111,28 @@ const ANIMAL_RULES: Array<[string, RegExp]> = [
 /** A bare "bird" with no other word: wild, unless the question says it is a pet. */
 const BARE_BIRD = /\bbirds?\b/i;
 
+/*
+ * A person bitten or scratched by an animal that is not their own pet. That is
+ * not a kind of animal help: the answer is 311 and one line in the city Health
+ * Department's words (see a doctor, report it), in the wildlife guide's "If an
+ * animal bites or scratches you" section (owner, 2026-12-09: a line, not a
+ * guide; no medical advice). Find help's search box and the assistant both use
+ * this, so both show 311 and that section. Someone's dog biting a person has
+ * its own reporting rules, in the dog guide, so dogs are left out unless stray.
+ * "Stray" used to make "a stray cat bit me" a question about TNR.
+ */
+const PERSON_BITTEN_RE = /\b(bit|bites|bitten|scratched)\s+(me|us|him|her|my (son|daughter|child|kid|baby|husband|wife|partner|friend|mom|dad|mother|father|brother|sister))\b|\b(i|we|he|she|they|my \w+) (was|were|got|have been|has been) (bitten|scratched)\b/i;
+const OWN_PET_RE = /\bmy (own )?(dog|cat|pet|puppy|kitten|rabbit|bunny|parrot|bird|ferret|hamster)\b/i;
+export function personBitten(question: string): boolean {
+  const q = question.replace(/[’']/g, "'");
+  return PERSON_BITTEN_RE.test(q) && !OWN_PET_RE.test(q) && !(/\bdogs?\b/i.test(q) && !/\bstray\b/i.test(q));
+}
+/** What answers a person bitten: 311 (the Health Department takes the report). */
+export const BITTEN_ANSWER = ['nyc-311'];
+
 export function understand(question: string): Understood {
   const q = question.replace(/[’']/g, "'");
-  const need = NEED_RULES.find(([, re]) => re.test(q))?.[0] ?? null;
+  const need = personBitten(q) ? null : NEED_RULES.find(([, re]) => re.test(q))?.[0] ?? null;
   // "Wildlife rehabber" names a service, not an animal: the reader's own
   // animal words decide (a rehabber for a pigeon is the pigeon list).
   const forAnimals = q.replace(/\bwildlife (rehab\w*|rehabilitat\w*|rescue\w*|cent(er|re)s?)\b/gi, '');

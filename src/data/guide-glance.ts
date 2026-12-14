@@ -397,6 +397,14 @@ export const GLANCE: Record<string, Glance> = {
         section: 'Raccoons, skunks and bats: no rehabber in the city may take them',
       },
       {
+        // The city Health Department's advice, nothing more (owner, 2026-12-09:
+        // one line, not a guide; the site gives no medical advice).
+        label: 'It bit or scratched someone', tone: 'now', verdict: 'See a doctor and call 311',
+        do: ['Wash the wound with soap and water.', 'Call your doctor, and call 311 to report the bite. That is the city Health Department’s advice.'],
+        contacts: [{ org: CITY, when: 'Report the bite' }],
+        section: 'If an animal bites or scratches you',
+      },
+      {
         label: 'A hurt deer, coyote or other big animal', tone: 'now', verdict: 'Stay back',
         do: ['Don’t go near it. Keep people and dogs back.', 'Call 311 in business hours, or DEC at any hour.', 'On a road, or anyone in danger? Call 911.'],
         contacts: [{ org: 'nys-dec-region-2', name: 'DEC (state wildlife office)', when: 'Dispatch, any hour', phone: 1 }, { org: CITY, when: 'Report it · in a park, it goes to NYC Parks' }],
@@ -748,7 +756,6 @@ export const GLANCE: Record<string, Glance> = {
       { org: CITY, when: 'Ask for Homebase, to help you stay housed' },
       { org: 'animal-haven', name: 'Animal Haven', when: 'Help in a housing emergency' },
       { org: ACC, name: 'Animal Care Centers (ACC)', when: 'Your pet stays home while they look for a place' },
-      { org: 'helping-pets-and-people-in-crisis', name: 'Helping Pets and People in Crisis', when: 'Boarding in a crisis' },
     ],
     steps: [
       { title: 'Not lost your home yet? Call 311', text: 'Ask for your local Homebase office. A counsellor can help you stay where you are, which keeps your pet with you.' },

@@ -1,13 +1,13 @@
 # Data quality report
 
-Generated 2026-12-09 from the source workbooks and the wildlife guide.
+Generated 2026-12-14 from the source workbooks and the wildlife guide.
 
 ## Totals
 
 - **520** organizations after de-duplication
 - **92** duplicate clusters merged
 - **26** guide pages generated
-- **18** entries flagged as not currently active
+- **19** entries flagged as not currently active
 - **3** entries with no way at all to make contact
 - **1** personal contact details withheld
 
@@ -86,16 +86,16 @@ Generated 2026-12-09 from the source workbooks and the wildlife guide.
 
 | Confidence | Organizations |
 | --- | ---: |
-| Medium | 254 |
-| High | 217 |
+| Medium | 256 |
+| High | 215 |
 | Low | 49 |
 
 ### By operating status
 
 | Status | Organizations |
 | --- | ---: |
-| active | 502 |
-| retired | 12 |
+| active | 501 |
+| retired | 13 |
 | hiatus | 3 |
 | relocated | 3 |
 
@@ -113,7 +113,7 @@ These have neither phone, email, website, intake form nor a social channel. They
 - **Muffin's Pet Connection - MAMA Program** — SPAY/NEUTER & RESCUE CLINICS + MUNICIPAL SUPPORT
 - **VERG South** — BROOKLYN - 24-hour ER
 
-### Reachable only through social media (22)
+### Reachable only through social media (23)
 
 The weekly automated check cannot verify these, because Instagram and Facebook cannot be reliably scraped. They stay at Low confidence and carry a "verify via their social channel" note.
 
@@ -133,6 +133,7 @@ The weekly automated check cannot verify these, because Instagram and Facebook c
 - **Los Sures Cats Williamsburg** — instagram gatoslossures
 - **Midwood Kitty Cats / Cats of Midwood** — instagram midwood_kittycats
 - **Monroe Street Cats (Bed Stuy)** — instagram monroestreetcats
+- **North Brooklyn Cats** — instagram northbrooklyncats
 - **Oak Street Cat Gang / Death Row Cats NYC** — instagram oakstreetcatgang
 - **Ridgewood Rescue** — instagram ridgewoodrescue
 - **Sasha's Dream** — instagram sashasdreamccc
@@ -142,49 +143,49 @@ The weekly automated check cannot verify these, because Instagram and Facebook c
 
 ### Verification older than 90 days (86)
 
-- **A Tail of Two Kitties** — last verified 2026-08-26 (106 days ago)
-- **AdvoCat Rescue, Inc.** — last verified 2026-08-26 (106 days ago)
-- **Amazing Animals Rescue and Adoptions** — last verified 2026-08-26 (106 days ago)
-- **ASPCA Spay/Neuter - NYC (Same-Day Waitlist + mobile + clinics)** — last verified 2026-08-26 (106 days ago)
-- **Astoria Cat Rescue, Inc.** — last verified 2026-08-26 (106 days ago)
-- **Backyard Cats of Bed-Stuy** — last verified 2026-08-26 (106 days ago)
-- **Barbey Street Cats** — last verified 2026-08-26 (106 days ago)
-- **Bed Stuy Kitty Crew** — last verified 2026-08-26 (106 days ago)
-- **Bedford Corners Community Cats (BC3)** — last verified 2026-08-26 (106 days ago)
-- **Bronx Community Cats** — last verified 2026-08-26 (106 days ago)
-- **Bronx Tails Cat Rescue** — last verified 2026-08-26 (106 days ago)
-- **Brooklyn Bridge Animal Welfare Coalition (BBAWC) / Brooklyn Cat Cafe** — last verified 2026-08-26 (106 days ago)
-- **Brooklyn Kitty Committee, Inc.** — last verified 2026-08-26 (106 days ago)
-- **Brooklyn Waterfront Cats** — last verified 2026-08-26 (106 days ago)
-- **Bushwick Street Cats** — last verified 2026-08-26 (106 days ago)
-- **Carroll Street Cat Club** — last verified 2026-08-26 (106 days ago)
-- **Cat Castle NYC** — last verified 2026-08-26 (106 days ago)
-- **Cats In The Cradle Rescue (CITCR)** — last verified 2026-08-26 (106 days ago)
-- **Cats 'n Queens** — last verified 2026-08-26 (106 days ago)
-- **Cats of Meow York (COMY)** — last verified 2026-08-26 (106 days ago)
-- **Eastchester Bay Stray Cat Project, Inc.** — last verified 2026-08-26 (106 days ago)
-- **Flatbush Cats** — last verified 2026-08-26 (106 days ago)
-- **For Animals Inc.** — last verified 2026-08-26 (106 days ago)
-- **For Blake's Sake Rescue, Inc.** — last verified 2026-08-26 (106 days ago)
-- **Good Home Pet Adoptions** — last verified 2026-08-26 (106 days ago)
-- **Greenpoint Cats** — last verified 2026-08-26 (106 days ago)
-- **Greenpoint Cats Club** — last verified 2026-08-26 (106 days ago)
-- **India Street Cats** — last verified 2026-08-26 (106 days ago)
-- **Itty Bitty City Kitties** — last verified 2026-08-26 (106 days ago)
-- **LIC Feral Feeders and Cat Rescue** — last verified 2026-08-26 (106 days ago)
-- **Lincoln Terrace Park Cats (LTPC)** — last verified 2026-08-26 (106 days ago)
-- **Los Sures Cats Williamsburg** — last verified 2026-08-26 (106 days ago)
-- **Loving Touch, Inc.** — last verified 2026-08-26 (106 days ago)
-- **Magnificat Cat Rescue and Rehoming** — last verified 2026-08-26 (106 days ago)
-- **Mama Chris Animal Rescue, Inc.** — last verified 2026-08-26 (106 days ago)
-- **MeowRoof** — last verified 2026-08-26 (106 days ago)
-- **Midwood Kitty Cats / Cats of Midwood** — last verified 2026-08-26 (106 days ago)
-- **Monroe Street Cats (Bed Stuy)** — last verified 2026-08-26 (106 days ago)
-- **Muffin's Pet Connection - MAMA Program** — last verified 2026-08-26 (106 days ago)
-- **NARN - Central Brooklyn (NARN-CB)** — last verified 2026-08-26 (106 days ago)
+- **A Tail of Two Kitties** — last verified 2026-08-26 (111 days ago)
+- **AdvoCat Rescue, Inc.** — last verified 2026-08-26 (111 days ago)
+- **Amazing Animals Rescue and Adoptions** — last verified 2026-08-26 (111 days ago)
+- **ASPCA Spay/Neuter - NYC (Same-Day Waitlist + mobile + clinics)** — last verified 2026-08-26 (111 days ago)
+- **Astoria Cat Rescue, Inc.** — last verified 2026-08-26 (111 days ago)
+- **Backyard Cats of Bed-Stuy** — last verified 2026-08-26 (111 days ago)
+- **Barbey Street Cats** — last verified 2026-08-26 (111 days ago)
+- **Bed Stuy Kitty Crew** — last verified 2026-08-26 (111 days ago)
+- **Bedford Corners Community Cats (BC3)** — last verified 2026-08-26 (111 days ago)
+- **Bronx Community Cats** — last verified 2026-08-26 (111 days ago)
+- **Bronx Tails Cat Rescue** — last verified 2026-08-26 (111 days ago)
+- **Brooklyn Bridge Animal Welfare Coalition (BBAWC) / Brooklyn Cat Cafe** — last verified 2026-08-26 (111 days ago)
+- **Brooklyn Kitty Committee, Inc.** — last verified 2026-08-26 (111 days ago)
+- **Brooklyn Waterfront Cats** — last verified 2026-08-26 (111 days ago)
+- **Bushwick Street Cats** — last verified 2026-08-26 (111 days ago)
+- **Carroll Street Cat Club** — last verified 2026-08-26 (111 days ago)
+- **Cat Castle NYC** — last verified 2026-08-26 (111 days ago)
+- **Cats In The Cradle Rescue (CITCR)** — last verified 2026-08-26 (111 days ago)
+- **Cats 'n Queens** — last verified 2026-08-26 (111 days ago)
+- **Cats of Meow York (COMY)** — last verified 2026-08-26 (111 days ago)
+- **Eastchester Bay Stray Cat Project, Inc.** — last verified 2026-08-26 (111 days ago)
+- **Flatbush Cats** — last verified 2026-08-26 (111 days ago)
+- **For Animals Inc.** — last verified 2026-08-26 (111 days ago)
+- **For Blake's Sake Rescue, Inc.** — last verified 2026-08-26 (111 days ago)
+- **Good Home Pet Adoptions** — last verified 2026-08-26 (111 days ago)
+- **Greenpoint Cats** — last verified 2026-08-26 (111 days ago)
+- **Greenpoint Cats Club** — last verified 2026-08-26 (111 days ago)
+- **India Street Cats** — last verified 2026-08-26 (111 days ago)
+- **Itty Bitty City Kitties** — last verified 2026-08-26 (111 days ago)
+- **LIC Feral Feeders and Cat Rescue** — last verified 2026-08-26 (111 days ago)
+- **Lincoln Terrace Park Cats (LTPC)** — last verified 2026-08-26 (111 days ago)
+- **Los Sures Cats Williamsburg** — last verified 2026-08-26 (111 days ago)
+- **Loving Touch, Inc.** — last verified 2026-08-26 (111 days ago)
+- **Magnificat Cat Rescue and Rehoming** — last verified 2026-08-26 (111 days ago)
+- **Mama Chris Animal Rescue, Inc.** — last verified 2026-08-26 (111 days ago)
+- **MeowRoof** — last verified 2026-08-26 (111 days ago)
+- **Midwood Kitty Cats / Cats of Midwood** — last verified 2026-08-26 (111 days ago)
+- **Monroe Street Cats (Bed Stuy)** — last verified 2026-08-26 (111 days ago)
+- **Muffin's Pet Connection - MAMA Program** — last verified 2026-08-26 (111 days ago)
+- **NARN - Central Brooklyn (NARN-CB)** — last verified 2026-08-26 (111 days ago)
 - …and 46 more
 
-### Never verified (54)
+### Never verified (53)
 
 Mostly entries extracted from guide prose, which carried no verification date of their own. They are set to Medium confidence and will get a real date after the first successful automated check.
 
@@ -198,6 +199,7 @@ Mostly entries extracted from guide prose, which carried no verification date of
 - **Elmhurst Animal Emergency Hospital** — `retired`: Closed: its phone number is out of service (checked by phone on 2026-11-04). For an emergency in Queens, see the 24-hour hospitals in the directory.
 - **Feather Friends Parrot Adoption Services** — `retired`: Not listed: we could find no sign it is still taking birds. For a parrot, see Northeast Avian Rescue or the Long Island Parrot Society.
 - **Harlem Cats** — `hiatus`: Checked 2026-11-04: its Instagram says the group is on a hiatus while travelling the world, and its website (harlemcats.com) no longer exists. Message it on Instagram or Facebook before relying on it.
+- **Helping Pets and People in Crisis (Mayor's Alliance)** — `retired`: This programme has ended. The Mayor's Alliance's own page describes it in the past tense, and says its toolkit is being handed to another organization that will be linked from that page once the move is finished. For boarding in a crisis, see Animal Haven, ACC's Community Pets programme and PAWS NY.
 - **Magnificat Cat Rescue and Rehoming** — `retired`: Closed: its last post, in 2023, says so.
 - **MeowRoof** — `retired`: No longer operating as far as we can tell: New York State lists its corporation as inactive, and its website no longer exists.
 - **Muffin's Pet Connection - MAMA Program** — `retired`: This programme's website now belongs to an unrelated business, and nothing shows the coupon still runs. For low-cost spay/neuter, see the guide Low-cost clinics and trap banks.
@@ -402,14 +404,14 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | An animal is trapped | 3637 |
 | Found kittens outside | 2512 |
 | An animal left alone in a home | 2558 |
-| Leaving an abusive home with your pet | 4662 |
+| Leaving an abusive home with your pet | 4789 |
 | Pets in a disaster or evacuation | 4330 |
-| Keeping your pet if you are losing your home | 6488 |
+| Keeping your pet if you are losing your home | 6335 |
 | Save a shelter animal from euthanasia: ACC's at-risk list (the New Hope Program) | 15801 |
 | Reporting animal abuse or neglect | 7351 |
 | Animal emergencies and poison control | 5129 |
 | Low-cost cat clinics and trap banks | 3864 |
-| Community cats, colonies and starting TNR | 7918 |
+| Community cats, colonies and starting TNR | 7920 |
 | Cats needing specialist help | 6511 |
 | Lost or found a cat | 4407 |
 | Help keeping your cat | 8834 |
@@ -418,7 +420,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Dog behaviour, training and legal questions | 6166 |
 | Lost or found a dog | 3964 |
 | Breed-specific dog rescue | 20697 |
-| Found injured or orphaned wildlife | 17944 |
+| Found injured or orphaned wildlife | 18383 |
 | Exotic pet emergencies | 4076 |
 | Help paying for veterinary care | 9895 |
 | Rehoming a rabbit, bird, reptile or small animal | 3454 |

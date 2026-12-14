@@ -239,7 +239,7 @@ export const GUIDE_PAGES: TabSpec[] = [
     file: WB_EXOTIC, tab: 'Wildlife rehabilitation', slug: 'found-wildlife',
     title: 'Found injured or orphaned wildlife',
     summary: 'Squirrels, rabbits, raccoons, deer, turtles and seals: who to call, and what not to do. Birds have their own guide.',
-    topics: ['injured wildlife', 'baby squirrel', 'baby rabbit', 'wild animal', 'rehabber', 'raccoon', 'bat', 'deer', 'turtle', 'seal'],
+    topics: ['injured wildlife', 'baby squirrel', 'baby rabbit', 'wild animal', 'rehabber', 'raccoon', 'bat', 'deer', 'turtle', 'seal', 'bit me', 'bitten by', 'scratched me', 'bit my'],
     prepend: wildlifeWhoToCall,
     // Who to call first, then the animals people actually find, then how to
     // find a rehabber, then everything else (reviewer, 2026-11-05).
@@ -251,6 +251,9 @@ export const GUIDE_PAGES: TabSpec[] = [
       'A second directory',
       'More situations',
       'Raccoons, skunks and bats',
+      // A person bitten: one line in the city Health Department's words, not
+      // a guide of its own (owner, 2026-12-09: the site gives no medical advice).
+      'If an animal bites or scratches you',
       'Seals, whales',
       'Wild turtles',
       'Hawks, owls',

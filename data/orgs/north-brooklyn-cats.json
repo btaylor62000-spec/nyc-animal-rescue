@@ -31,7 +31,7 @@
   "region_note": "NORTH BROOKLYN (Greenpoint / Williamsburg / Bushwick)",
   "phones": [],
   "emails": [],
-  "website": "https://northbrooklyncats.org",
+  "website": null,
   "intake_urls": [
     {
       "url": "https://forms.monday.com/forms/e0162f83fa9c6ed04c2d1096f2dc7e98",
@@ -48,14 +48,12 @@
   "geo": null,
   "address": null,
   "hours": null,
-  "notes": "All-volunteer 501(c)(3) (EIN 87-3147518), no shelter. Contact form ONLY. Help requests MUST include location + 1-2 photos and come directly from the person needing help (not a third party); don't call the store. Maintains an excellent Brooklyn rescue directory at /resources. Intake: Contact form on homepage Other channel: weekly event Sun 1-4pm, Bushwick Bark, 181 Irving Ave 11237",
+  "notes": "All-volunteer 501(c)(3), no shelter. Help requests must include the location and one or two photos and come from the person needing help, not a third party. Its website was down on 2026-12-14 (the web host's blank page); reach it through Instagram or its adoption and foster form. Weekly adoption event Sundays 1-4pm at Bushwick Bark, 181 Irving Ave 11237 (check Instagram first).",
   "type_raw": "TNR / rescue+adoption",
-  "confidence": "High",
+  "confidence": "Medium",
   "status": "active",
   "status_note": null,
-  "source_urls": [
-    "https://northbrooklyncats.org/"
-  ],
+  "source_urls": [],
   "last_verified": "2026-08-26",
   "section": "NORTH BROOKLYN (Greenpoint / Williamsburg / Bushwick)",
   "source_files": [
@@ -64,7 +62,17 @@
   "last_checked": "2026-12-14",
   "check_status": "needs-review",
   "consecutive_failures": 0,
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-14",
+      "field": "website",
+      "from": "https://northbrooklyncats.org",
+      "to": null,
+      "evidence_url": "http://northbrooklyncats.org",
+      "source": "manual",
+      "note": "Weekly check 2026-12-14 flagged it; confirmed the same day: https answers with the web host's certificate (nyc007.arandomserver.com / hawkhost.com) and http with the host's default page (/cgi-sys/defaultwebpage.cgi), i.e. the site is no longer on its hosting. Nothing says the group has stopped (Petfinder NY922 and Adopt-a-Pet 78205 still list it); its monday.com adoption form answers 200. Website removed so no reader is sent to a blank page; the monthly guide audit re-checks the domain and restores it if the group's site returns."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }

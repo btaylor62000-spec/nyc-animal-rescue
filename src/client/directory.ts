@@ -14,7 +14,7 @@
 import type MiniSearch from 'minisearch';
 import { buildIndex, runSearch, type SearchRecordLike } from '../data/search.ts';
 import { placeIn, servesBoroughs, servesZip } from '../data/area.ts';
-import { understand } from '../data/understand.ts';
+import { understand, personBitten, BITTEN_ANSWER } from '../data/understand.ts';
 import { guidesFor, type GuideTopics } from '../data/guide-match.ts';
 import { EMERGENCY_QUERY, compareKeys, distanceMiles, rankKey, type Origin } from '../data/rank.ts';
 import { openLabel, openState } from '../data/schedule.ts';
@@ -249,6 +249,9 @@ if (form && list) {
         }
       }
     }
+
+    // A person bitten: 311, as the assistant gives (understand.ts).
+    if (typed.q && personBitten(typed.q)) matched = new Set(BITTEN_ANSWER);
 
     showGuideHints(typed.q);
 

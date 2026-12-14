@@ -261,6 +261,43 @@ rule. Now:
   record. `understand.ts` reads "report someone selling/killing wildlife",
   "poaching" and "wildlife crime" as a report, not a rescue (tested).
 
+- **The Mayor's Alliance's "Helping Pets and People in Crisis" has ended**
+  (its own page, in the past tense; the owner, 2026-12-09). The listing is
+  retired and gone from both housing and abuse guides and the housing card.
+  ACC's own surrender page lists help for owners "escaping domestic
+  violence", now a line in the abuse guide. The page says its toolkit will be
+  linked once another non-profit takes it over: the audit prompt re-reads it
+  monthly. McPaw's crisis-boarding article was read and **not cited**: an
+  affiliate product-review site with no sources. What it says that matters
+  (Safe Escape grants, planning with friends, phone safety) was already in
+  the abuse guide from the organizations' own pages.
+- **A person bitten or scratched**: one line in the wildlife guide, in the
+  city Health Department's words (wash it, call your doctor, call 311), a tile
+  on the wildlife card, and the assistant answers "a bat bit me" from that
+  section (`personBitten` in `retrieve.ts`, tested). Owner: a line, not a
+  guide; the site gives no medical advice. Someone's dog biting a person
+  keeps the dog guide's bite-reporting section.
+- **AMC's (212) 838-7053 stays**, labelled appointments (press 9 for other
+  departments): the owner rang it.
+
+### Changed 2026-12-14: the weekly check reads what a person sees
+
+The weekly check of 2026-12-14 flagged 15. **13 were VEG hospitals, all
+wrong:** VEG's pages had grown past 1.5 MB of code, the browser read was cut
+at that length, each hospital's own number fell after the cut, and what was
+left held ninety-odd tracking ids shaped like phone numbers. Every number
+was on screen. `scripts/agent/browser.ts` now keeps the page's visible text
+and its visible `mailto:`/`tel:` links, not its code; a dry run of the 14 VEG
+records then re-confirmed 13 and flagged none. Hidden links stay out, which
+is what keeps a theme's placeholder number out.
+
+The other two were real: **Lincoln Terrace Park Cats** lost its domain (it
+forwards to an Indonesian gambling forum) and **North Brooklyn Cats'** site
+is off its hosting (the host's blank page). Neither shows any sign of
+closing. Both keep their listings with email, Instagram and forms; the
+websites were removed so no reader is sent there, confidence is Medium, and
+the monthly audit prompt re-checks both domains (item 7).
+
 ### Changed 2026-11-26: the Mayor's Office of Animal Welfare answered
 
 Asked by the owner in writing, the Mayor's Office of Animal Welfare said: a
