@@ -120,3 +120,12 @@ test('a person bitten is 311 and the wildlife guide, in Find help and the assist
   }
   for (const q of ['my dog bit me', 'a dog bit my daughter', 'my cat scratched me', 'my dog bites people']) assert.ok(!personBitten(q), q);
 });
+
+test('someone to look after a pet, or a building evacuated, is boarding in Find help too', () => {
+  for (const q of [
+    'my building was evacuated, I need someone to take care of my two cats, I can pay',
+    'is there somewhere that can watch my dog while I am in hospital',
+  ]) assert.equal(understand(q).need, 'boarding', q);
+  // Not every "take care of" is boarding.
+  assert.notEqual(understand("I can't afford to take care of my cat's vet bills").need, 'boarding');
+});

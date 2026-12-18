@@ -228,3 +228,23 @@ test('a person bitten gets 311 as the whole answer, with no "see all"', () => {
     assert.equal(got.complete, true, q);
   }
 });
+
+test('a building evacuated, or someone to look after a pet: somewhere for the pet meanwhile', () => {
+  const corpus = JSON.parse(readFileSync('data/chat-corpus.json', 'utf8')) as Corpus;
+  const r = new Retriever(corpus);
+  // 2026-12-18: this went to the hurricane guide with the emergency vets and
+  // poison control, and "I can pay" read as help with vet bills.
+  for (const q of [
+    'my building was evacuated, I need someone to take care of my two cats in Sunset Park, I can pay',
+    "there was a fire in my building and I can't go home, my cats",
+    'I need someone to look after my dog for two weeks',
+  ]) {
+    const got = r.retrieve(q, 10);
+    assert.equal(got.guide?.slug, 'keep-your-pet-if-you-lose-your-home', q);
+    assert.match(got.guide?.heading ?? '', /^Somewhere safe for your pet/, q);
+    assert.equal(got.orgs[0]?.id, 'animal-haven-community-engagement', q);
+    assert.ok(!got.orgs.some((o) => /poison|ambuvet|bluepearl/i.test(o.id)), q);
+  }
+  // A declared evacuation is still the disaster guide.
+  assert.equal(r.retrieve('hurricane evacuation with my dog', 10).guide?.slug, 'pets-in-a-disaster');
+});

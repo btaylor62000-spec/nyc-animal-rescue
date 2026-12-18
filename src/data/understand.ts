@@ -29,8 +29,18 @@ export interface Understood {
  * situations ("my cat ate something", "a hurt bird"), so someone who asks for
  * a thing by name gets that thing.
  */
+/*
+ * Someone who needs their pet looked after for a while (2026-12-18: "my
+ * building was evacuated, I need someone to take care of my two cats in
+ * Sunset Park, I can pay"). Read as boarding, ahead of the rules below:
+ * "pay" otherwise made it a vet-bills question, and "evacuated" a hurricane.
+ */
+export const DISPLACED_RE = /\b(building|apartment|home|house|place)\b.{0,30}\b(evacuat\w*|vacated|condemned|on fire|burn(ed|t|ing)|flooded)\b|\bvacate order\b|\bdisplaced\b|\b(fire|flood) (in|at) (my|our) (building|apartment|home|house)\b|\b(can.?t|cannot) (go|get) (back )?(home|into my (building|apartment))\b/i;
+export const TEMP_CARE_RE = /\b(someone|somebody|anyone|a person|who can|a place|somewhere)\b.{0,30}\b(take care of|look after|care for|watch|mind|hold|house)\b.{0,25}\b(pets?|cats?|kittens?|dogs?|pupp(y|ies)|animals?)\b/i;
+
 const NEED_RULES: Array<[string, RegExp]> = [
   // Asked for by name.
+  ['boarding', new RegExp(`${TEMP_CARE_RE.source}|(${DISPLACED_RE.source}).*\\b(pets?|cats?|kittens?|dogs?|pupp(y|ies)|animals?)\\b`, 'i')],
   ['poison-control', /\bpoison (control|hotline|helpline|line)\b|\bapcc\b/i],
   ['emergency-vet', /\b(emergency|e\.?r\.?|24[- ]?hour|urgent care) (vet|vets|animal hospital|hospital|clinic|room)\b|\bemergency vets?\b|\banimal hospital\b/i],
   ['exotic-vet', /\b(exotic|avian|bird|rabbit|reptile) vets?\b|\bexotics vet\b/i],

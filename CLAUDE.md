@@ -298,6 +298,20 @@ closing. Both keep their listings with email, Instagram and forms; the
 websites were removed so no reader is sent there, confidence is Medium, and
 the monthly audit prompt re-checks both domains (item 7).
 
+### Changed 2026-12-18: someone to look after a pet for a while
+
+"My building was evacuated, I need someone to take care of my two cats in
+Sunset Park, I can pay" got the hurricane guide, emergency vets and poison
+control. Now `DISPLACED_RE` (a building evacuated or on fire, a vacate
+order, can't go home) and `TEMP_CARE_RE` (someone to take care of, look
+after or watch a pet) in `understand.ts` read as boarding in Find help and
+the assistant, before "pay" can make it a vet-bills question. The assistant
+answers from the housing guide's "Somewhere safe for your pet in the
+meantime", whose list is led by Animal Haven (crisis boarding) and ACC.
+A declared evacuation (hurricane, flood) keeps the disaster guide. The
+boarding tag no longer fires on "No post-surgery boarding" (HSNY's clinic)
+or "private-boarding based" (NYC Second Chance boarding its own rescues).
+
 ### Changed 2026-11-26: the Mayor's Office of Animal Welfare answered
 
 Asked by the owner in writing, the Mayor's Office of Animal Welfare said: a

@@ -57,7 +57,7 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 | senior | 23 |
 | sanctuary | 20 |
 | lost-found | 18 |
-| boarding | 17 |
+| boarding | 15 |
 | wildlife-rehab | 15 |
 | behavior-training | 14 |
 | transport | 13 |

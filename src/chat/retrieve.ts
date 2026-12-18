@@ -12,7 +12,7 @@
  */
 import { servesBoroughs, servesZip } from '../data/area.ts';
 import { compareListing, leadFor, matchesTopic, type Lead } from '../data/topics.ts';
-import { understand, personBitten, BITTEN_ANSWER } from '../data/understand.ts';
+import { understand, personBitten, BITTEN_ANSWER, DISPLACED_RE, TEMP_CARE_RE } from '../data/understand.ts';
 import MiniSearch from 'minisearch';
 import { MINISEARCH_OPTIONS, processQuery, runSearch, type SearchRecordLike } from '../data/search.ts';
 import { ANIMAL_SYNONYMS, NEED_SYNONYMS, SPANISH_ANIMALS, SPANISH_NEEDS } from '../data/synonyms.ts';
@@ -359,8 +359,16 @@ export function extractSignals(question: string): Signals {
     needs.add('adoption');
     needs.add('foster');
   }
-  const housing = HOUSING_RE.test(q);
-  if (housing) needs.add('owner-support');
+  // Out of a home for now (a building evacuated, a vacate order, a fire) is
+  // the housing guide's situation too, and what is needed is somewhere for
+  // the pet meanwhile, not the hurricane guide and the emergency vets.
+  const displaced = DISPLACED_RE.test(q);
+  const housing = HOUSING_RE.test(q) || displaced;
+  if (HOUSING_RE.test(q)) needs.add('owner-support');
+  if (displaced || TEMP_CARE_RE.test(q)) {
+    needs.add('boarding');
+    needs.delete('financial-aid');
+  }
   // Reporting cruelty is a legal matter, so the tag that carries the police
   // and tip lines is added whether or not the wording tripped it on its own.
   if (abuse) needs.add('legal');
@@ -978,6 +986,10 @@ export class Retriever {
 
     if (has('legal') || has('licensing')) return exotic ? 'rehoming-an-exotic-pet' : 'dog-behavior-and-legal';
     if (has('behavior-training')) return animal('dog') ? 'dog-behavior-and-legal' : 'lost-and-found-cat';
+    // Someone to look after a cat or dog for a while: the housing guide's
+    // "Somewhere safe for your pet in the meantime", which lists the crisis
+    // boarding there is.
+    if (has('boarding') && !exotic && TEMP_CARE_RE.test(q)) return 'keep-your-pet-if-you-lose-your-home';
     if (has('boarding')) return exotic ? 'exotic-boarding-and-planning' : 'keeping-your-cat';
     /*
      * `advocacy` is, in this directory, almost entirely about the shelter's
@@ -999,6 +1011,11 @@ export class Retriever {
     if (routed === 'found-wildlife' && personBitten(question)) {
       const bite = [...this.chunks.values()].find((c) => c.slug === routed && c.heading.startsWith('If an animal bites or scratches you'));
       if (bite) return { slug: bite.slug, title: bite.title, heading: bite.heading, text: bite.text };
+    }
+    // Out of a home with a pet to place: the section that says where.
+    if (routed === 'keep-your-pet-if-you-lose-your-home' && signals.needs.includes('boarding') && (DISPLACED_RE.test(question) || TEMP_CARE_RE.test(question))) {
+      const meanwhile = [...this.chunks.values()].find((c) => c.slug === routed && c.heading.startsWith('Somewhere safe for your pet'));
+      if (meanwhile) return { slug: meanwhile.slug, title: meanwhile.title, heading: meanwhile.heading, text: meanwhile.text };
     }
     if (routed) {
       const inGuide = this.guideIndex

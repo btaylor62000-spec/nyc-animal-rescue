@@ -4269,11 +4269,6 @@
       "matched": "Free spay"
     },
     {
-      "tag": "boarding",
-      "field": "notes",
-      "matched": "boarding"
-    },
-    {
       "tag": "clinic",
       "field": "type",
       "matched": "clinic"

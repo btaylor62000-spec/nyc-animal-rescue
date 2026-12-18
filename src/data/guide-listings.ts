@@ -107,7 +107,10 @@ export const GUIDE_LISTINGS: Record<string, ListingBlock[]> = {
     { heading: 'Somewhere safe for your pet meanwhile', need: 'boarding' },
   ],
   'keep-your-pet-if-you-lose-your-home': [
-    { heading: 'Somewhere safe for your pet meanwhile', need: 'boarding' },
+    // Animal Haven boards pets through a housing crisis; ACC's deferred
+    // intake keeps the pet at home meanwhile. Both before the directories
+    // and the survivors' programmes (2026-12-18, a building evacuated).
+    { heading: 'Somewhere safe for your pet meanwhile', need: 'boarding', lead: ['animal-haven-community-engagement', 'animal-care-centers-of-nyc'] },
     { heading: 'Help keeping your pet', need: 'owner-support' },
   ],
   'keeping-your-cat': [

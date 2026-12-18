@@ -175,7 +175,11 @@ export const NEED_RULES: Rule<Need>[] = [
     pattern: /surrender prevention|keep.{0,5}your pet|owner support|crisis (support|boarding)|temporary (care|boarding)|housing (support|help)|domestic violence|eviction/i,
     fields: ALL,
   },
-  { tag: 'boarding', pattern: /\bboarding\b|pet.?sitting|\bsitters?\b|\bdaycare\b/i, fields: ALL },
+  // Not "No post-surgery boarding" (the Humane Society of New York's clinic)
+  // or "private-boarding based" (a rescue boarding its own animals): neither
+  // will look after someone's pet, and both led the cat boarding list a
+  // person whose building was evacuated would be sent (2026-12-18).
+  { tag: 'boarding', pattern: /(?<!\bno (post-surgery |overnight )?)(?<!private-)\bboarding\b(?! based)|pet.?sitting|\bsitters?\b|\bdaycare\b/i, fields: ALL },
   { tag: 'sanctuary', pattern: /\bsanctuary\b|lifelong care|lifetime (care|foster)|non-?releasable/i, fields: ALL },
   { tag: 'working-cat', pattern: /working cats?|barn cats?/i, fields: ALL },
   { tag: 'transport', pattern: /\btransport/i, fields: ALL },
