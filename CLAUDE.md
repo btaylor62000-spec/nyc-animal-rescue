@@ -298,6 +298,101 @@ closing. Both keep their listings with email, Instagram and forms; the
 websites were removed so no reader is sent there, confidence is Medium, and
 the monthly audit prompt re-checks both domains (item 7).
 
+### Changed 2026-12-18: someone to look after a pet for a while
+
+"My building was evacuated, I need someone to take care of my two cats in
+Sunset Park, I can pay" got the hurricane guide, emergency vets and poison
+control. Now `DISPLACED_RE` (a building evacuated or on fire, a vacate
+order, can't go home) and `TEMP_CARE_RE` (someone to take care of, look
+after or watch a pet) in `understand.ts` read as boarding in Find help and
+the assistant, before "pay" can make it a vet-bills question. The assistant
+answers from the housing guide's "Somewhere safe for your pet in the
+meantime", whose list is led by Animal Haven (crisis boarding) and ACC.
+A declared evacuation (hurricane, flood) keeps the disaster guide. The
+boarding tag no longer fires on "No post-surgery boarding" (HSNY's clinic)
+or "private-boarding based" (NYC Second Chance boarding its own rescues).
+
+### Changed 2026-12-18 (later): rescue groups, and checks that find weak spots
+
+Someone who found a friendly cat asked for "the cat rescues in Queens". Find
+help read it as a word search (112 mixed results, 20 at a time) and the
+assistant sent them to microchip registries; Makin' Biscuits, a Queens cat
+rescue, was in neither. Now:
+
+- **A new kind of help, "Rescue groups and shelters" (`rescue`)**, set by
+  the importer on every listing that adopts out, fosters or takes animals in
+  (`isRescueGroup` in `scripts/import/taxonomy.ts`, after every source,
+  override and correction). Not the Mayor's Alliance, a rehoming website,
+  hotlines or domestic-violence services. Never set `rescue` by hand.
+- **ACC is in every such list, and last** (`LAST_RESORT` in
+  `src/data/topics.ts`, applied by `compareListing` in the guides, the
+  directory and the assistant, with or without a location). The first
+  version left ACC out; the owner: "they can't refuse animals it's just not
+  the first place I would go". Do not take it out again. The same goes for
+  surrender and wildlife-rehab lists.
+- **Nobody knows whether a cat they found is a stray** (owner). ACC's own
+  page says both that it "doesn't accept healthy stray cats" (about cats
+  roaming outside, which may be a neighbour's) and, for a found pet, "you can
+  bring them to one of our shelters during business hours. Please give us a
+  call if you are coming in with a found pet!" The found-cat guide and both
+  found-pet cards say the second: tell ACC you found it. Do not put "ACC
+  does not take stray cats" in front of someone who found a cat.
+- **Pigeons:** read the notes first. AMC's ER takes critically ill birds
+  (the owner rang it, 2026-11-15), so it is on the pigeon list too, though
+  NYC Bird Alliance's list names it for raptors and waterfowl. From that
+  list (read 2026-12-18): the Wild Bird Fund takes rock and domestic
+  pigeons; ACC is "the last resort if all else fails. ACC will accept
+  injured birds, and transport them to WBF"; Volunteers for Wildlife "can
+  take anything (they don't usually take starlings or pigeons, but can give
+  a referral.)" -- not usually is not never, so it stays on the list. NYC
+  Pigeon Rescue Central is a pigeon rescuer (it was tagged for cats).
+- **Dogs as much as cats** (owner): "dog rescue in the Bronx", "I found a
+  friendly dog in Staten Island, where should I take it", "found a stray
+  dog" are tested in every borough.
+- **The assistant's guide follows Find help's reading** (full audit,
+  2026-12-18). It used to choose a guide from every word's tag at once, then
+  by shared words: "my dog is missing" opened the cat guide, "my neighbor is
+  abusing his cat" the TNR guide, "I can no longer keep my chicken" the cat
+  guide, "adopt a cat" the at-risk guide, "I can't afford to feed my cat"
+  the vet-bills guide. Now the kind of help and the animals are
+  `understand()`'s (`extractSignals`), a guide for another animal is never
+  given (`fitAnimal`), word matching never revives one, the section is
+  chosen by kind of help where a guide has one (`SECTION_FOR`), and a found
+  or lost animal opens that side. Where no guide is about what was asked
+  (adopting, fostering, grief), there is no guide.
+- **`tests/full-audit.test.ts`** (`scripts/dev/full-audit.ts`) asks every
+  wording in the bank (about 6,800) and fails on a guide for another animal,
+  a cat or dog guide for a question naming neither (trapping and TNR, and
+  breed rescue, excepted), the wrong side of a lost-and-found guide, or ACC
+  before another place in the city. It prints, for a person, each guide
+  that has no list for what was asked, and which boroughs have nothing for a
+  kind of help (25 rare cases, such as horse adoption: gaps in what exists).
+  Run it after any change to `understand.ts` or `retrieve.ts`.
+- **"Cat rescues in Queens", "no kill shelter", "I found a friendly cat in
+  Queens, where can I take it"** read as Rescue groups + the animal + the
+  place, in Find help and the assistant alike (62 for Queens cats). A found
+  pet opens the found-pet guide at its found side first (chip, flyers, found
+  report); a plain list of rescues gets no guide rather than a wrong one. A
+  wild animal's "rescue" is the wildlife rehabbers. Hurt or sick is still an
+  emergency. Both lost-and-found guides end with a rescue-groups-and-shelters list.
+- **No reordering by borough**: nothing says a borough's own rescue is more
+  likely to help (owner). The list keeps the one order.
+- **Spanish and misspellings** are turned into English before reading
+  (`PLAIN_WORDS` in `understand.ts`): "veterinario de emergencia", "perdí mi
+  gato", "emergancy vet".
+- **`tests/wording-bank.test.ts`** asks about 6,500 everyday wordings
+  (`scripts/dev/wording-bank.ts`: several per kind of help, Spanish, typos)
+  for every animal and place, and checks each is read right, that the
+  assistant gives exactly Find help's places and count, and that **every
+  listing is reachable** by an everyday question for each kind of help,
+  animal and borough it covers. On its first run it found 946 misread
+  questions and 83 unreachable listings, all fixed. When a real question is
+  misread, add its wording to the bank and fix the reader.
+- **The weekly site check** (`scripts/e2e/site-check.cjs`, section 4) types
+  a dozen of these into the live search box and compares with the
+  tick-boxes. It cannot judge whether advice is right: ACC first would have
+  passed every check.
+
 ### Changed 2026-11-26: the Mayor's Office of Animal Welfare answered
 
 Asked by the owner in writing, the Mayor's Office of Animal Welfare said: a

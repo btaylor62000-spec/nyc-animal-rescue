@@ -12,7 +12,8 @@
   "needs": [
     "adoption",
     "spay-neuter",
-    "referral"
+    "referral",
+    "rescue"
   ],
   "boroughs": [
     "queens"

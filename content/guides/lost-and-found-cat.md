@@ -25,7 +25,7 @@ _What to do first, where to post, and who helps with searching._
 - Get it SCANNED for a microchip at any vet or shelter (free) - the fastest route to the owner. Also check for a collar/tag. A tipped ear means the cat has been spayed or neutered.
 - Report as FOUND on Petco Love Lost + file a found report with ACC. Search local Facebook lost-and-found groups + Nextdoor for a matching 'lost' post.
 - SICK or INJURED stray/community cat? Call 311, or ACC on (212) 788-4000, to report a sick or injured stray cat: ACC takes these reports during business hours. You can also email CommunityPets@nycacc.org. Don't handle an aggressive/fearful cat.
-- Healthy, friendly cat? Don't assume it's a stray - it may be an indoor/outdoor neighbor's cat. ACC does NOT accept healthy stray cats; post found flyers + check for a chip first. If truly abandoned, contact a borough rescue.
+- Healthy, friendly cat? Don't assume it's a stray - it may be an indoor/outdoor neighbor's cat. Post found flyers + check for a chip first. If you have held it and can't find the owner, or you can't hold it, contact a rescue group (list below), or ACC, which takes found pets: "you can bring them to one of our shelters during business hours. Please give us a call if you are coming in with a found pet!" Tell ACC you found the cat.
 - NY stray-hold law: found pets generally must be reported to animal control and held a minimum number of days before adoption - check with ACC.
 
 ## Microchip registries (register the chip - a chip that isn't registered can't reunite anyone)

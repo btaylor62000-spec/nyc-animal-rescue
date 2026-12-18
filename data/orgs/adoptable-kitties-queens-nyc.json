@@ -10,7 +10,8 @@
     "cat"
   ],
   "needs": [
-    "adoption"
+    "adoption",
+    "rescue"
   ],
   "boroughs": [
     "queens"

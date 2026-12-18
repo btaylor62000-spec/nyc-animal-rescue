@@ -18,7 +18,10 @@
     "rabbit",
     "small-mammal",
     "bird-companion",
-    "reptile"
+    "reptile",
+    "bird-wild",
+    "pigeon",
+    "wildlife"
   ],
   "needs": [
     "adoption",
@@ -29,7 +32,9 @@
     "legal",
     "food-assistance",
     "microchip",
-    "low-cost-vet"
+    "low-cost-vet",
+    "wildlife-rehab",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",

@@ -13,7 +13,8 @@
   ],
   "needs": [
     "adoption",
-    "education"
+    "education",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn"

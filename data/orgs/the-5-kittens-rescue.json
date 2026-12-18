@@ -13,7 +13,8 @@
   "needs": [
     "adoption",
     "referral",
-    "tnr"
+    "tnr",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn"

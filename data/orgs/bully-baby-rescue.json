@@ -13,7 +13,8 @@
   "needs": [
     "adoption",
     "foster",
-    "breed-specific"
+    "breed-specific",
+    "rescue"
   ],
   "boroughs": [],
   "citywide": false,

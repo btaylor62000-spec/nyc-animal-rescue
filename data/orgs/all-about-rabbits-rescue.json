@@ -12,7 +12,8 @@
   "needs": [
     "adoption",
     "advocacy",
-    "pet-loss"
+    "pet-loss",
+    "rescue"
   ],
   "boroughs": [
     "queens"

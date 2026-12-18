@@ -15,7 +15,8 @@
   ],
   "needs": [
     "adoption",
-    "surrender"
+    "surrender",
+    "rescue"
   ],
   "boroughs": [
     "bronx"

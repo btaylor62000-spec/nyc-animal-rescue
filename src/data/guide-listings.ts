@@ -11,7 +11,7 @@
  */
 import type { Animal, Need, Org } from '../types.ts';
 import { CONFIDENCE_ORDER, LISTED_ORGS } from './orgs.ts';
-import { compareListing, matchesTopic, topicQuery, type Lead, type TopicFilter } from './topics.ts';
+import { compareListing, lastResort, matchesTopic, topicQuery, type Lead, type TopicFilter } from './topics.ts';
 
 export interface ListingBlock {
   heading: string;
@@ -107,7 +107,10 @@ export const GUIDE_LISTINGS: Record<string, ListingBlock[]> = {
     { heading: 'Somewhere safe for your pet meanwhile', need: 'boarding' },
   ],
   'keep-your-pet-if-you-lose-your-home': [
-    { heading: 'Somewhere safe for your pet meanwhile', need: 'boarding' },
+    // Animal Haven boards pets through a housing crisis; ACC's deferred
+    // intake keeps the pet at home meanwhile. Both before the directories
+    // and the survivors' programmes (2026-12-18, a building evacuated).
+    { heading: 'Somewhere safe for your pet meanwhile', need: 'boarding', lead: ['animal-haven-community-engagement', 'animal-care-centers-of-nyc'] },
     { heading: 'Help keeping your pet', need: 'owner-support' },
   ],
   'keeping-your-cat': [
@@ -126,10 +129,14 @@ export const GUIDE_LISTINGS: Record<string, ListingBlock[]> = {
   'lost-and-found-cat': [
     { heading: 'Lost and found', need: 'lost-found', animals: ['cat'] },
     { heading: 'Microchip registries', need: 'microchip' },
+    // A found cat with no owner after the steps above (owner, 2026-12-18).
+    { heading: 'Cat rescue groups and shelters', need: 'rescue', animals: ['cat'] },
   ],
   'lost-and-found-dog': [
     { heading: 'Lost and found', need: 'lost-found', animals: ['dog'] },
     { heading: 'Microchip registries', need: 'microchip' },
+    // A found dog with no owner after the steps above (owner, 2026-12-18).
+    { heading: 'Dog rescue groups and shelters', need: 'rescue', animals: ['dog'] },
   ],
   'lost-and-found-exotic': [{ heading: 'Lost and found', need: 'lost-found', animals: EXOTIC }],
   'low-cost-dog-care': [
@@ -192,7 +199,10 @@ export function listingsFor(block: ListingBlock, orgs: Org[] = LISTED_ORGS): Org
     .filter((o) => block.need !== undefined && matchesTopic(o, { need: block.need, animals: block.animals }))
     .filter((o) => !block.notCityPantries || !isCityPantry(o))
     // The site's one order (topics.ts): Find help and the assistant use it too.
-    .sort((a, b) => compareListing({ outside: a.outside_nyc, confidence: a.confidence, name: a.name }, { outside: b.outside_nyc, confidence: b.confidence, name: b.name }));
+    .sort((a, b) => compareListing(
+      { outside: a.outside_nyc, confidence: a.confidence, name: a.name, last: lastResort(a.id, [block.need ?? '']) },
+      { outside: b.outside_nyc, confidence: b.confidence, name: b.name, last: lastResort(b.id, [block.need ?? '']) },
+    ));
 }
 
 /** A list's name and, where the filter panel can say it, its plain filter. */

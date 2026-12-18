@@ -13,7 +13,8 @@
   "needs": [
     "adoption",
     "surrender",
-    "tnr"
+    "tnr",
+    "rescue"
   ],
   "boroughs": [
     "bronx"

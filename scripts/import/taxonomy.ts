@@ -175,7 +175,11 @@ export const NEED_RULES: Rule<Need>[] = [
     pattern: /surrender prevention|keep.{0,5}your pet|owner support|crisis (support|boarding)|temporary (care|boarding)|housing (support|help)|domestic violence|eviction/i,
     fields: ALL,
   },
-  { tag: 'boarding', pattern: /\bboarding\b|pet.?sitting|\bsitters?\b|\bdaycare\b/i, fields: ALL },
+  // Not "No post-surgery boarding" (the Humane Society of New York's clinic)
+  // or "private-boarding based" (a rescue boarding its own animals): neither
+  // will look after someone's pet, and both led the cat boarding list a
+  // person whose building was evacuated would be sent (2026-12-18).
+  { tag: 'boarding', pattern: /(?<!\bno (post-surgery |overnight )?)(?<!private-)\bboarding\b(?! based)|pet.?sitting|\bsitters?\b|\bdaycare\b/i, fields: ALL },
   { tag: 'sanctuary', pattern: /\bsanctuary\b|lifelong care|lifetime (care|foster)|non-?releasable/i, fields: ALL },
   { tag: 'working-cat', pattern: /working cats?|barn cats?/i, fields: ALL },
   { tag: 'transport', pattern: /\btransport/i, fields: ALL },
@@ -198,6 +202,29 @@ export const NEED_RULES: Rule<Need>[] = [
 // ---------------------------------------------------------------------------
 // Organization types
 // ---------------------------------------------------------------------------
+
+/*
+ * A rescue group: Find help's "Rescue groups and shelters" (owner,
+ * 2026-12-18, someone who found a friendly cat in Queens and asked for the
+ * cat rescues there; Makin' Biscuits, a Queens cat rescue, was in no list
+ * they could reach). A group or shelter that adopts out, fosters or takes
+ * animals in, worked out once every source, override and correction has had
+ * its say, so the box can never disagree with those three tags.
+ *
+ * ACC is in: it is the city's shelter (owner: "they can't refuse animals it's
+ * just not the first place I would go"). It closes the list instead
+ * (LAST_RESORT in src/data/topics.ts). Not in, though they carry those tags:
+ * the Mayor's Alliance (a coalition and directory, not a place to take an
+ * animal), Rehome by Adopt a Pet (a website owners list their own pet on),
+ * hotlines, and domestic-violence services that foster survivors' pets.
+ */
+const NOT_A_RESCUE_GROUP = /^(mayors-alliance-for-nycs-animals|rehome-by-adopt-a-pet)$/;
+export function isRescueGroup(org: { id: string; needs: readonly string[]; org_types: readonly string[] }): boolean {
+  if (NOT_A_RESCUE_GROUP.test(org.id)) return false;
+  if (org.org_types.some((t) => t === 'hotline' || t === 'directory')) return false;
+  if (org.needs.includes('domestic-violence')) return false;
+  return ['adoption', 'foster', 'surrender'].some((n) => org.needs.includes(n));
+}
 
 export const ORG_TYPE_RULES: Rule<OrgType>[] = [
   { tag: 'shelter-open-admission', pattern: /open-?admission/i, fields: TYPE_NOTES },

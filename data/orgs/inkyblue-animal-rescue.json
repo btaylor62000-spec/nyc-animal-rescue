@@ -9,7 +9,8 @@
   "animals": [],
   "needs": [
     "adoption",
-    "foster"
+    "foster",
+    "rescue"
   ],
   "boroughs": [
     "manhattan"

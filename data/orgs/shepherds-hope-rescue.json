@@ -12,7 +12,8 @@
   "needs": [
     "adoption",
     "breed-specific",
-    "surrender"
+    "surrender",
+    "rescue"
   ],
   "boroughs": [
     "manhattan"

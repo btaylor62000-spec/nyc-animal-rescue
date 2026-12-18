@@ -20,7 +20,7 @@ import { EMERGENCY_QUERY, compareKeys, distanceMiles, rankKey, type Origin } fro
 import { openLabel, openState } from '../data/schedule.ts';
 import { checkPosition } from '../data/position.ts';
 import { driveLabel, minutesFrom, nearestZip, type DriveTable } from '../data/drive.ts';
-import { compareListing, hasNeed, leadFor, servesAnimals, type Lead } from '../data/topics.ts';
+import { compareListing, hasNeed, lastResort, leadFor, servesAnimals, type Lead } from '../data/topics.ts';
 
 interface FilterState {
   q: string;
@@ -326,7 +326,9 @@ if (form && list) {
       // poison lines have no address, and would otherwise sink below every vet.
       const leadNow = state.need.size === 1 ? leadFor(topicLeads, [...state.need][0], state.animal) : [];
       const leadRank = (id: string) => { const i = leadNow.indexOf(id); return i < 0 ? Number.MAX_SAFE_INTEGER : i; };
-      visible.sort((a, b) => leadRank(a.id) - leadRank(b.id) || compareKeys(keys.get(a.id)!, keys.get(b.id)!));
+      // A last resort (ACC for rescue groups) stays last, however near.
+      const last = (id: string) => (lastResort(id, state.need) ? 1 : 0);
+      visible.sort((a, b) => leadRank(a.id) - leadRank(b.id) || last(a.id) - last(b.id) || compareKeys(keys.get(a.id)!, keys.get(b.id)!));
       for (const { m } of visible) list!.appendChild(m.el);
       describeOrder(emergency);
       page(visible.map((v) => v.m.el), true);
@@ -364,8 +366,8 @@ if (form && list) {
         if (la !== lb) return (la < 0 ? Number.MAX_SAFE_INTEGER : la) - (lb < 0 ? Number.MAX_SAFE_INTEGER : lb);
       }
       return compareListing(
-        { outside: a.m.outside, confidence: a.m.confidence, name: a.m.el.dataset.name ?? '' },
-        { outside: b.m.outside, confidence: b.m.confidence, name: b.m.el.dataset.name ?? '' },
+        { outside: a.m.outside, confidence: a.m.confidence, name: a.m.el.dataset.name ?? '', last: lastResort(a.id, state.need) },
+        { outside: b.m.outside, confidence: b.m.confidence, name: b.m.el.dataset.name ?? '', last: lastResort(b.id, state.need) },
       );
     });
     for (const { m } of visible) list!.appendChild(m.el);

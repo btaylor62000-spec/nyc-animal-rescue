@@ -15,7 +15,8 @@
   "needs": [
     "adoption",
     "foster",
-    "microchip"
+    "microchip",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn"

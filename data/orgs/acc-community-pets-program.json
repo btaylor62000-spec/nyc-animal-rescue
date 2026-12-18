@@ -17,7 +17,8 @@
   "needs": [
     "owner-support",
     "surrender",
-    "behavior-training"
+    "behavior-training",
+    "rescue"
   ],
   "boroughs": [
     "manhattan",

@@ -27,6 +27,7 @@ import { FIND_HELP, LEADS, TOPICS, topicHref, topicIdsByKey } from '../../src/da
 import { GUIDE_TIERS } from '../../src/data/guides.ts';
 import { attachGeo } from '../geo/attach.ts';
 import { isNycZip } from '../../src/data/geo.ts';
+import { isRescueGroup } from './taxonomy.ts';
 
 /** The city's zip centres, for the assistant to place a zip written in a question. */
 /**
@@ -228,6 +229,12 @@ function main(): void {
       `Applied ${corrections.applied.length} visitor correction(s)` +
         (corrections.orphaned.length ? `; ${corrections.orphaned.length} refer to records that no longer exist: ${corrections.orphaned.slice(0, 5).join(', ')}` : ''),
     );
+  }
+
+  // Rescue groups, from the tags every source, override and correction left.
+  for (const org of merge.orgs) {
+    org.needs = org.needs.filter((n) => n !== 'rescue');
+    if (isRescueGroup(org)) org.needs.push('rescue');
   }
 
   // Known address corrections, after every source has had its say, so a link

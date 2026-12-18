@@ -44,7 +44,9 @@ test('the search box, the assistant and the tick-boxes agree for every kind of h
     for (const animal of w.animal ? [w.animal] : [null, ...Object.keys(ANIMAL_WORDS)]) {
       for (const place of PLACES) {
         const q = `${w.phrase}${animal && !w.animal ? ` for my ${ANIMAL_WORDS[animal]}` : ''}${place.words ? ` ${place.words}` : ''}`;
-        const expected = boxes(need, animal ? [animal] : [], place.area);
+        // Rescue groups for a wild animal are the wildlife rehabbers.
+        const wild = need === 'rescue' && animal && ['bird-wild', 'pigeon', 'wildlife', 'marine'].includes(animal);
+        const expected = boxes(wild ? 'wildlife-rehab' : need, animal ? [animal] : [], place.area);
         const u = understand(q);
         const box = u.need ? boxes(u.need, u.animals, { zip: u.zip ?? undefined, boroughs: u.boroughs }) : null;
         if (!box || !same(box, expected)) wrong.push(`search box: "${q}" gives ${box?.size ?? 'a word search'}, boxes ${expected.size}`);
@@ -119,4 +121,13 @@ test('a person bitten is 311 and the wildlife guide, in Find help and the assist
     assert.equal(read(q).need, null, q);
   }
   for (const q of ['my dog bit me', 'a dog bit my daughter', 'my cat scratched me', 'my dog bites people']) assert.ok(!personBitten(q), q);
+});
+
+test('someone to look after a pet, or a building evacuated, is boarding in Find help too', () => {
+  for (const q of [
+    'my building was evacuated, I need someone to take care of my two cats, I can pay',
+    'is there somewhere that can watch my dog while I am in hospital',
+  ]) assert.equal(understand(q).need, 'boarding', q);
+  // Not every "take care of" is boarding.
+  assert.notEqual(understand("I can't afford to take care of my cat's vet bills").need, 'boarding');
 });

@@ -15,7 +15,8 @@
   "needs": [
     "surrender",
     "sanctuary",
-    "referral"
+    "referral",
+    "rescue"
   ],
   "boroughs": [
     "manhattan",

@@ -12,7 +12,8 @@
   ],
   "needs": [
     "adoption",
-    "medical-special-needs"
+    "medical-special-needs",
+    "rescue"
   ],
   "boroughs": [
     "staten-island"

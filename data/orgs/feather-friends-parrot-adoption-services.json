@@ -11,7 +11,8 @@
     "farm"
   ],
   "needs": [
-    "adoption"
+    "adoption",
+    "rescue"
   ],
   "boroughs": [
     "queens"

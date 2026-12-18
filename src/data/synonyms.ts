@@ -76,6 +76,9 @@ export const NEED_SYNONYMS: Record<Need, string> = {
   referral: 'directory referral where do i start who can help list of rescues',
   'report-cruelty': 'report cruelty abuse neglect animal abuse mistreated starving chained dogfighting cockfighting police tip line',
   'domestic-violence': 'domestic violence abusive partner abuser leave flee safe shelter survivor',
+  // Words only: "rescue" alone also names wildlife and breed rescues, so the
+  // question reader (understand.ts) decides when this is the kind of help.
+  rescue: 'rescue group rescues no kill take in',
 };
 
 export const ORG_TYPE_SYNONYMS: Partial<Record<OrgType, string>> = {

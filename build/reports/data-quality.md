@@ -17,19 +17,19 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 
 | Animal | Organizations |
 | --- | ---: |
-| cat | 339 |
+| cat | 338 |
 | dog | 332 |
 | rabbit | 46 |
 | bird-companion | 44 |
+| wildlife | 42 |
 | reptile | 41 |
-| wildlife | 41 |
 | farm | 40 |
 | small-mammal | 40 |
-| bird-wild | 30 |
+| bird-wild | 31 |
 | amphibian | 21 |
 | fish | 21 |
+| pigeon | 20 |
 | equine | 19 |
-| pigeon | 18 |
 | marine | 18 |
 | invertebrate | 17 |
 
@@ -37,6 +37,7 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 
 | Need | Organizations |
 | --- | ---: |
+| rescue | 266 |
 | adoption | 255 |
 | surrender | 132 |
 | foster | 116 |
@@ -57,8 +58,8 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 | senior | 23 |
 | sanctuary | 20 |
 | lost-found | 18 |
-| boarding | 17 |
-| wildlife-rehab | 15 |
+| wildlife-rehab | 17 |
+| boarding | 15 |
 | behavior-training | 14 |
 | transport | 13 |
 | microchip | 12 |
@@ -413,7 +414,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Low-cost cat clinics and trap banks | 3864 |
 | Community cats, colonies and starting TNR | 7920 |
 | Cats needing specialist help | 6511 |
-| Lost or found a cat | 4407 |
+| Lost or found a cat | 4614 |
 | Help keeping your cat | 8834 |
 | Help keeping your dog | 8070 |
 | Low-cost dog vet care, spay/neuter and licensing | 7329 |

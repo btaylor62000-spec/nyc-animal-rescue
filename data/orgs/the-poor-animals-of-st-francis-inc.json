@@ -12,7 +12,8 @@
   ],
   "needs": [
     "adoption",
-    "colony-care"
+    "colony-care",
+    "rescue"
   ],
   "boroughs": [
     "bronx"

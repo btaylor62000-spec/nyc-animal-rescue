@@ -112,6 +112,43 @@ async function results(page) {
     await ctx.close();
   }
 
+  // 4. Everyday questions typed into Find help's search box give exactly the
+  //    places its tick-boxes give (owner, 2026-12-18: "cat rescues in Queens"
+  //    for a found cat missed Makin' Biscuits). tests/wording-bank.test.ts asks
+  //    thousands of these against the data; this asks a few on the live page,
+  //    where the wiring can differ. The assistant cannot be driven from here
+  //    (its bot check refuses automated browsers); the tests compare it.
+  {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    const page = await ctx.newPage();
+    const names = async (url) => {
+      await page.goto(url, { waitUntil: 'networkidle' });
+      return (await results(page)).names;
+    };
+    for (const [q, filter, mustInclude] of [
+      ['cat rescues in Queens', 'need=rescue&animal=cat&borough=queens', "Makin' Biscuits NYC"],
+      ['I found a friendly cat in Queens, where can I take it?', 'need=rescue&animal=cat&borough=queens', "Makin' Biscuits NYC"],
+      ['no kill shelter in Manhattan', 'need=rescue&borough=manhattan'],
+      ['dog rescue in the Bronx', 'need=rescue&animal=dog&borough=bronx'],
+      ['I found a friendly dog in Staten Island, where should I take it?', 'need=rescue&animal=dog&borough=staten-island'],
+      ['free cat food in the Bronx', 'need=food-assistance&animal=cat&borough=bronx'],
+      ['borrow a trap', 'need=trap-bank'],
+      ['I have to give up my rabbit', 'need=surrender&animal=rabbit'],
+      ['my dog ate chocolate', 'need=poison-control&animal=dog'],
+      ['veterinario de emergencia en Queens', 'need=emergency-vet&borough=queens'],
+      ['injured pigeon in Brooklyn', 'need=wildlife-rehab&animal=pigeon&borough=brooklyn'],
+      ['someone to look after my cats in Brooklyn', 'need=boarding&animal=cat&borough=brooklyn'],
+      ['help paying vet bills on Staten Island', 'need=financial-aid&borough=staten-island'],
+    ]) {
+      const typed = await names(`${BASE}/directory/?q=${encodeURIComponent(q)}`);
+      const ticked = await names(`${BASE}/directory/?${filter}`);
+      const same = typed.length === ticked.length && [...typed].sort().join('|') === [...ticked].sort().join('|');
+      check(`typed "${q}" gives the same places as the tick-boxes`, same && ticked.length > 0, `${typed.length} typed, ${ticked.length} ticked`);
+      if (mustInclude) check(`typed "${q}" includes ${mustInclude}`, typed.includes(mustInclude), typed.slice(0, 3).join(' / '));
+    }
+    await ctx.close();
+  }
+
   await browser.close();
   console.log([...passes, ...failures].join('\n'));
   console.log(`\n${passes.length} passed, ${failures.length} failed`);

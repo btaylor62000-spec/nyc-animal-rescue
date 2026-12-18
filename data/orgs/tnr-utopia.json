@@ -11,7 +11,8 @@
   ],
   "needs": [
     "surrender",
-    "tnr"
+    "tnr",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",
