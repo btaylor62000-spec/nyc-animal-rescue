@@ -311,6 +311,14 @@ euthanised even when healthy. The trapped guide's old "If you have a raccoon
 issue, call a professional" (311) and the licensed-company tile are gone.
 Do not bring them back.
 
+**There is no city page for trapped animals** (the office's director, in
+writing, 2026-12-17, asked whether KA-02224 was the page meant): "calls would
+go to 311 or 911 and then follow up with our office if there is no
+response". So the guide's opening says the city has no such page and its
+advice is the city's; it no longer cites the 311 abuse page. Do not go
+looking for another page to link: the audit only checks whether one is
+published.
+
 **The raccoon advice is about raccoons only.** The first version put it in
 the wildlife card's "raccoon, skunk or bat" tile and changed the skunk-and-bat
 sentence in the full guide to match; the owner caught it. Raccoons now have
