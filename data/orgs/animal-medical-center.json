@@ -21,7 +21,8 @@
     "small-mammal",
     "bird-companion",
     "reptile",
-    "bird-wild"
+    "bird-wild",
+    "pigeon"
   ],
   "needs": [
     "emergency-vet",

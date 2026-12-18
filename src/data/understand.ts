@@ -187,7 +187,7 @@ const PLAIN_WORDS: Array<[RegExp, string]> = [
   [/\b(dar|entregar) (en adopcion )?a mi\b/g, 'give up my'],
   [/\b(veneno|envenenad[oa]|envenen\w*)\b/g, 'poison'],
   [/\bcomio\b/g, 'ate'],
-  [/\b(perdi|se me perdio|perdid[oa])\b/g, 'lost'],
+  [/\b(perdi|se me perdio|se perdio|perdio|perdid[oa])\b/g, 'lost'],
   [/\bencontre\b/g, 'found'],
   [/\bherid[oa]\b/g, 'injured'],
   [/\b(esterilizar|castrar|esterilizacion|castracion)\b/g, 'spay'],
@@ -214,7 +214,7 @@ const PLAIN_WORDS: Array<[RegExp, string]> = [
   [/\b(vetrinarian|veterinarion|vetinarian|vetenarian)\b/g, 'vet'],
   [/\b(posion\w*|poisen\w*)\b/g, 'poison'],
 ];
-function plainQuestion(question: string): string {
+export function plainQuestion(question: string): string {
   let q = question.replace(/[’']/g, "'").normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   for (const [re, to] of PLAIN_WORDS) q = q.replace(re, to);
   return q;

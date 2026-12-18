@@ -534,10 +534,10 @@ export const GLANCE: Record<string, Glance> = {
         label: 'I found a dog',
         headline: 'Help it get home. A free microchip scan is the fastest way.',
         steps: [
-          { title: 'Check for tags', text: 'Look for an ID tag or a dog licence tag on the collar.' },
-          { title: 'Get it scanned for a chip', text: 'Any vet office or ACC shelter will scan it for free.', link: { label: 'Nearest vets open now', href: '/directory?need=emergency-vet&near=1' } },
+          { title: 'Get it scanned for a chip', text: 'Any vet office or ACC shelter will scan it for free. Check the collar for an ID tag or dog licence tag too.', link: { label: 'Nearest vets open now', href: '/directory?need=emergency-vet&near=1' } },
           { title: 'Report it found', text: 'On Petco Love Lost and with ACC. Call ACC before you bring a dog in.', link: { label: 'ACC lost and found', href: 'https://www.nycacc.org/services/lost-and-found' } },
           { title: 'Sick, hurt, dangerous, or after hours?', text: 'Call 911. A dispatcher will help.' },
+          { title: 'No owner, and you can’t keep it?', text: 'Call a rescue group. ACC takes found dogs in business hours too: tell them you found it, and call before you go.', link: { label: 'Rescue groups and shelters', href: '/directory?need=rescue&animal=dog&near=1' } },
         ],
         tip: 'A microchip only helps if it is registered with a current phone number.',
         contacts: [
@@ -574,7 +574,8 @@ export const GLANCE: Record<string, Glance> = {
         steps: [
           { title: 'Get it scanned for a chip', text: 'Free at any vet or shelter. Check for a collar or tag too.', link: { label: 'Nearest vets open now', href: '/directory?need=emergency-vet&near=1' } },
           { title: 'Report it found', text: 'On Petco Love Lost and with ACC. Look for a matching “lost” post on Nextdoor and Facebook.' },
-          { title: 'Sick or hurt?', text: 'Call 311 or ACC. ACC doesn’t take healthy stray cats, so post flyers and check for a chip first.' },
+          { title: 'Sick or hurt?', text: 'Call 311 or ACC.' },
+          { title: 'No owner, and you can’t keep it?', text: 'Call a rescue group. ACC takes found pets in business hours too: tell them you found it, and call before you go.', link: { label: 'Rescue groups and shelters', href: '/directory?need=rescue&animal=cat&near=1' } },
         ],
         contacts: [
           { org: CITY, when: 'Sick or hurt stray cat' },

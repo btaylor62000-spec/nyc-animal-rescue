@@ -192,15 +192,16 @@ test('dogs as well as cats: a dog rescue, or a friendly dog found, in every boro
 });
 
 test('an injured pigeon: the places that take pigeons, ACC last', () => {
-  // NYC Bird Alliance's rehabilitator list (read 2026-12-18): the Wild Bird
-  // Fund "can still take rock pigeons and domestic pigeons"; the Animal
-  // Medical Center takes "only raptors and waterfowl"; Volunteers for Wildlife
-  // "don't usually take starlings or pigeons"; ACC is "the last resort".
+  // The Wild Bird Fund "can still take rock pigeons and domestic pigeons"
+  // (NYC Bird Alliance's list, 2026-12-18); the Animal Medical Center's ER
+  // takes critically ill birds (owner rang it, 2026-11-15); Volunteers for
+  // Wildlife "can take anything" though not usually pigeons, and refers;
+  // ACC is "the last resort".
+  const all = [...boxes('wildlife-rehab', ['pigeon'], {})];
+  for (const id of ['the-wild-bird-fund', 'new-york-city-pigeon-rescue-central', 'animal-medical-center', 'volunteers-for-wildlife-wildlife-center-of-long-island', 'animal-care-centers-of-nyc']) assert.ok(all.includes(id), id);
   const u = understand('injured pigeon in Brooklyn');
   const ids = [...boxes(u.need, u.animals, { boroughs: u.boroughs })];
   for (const id of ['the-wild-bird-fund', 'new-york-city-pigeon-rescue-central', 'animal-care-centers-of-nyc']) assert.ok(ids.includes(id), id);
-  assert.ok(!ids.includes('animal-medical-center'));
-  assert.ok(!ORGS_BY_ID.get('volunteers-for-wildlife-wildlife-center-of-long-island')!.animals.includes('pigeon' as never));
   const r = retriever.retrieve('injured pigeon in Brooklyn', 10);
   assert.equal(r.orgs.at(-1)?.id, 'animal-care-centers-of-nyc');
 });

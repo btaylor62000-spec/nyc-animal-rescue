@@ -28,8 +28,8 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 | bird-wild | 31 |
 | amphibian | 21 |
 | fish | 21 |
+| pigeon | 20 |
 | equine | 19 |
-| pigeon | 18 |
 | marine | 18 |
 | invertebrate | 17 |
 
@@ -414,7 +414,7 @@ These are personal numbers belonging to individuals, not organizational lines. N
 | Low-cost cat clinics and trap banks | 3864 |
 | Community cats, colonies and starting TNR | 7920 |
 | Cats needing specialist help | 6511 |
-| Lost or found a cat | 4407 |
+| Lost or found a cat | 4614 |
 | Help keeping your cat | 8834 |
 | Help keeping your dog | 8070 |
 | Low-cost dog vet care, spay/neuter and licensing | 7329 |

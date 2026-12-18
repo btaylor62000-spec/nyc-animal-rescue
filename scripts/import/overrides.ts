@@ -48,7 +48,7 @@ export const OVERRIDES: Override[] = [
   { id: 'redrover-relief', reason: 'On the leaving-abuse guide\'s list: tagged so Find help\'s "Leaving abuse with your pet" shows the same places (owner, 2026-11-17).', addNeeds: ['domestic-violence'] },
   { id: 'safe-havens-for-pets', reason: 'On the leaving-abuse guide\'s list: tagged so Find help\'s "Leaving abuse with your pet" shows the same places (owner, 2026-11-17).', addNeeds: ['domestic-violence'] },
   { id: 'domesticsheltersorg', reason: 'On the leaving-abuse guide\'s list: tagged so Find help\'s "Leaving abuse with your pet" shows the same places (owner, 2026-11-17).', addNeeds: ['domestic-violence'] },
-  { id: 'animal-medical-center', reason: 'Its ER takes critically ill birds (owner rang AMC, 2026-11-15), so it is in Find help\'s "Hurt or orphaned wildlife" for birds, as on the bird guide (owner, 2026-11-17).', addNeeds: ['wildlife-rehab'], addAnimals: ['bird-wild'] },
+  { id: 'animal-medical-center', reason: 'Its ER takes critically ill birds (owner rang AMC, 2026-11-15), so it is in Find help\'s "Hurt or orphaned wildlife" for birds, as on the bird guide (owner, 2026-11-17). A badly hurt pigeon is a critically ill bird, so pigeons too (owner, 2026-12-18), though NYC Bird Alliance\'s list names AMC for raptors and waterfowl.', addNeeds: ['wildlife-rehab'], addAnimals: ['bird-wild', 'pigeon'] },
   // Who each one helps, read on its own site on 2026-11-18 (owner, 2026-11-17: a
   // group in both the cat and dog workbooks came out as one or the other).
   { id: 'feeding-pets-of-the-homeless', reason: 'Its own site, 2026-11-18: “pet food and emergency veterinary care to pets that belong to people experiencing homelessness”; it names no kind of pet, so every animal.', set: { animals: [] } },
@@ -268,8 +268,8 @@ export const OVERRIDES: Override[] = [
   },
   {
     id: 'volunteers-for-wildlife-wildlife-center-of-long-island',
-    reason: 'In Locust Valley, Nassau County. Its notes mention "eastern-Queens" situations, which tagged it as being in Queens and put it among in-city wildlife rehabbers (2026-11-15). Not pigeons: NYC Bird Alliance\'s rehabilitator list, read 2026-12-18, says it is "Federally licensed, so can take anything (they don\'t usually take starlings or pigeons, but can give a referral.)"; birds otherwise.',
-    set: { boroughs: [], outside_nyc: true, animals: ['wildlife', 'bird-wild', 'reptile', 'amphibian'] },
+    reason: 'In Locust Valley, Nassau County. Its notes mention "eastern-Queens" situations, which tagged it as being in Queens and put it among in-city wildlife rehabbers (2026-11-15). Pigeons stay: NYC Bird Alliance\'s rehabilitator list, read 2026-12-18, says it is "Federally licensed, so can take anything (they don\'t usually take starlings or pigeons, but can give a referral.)". Not usually is not never, and a referral helps (owner, 2026-12-18).',
+    set: { boroughs: [], outside_nyc: true, animals: ['wildlife', 'bird-wild', 'pigeon', 'reptile', 'amphibian'] },
   },
   {
     id: 'house-of-pancakes-reptile-rescue',

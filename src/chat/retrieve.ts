@@ -12,7 +12,7 @@
  */
 import { servesBoroughs, servesZip } from '../data/area.ts';
 import { compareListing, lastResort, leadFor, matchesTopic, type Lead } from '../data/topics.ts';
-import { understand, personBitten, BITTEN_ANSWER, DISPLACED_RE, TEMP_CARE_RE } from '../data/understand.ts';
+import { understand, plainQuestion, personBitten, BITTEN_ANSWER, DISPLACED_RE, TEMP_CARE_RE } from '../data/understand.ts';
 import MiniSearch from 'minisearch';
 import { MINISEARCH_OPTIONS, processQuery, runSearch, type SearchRecordLike } from '../data/search.ts';
 import { ANIMAL_SYNONYMS, NEED_SYNONYMS, SPANISH_ANIMALS, SPANISH_NEEDS } from '../data/synonyms.ts';
@@ -295,6 +295,14 @@ export function extractSignals(question: string): Signals {
     for (const tag of ANIMAL_WORDS.get(t) ?? []) animals.add(tag);
     for (const tag of NEED_WORDS.get(t) ?? []) needs.add(tag);
   }
+  // The animals Find help's reader names, when it names any (see below).
+  const read = understand(question);
+  if (read.animals.length) {
+    // Wild tags stay: "a baby wild rabbit" is read as a rabbit there.
+    const wildTags = [...animals].filter((a) => ['wildlife', 'bird-wild', 'pigeon', 'marine'].includes(a));
+    animals.clear();
+    for (const a of [...read.animals, ...(/\bwild\b/i.test(question) ? wildTags : [])]) animals.add(a);
+  }
 
   const zips = [...new Set((q.match(/\b1[01]\d{3}\b/g) ?? []))];
   // "I'm in 11203" is a Brooklyn question: without this, a Brooklyn group
@@ -382,6 +390,12 @@ export function extractSignals(question: string): Signals {
   if (emergency && (animals.has('rabbit') || animals.has('small-mammal') || animals.has('bird-companion') || animals.has('reptile'))) {
     needs.add('exotic-vet');
   }
+
+  // Find help's reader has the last word on what was asked: "my dog is
+  // missing" names no lost-and-found word here, and went to the cat guide
+  // and the at-risk guide (full audit, 2026-12-18). Its animals are the ones
+  // named, so a stray dog is not a cat.
+  if (read.need) needs.add(read.need);
 
   return {
     animals: [...animals],
@@ -900,6 +914,10 @@ export class Retriever {
    * anything they do not cover.
    */
   private routeGuide(s: Signals, q = ''): string | null {
+    return fitAnimal(this.routeBySignal(s, q), s, q);
+  }
+
+  private routeBySignal(s: Signals, q = ''): string | null {
     const has = (n: string) => s.needs.includes(n);
     const animal = (a: string) => s.animals.includes(a);
     const exotic = animal('rabbit') || animal('small-mammal') || animal('bird-companion') || animal('reptile') || animal('amphibian') || animal('fish');
@@ -915,7 +933,7 @@ export class Retriever {
     // A complaint about a business, a scam or to an official is on the same guide.
     // Someone leaving an abusive home needs shelter with their pet, not a tip line.
     if (s.fleeing) return 'leaving-abuse-with-your-pet';
-    if (s.abuse || s.complaint.asked) return 'report-animal-abuse';
+    if (s.abuse || s.complaint.asked || understand(q).need === 'report-cruelty') return 'report-animal-abuse';
 
     // Losing a home is the situation, whatever the animal: the answer is
     // intake, the emotional-support request and somewhere for the pet.
@@ -935,6 +953,9 @@ export class Retriever {
     // A pet rabbit, reptile or parrot is not wildlife, though "bird" says so.
     // "A baby wild rabbit" is wildlife, whatever animal it is.
     if (EXOTIC_PET_RE.test(q) && !/\bwild\b/i.test(q)) {
+      // Hurt comes first: "I found an injured rabbit" opened lost and found.
+      const hurt = s.emergency || s.injured || /\b(sick|hurt|injur\w*|bleeding|not eating|breathing)\b/i.test(q);
+      if (hurt && !/\b(lost|missing)\b/i.test(q) && (/\b(my|your|our|pet|pets|found)\b/i.test(q) || !BIRD_WORDS_RE.test(q))) return 'exotic-pet-emergency';
       if (has('lost-found') || /\blost\b|\bmissing\b|lost or found/i.test(q)) return 'lost-and-found-exotic';
       if (GIVE_UP_RE.test(q) || has('surrender')) return 'rehoming-an-exotic-pet';
       if (BOARDING_RE.test(q) || has('boarding')) return 'exotic-boarding-and-planning';
@@ -955,52 +976,75 @@ export class Retriever {
     if (animal('bird-wild') || animal('pigeon')) return 'found-an-injured-bird';
     if (animal('wildlife') || animal('marine')) return 'found-wildlife';
 
-    if (has('poison-control')) return 'animal-emergency';
-    if (has('emergency-vet')) return exotic ? 'exotic-pet-emergency' : 'animal-emergency';
-    if (has('exotic-vet')) return 'exotic-pet-emergency';
+    /*
+     * From here on, the kind of help is what Find help's reader says was
+     * asked, when it says anything: every word's tag together sent "adopt a
+     * cat" to the at-risk guide, "where can I get my cat neutered" to TNR and
+     * "I can't afford to feed my cat" to vet bills (full audit, 2026-12-18).
+     */
+    const read = understand(q);
+    const want = (n: string) => (read.need ? read.need === n : has(n));
+    if (want('poison-control')) return 'animal-emergency';
+    // A pet ambulance or a ride to the vet: the emergency guide's first
+    // section says how (AmbuVet, a carrier in a cab, Uber Pet, Lyft).
+    if (understand(q).need === 'transport') return 'animal-emergency';
+    if (want('emergency-vet')) return exotic ? 'exotic-pet-emergency' : 'animal-emergency';
+    if (want('exotic-vet')) return 'exotic-pet-emergency';
 
-    if (has('neonatal')) return 'cats-with-special-needs';
+    if (want('neonatal')) return 'cats-with-special-needs';
     // "Low-cost cat clinics and trap banks" has its own guide; TNR is the how-to.
-    if (/\bclinics?\b|low.?cost|cheap/i.test(q) && !animal('dog') && !/\b(food|feed\w*)\b/i.test(q) && (has('tnr') || has('trap-bank') || has('spay-neuter') || has('low-cost-vet'))) return 'low-cost-clinics-and-trap-banks';
+    if (/\bclinics?\b|low.?cost|cheap/i.test(q) && !animal('dog') && !/\b(food|feed\w*)\b/i.test(q) && (want('tnr') || want('trap-bank') || want('spay-neuter') || want('low-cost-vet'))) return 'low-cost-clinics-and-trap-banks';
     // TNR is for cats: "stray" is a cat word and a dog word both, so "found a
     // stray dog" went to the community-cat guide. A dog with no cat named is
     // not a TNR question.
     const dogOnly = animal('dog') && !/\b(cats?|kitt\w*|kitty|feline|feral|colony)\b/i.test(q);
-    if (!dogOnly && (has('trap-bank') || has('tnr') || has('colony-care') || has('working-cat'))) return 'starting-tnr';
+    if (!dogOnly && (want('trap-bank') || want('tnr') || want('colony-care') || want('working-cat'))) return 'starting-tnr';
 
-    if (has('lost-found') || has('microchip')) {
+    // Found a cat or dog and asking who will take it: the found side of the
+    // lost-and-found guide comes first (chip, flyers, found report).
+    if (read.need === 'rescue' && /\b(found|took in|stray)\b/i.test(plainQuestion(q))) {
+      if (exotic) return 'lost-and-found-exotic';
+      if (animal('dog')) return 'lost-and-found-dog';
+      if (animal('cat')) return 'lost-and-found-cat';
+    }
+    if (want('lost-found') || want('microchip')) {
       if (exotic) return 'lost-and-found-exotic';
       return animal('dog') ? 'lost-and-found-dog' : 'lost-and-found-cat';
     }
 
-    if (has('financial-aid')) return 'help-paying-for-care';
+    if (want('financial-aid')) return 'help-paying-for-care';
     // "Pet" alone reads as small animals and pet birds; only a named one counts here.
     const namedExotic = exotic && EXOTIC_PET_RE.test(q);
-    if (has('food-assistance') || has('owner-support')) {
+    if (want('food-assistance') || want('owner-support')) {
       if (namedExotic) return 'rehoming-an-exotic-pet';
       return animal('dog') ? 'keeping-your-dog' : 'keeping-your-cat';
     }
-    if (has('surrender')) {
+    if (want('surrender')) {
       if (namedExotic) return 'rehoming-an-exotic-pet';
       return animal('dog') ? 'keeping-your-dog' : 'keeping-your-cat';
     }
 
-    if (has('spay-neuter') || has('low-cost-vet')) {
+    if (want('spay-neuter') || want('low-cost-vet')) {
       return animal('dog') ? 'low-cost-dog-care' : 'low-cost-clinics-and-trap-banks';
     }
 
-    if (has('retrovirus') || has('medical-special-needs') || has('senior')) {
+    if (want('retrovirus') || want('medical-special-needs') || want('senior')) {
       if (exotic) return 'exotic-pet-emergency';
       return animal('dog') ? 'keeping-your-dog' : 'cats-with-special-needs';
     }
 
-    if (has('legal') || has('licensing')) return exotic ? 'rehoming-an-exotic-pet' : 'dog-behavior-and-legal';
-    if (has('behavior-training')) return animal('dog') ? 'dog-behavior-and-legal' : 'lost-and-found-cat';
+    // The dog licence is the first section of the low-cost dog care guide.
+    if (want('licensing')) return 'low-cost-dog-care';
+    if (want('legal')) return exotic ? 'rehoming-an-exotic-pet' : 'dog-behavior-and-legal';
+    if (want('behavior-training')) return animal('dog') ? 'dog-behavior-and-legal' : 'keeping-your-cat';
     // Someone to look after a cat or dog for a while: the housing guide's
     // "Somewhere safe for your pet in the meantime", which lists the crisis
     // boarding there is.
-    if (has('boarding') && !exotic && TEMP_CARE_RE.test(q)) return 'keep-your-pet-if-you-lose-your-home';
-    if (has('boarding')) return exotic ? 'exotic-boarding-and-planning' : 'keeping-your-cat';
+    // A hospital stay: the cat or dog guide's "Temporary / crisis care -
+    // hospitalization" section. Otherwise, the housing guide's list.
+    if (want('boarding') && !exotic && /\b(hospital\w*|surgery|rehab|deploy\w*)\b/i.test(q)) return animal('dog') ? 'keeping-your-dog' : 'keeping-your-cat';
+    if (want('boarding') && !exotic && TEMP_CARE_RE.test(q)) return 'keep-your-pet-if-you-lose-your-home';
+    if (want('boarding')) return exotic ? 'exotic-boarding-and-planning' : 'keeping-your-cat';
     /*
      * `advocacy` is, in this directory, almost entirely about the shelter's
      * at-risk list: its vocabulary is "at risk, death row, pull, rescue
@@ -1008,8 +1052,8 @@ export class Retriever {
      * down was being answered with breed-specific rescue, which cannot pull
      * from ACC on their behalf.
      */
-    if (has('breed-specific') || /\bbreed[- ]specific|\bbreed rescues?\b/i.test(q)) return 'breed-specific-dog-rescue';
-    if (has('advocacy')) return 'save-an-at-risk-animal';
+    if (want('breed-specific') || /\bbreed[- ]specific|\bbreed rescues?\b/i.test(q)) return 'breed-specific-dog-rescue';
+    if (want('advocacy')) return 'save-an-at-risk-animal';
 
     return null;
   }
@@ -1034,9 +1078,31 @@ export class Retriever {
     if (understand(question).need === 'rescue' && !routed?.startsWith('lost-and-found')) return null;
     // Someone who found a cat or dog gets the guide's found side, by rule:
     // word matching opened "Lost a dog" for "I found a friendly dog".
-    if (routed?.startsWith('lost-and-found') && /\bfound\b|\btook in\b|\bstray\b/i.test(question) && !/\b(lost|missing)\b/i.test(question)) {
+    if (routed?.startsWith('lost-and-found') && /\bfound\b|\btook in\b|\bstray\b/i.test(plainQuestion(question)) && !/\b(lost|missing)\b/i.test(plainQuestion(question))) {
       const found = [...this.chunks.values()].find((c) => c.slug === routed && /^Found a\b/.test(c.heading));
       if (found) return { slug: found.slug, title: found.title, heading: found.heading, text: found.text };
+    }
+    // Giving up a cat or dog: the guide's owner-support section, which is
+    // about keeping the pet or rehoming it (word matching chose behaviour).
+    if ((routed === 'keeping-your-cat' || routed === 'keeping-your-dog') && signals.needs.includes('surrender') && understand(question).need === 'surrender') {
+      const help = [...this.chunks.values()].find((c) => c.slug === routed && c.heading.startsWith('ACC owner support'));
+      if (help) return { slug: help.slug, title: help.title, heading: help.heading, text: help.text };
+    }
+    // And someone who lost one gets the lost side: "my cat is missing" opened
+    // "Found a cat" on word matching.
+    if (routed?.startsWith('lost-and-found') && /\b(lost|missing|ran away|run away|escaped|got out)\b/i.test(plainQuestion(question))) {
+      const lost = [...this.chunks.values()].find((c) => c.slug === routed && /^Lost a\b/.test(c.heading));
+      if (lost) return { slug: lost.slug, title: lost.title, heading: lost.heading, text: lost.text };
+    }
+    // The section for what was asked, by rule, where the guide has one:
+    // word matching opened "Dentals for feral cats" for "where can I get my
+    // cat neutered" and the behaviour section for "I can't afford to feed my
+    // cat" (full audit, 2026-12-18).
+    const want = understand(question).need;
+    const section = routed && want && !signals.complaint.asked ? SECTION_FOR[want]?.[routed] : undefined;
+    if (section) {
+      const c = [...this.chunks.values()].find((x) => x.slug === routed && x.heading.startsWith(section));
+      if (c) return { slug: c.slug, title: c.title, heading: c.heading, text: c.text };
     }
     if (routed) {
       const inGuide = this.guideIndex
@@ -1046,8 +1112,16 @@ export class Retriever {
       if (chunk) return { slug: chunk.slug, title: chunk.title, heading: chunk.heading, text: chunk.text };
     }
 
+    // A guide the routing turned down for being about another animal is not
+    // brought back by word matching ("chicken adoption" got the TNR guide).
+    if (this.routeBySignal(signals, question)) return null;
+    // Nor when Find help's reader knows what was asked and no guide is about
+    // it: "adopt a guinea pig" got the vet-bills guide on shared words.
+    if (understand(question).need) return null;
     const hit = this.guideIndex.search(question, { combineWith: 'OR' })[0];
     if (!hit) return null;
+    const hitSlug = (hit.id as string).split('#')[0]!;
+    if (fitAnimal(hitSlug, signals, question) !== hitSlug) return null;
     const chunk = this.chunks.get(hit.id as string);
     return chunk ? { slug: chunk.slug, title: chunk.title, heading: chunk.heading, text: chunk.text } : null;
   }
@@ -1073,6 +1147,79 @@ function leadIds(orgs: CorpusOrg[], lead: string[], byId: Map<string, CorpusOrg>
 }
 
 /** Guides chosen by the situation, not by a need (routeGuide's own routes). */
+/*
+ * A guide written for one animal is never the answer for another (full audit,
+ * 2026-12-18): "I can no longer keep my chicken" opened the cat guide,
+ * "chicken adoption" the TNR guide, "emergancy vet" the dog-care guide. When
+ * the routed guide is for another animal, the guide for that kind of help
+ * among those that fit, or none: a wrong guide is worse than no guide.
+ */
+const CAT_GUIDES = new Set(['starting-tnr', 'lost-and-found-cat', 'cats-with-special-needs', 'found-kittens-outside', 'keeping-your-cat', 'low-cost-clinics-and-trap-banks']);
+const DOG_GUIDES = new Set(['lost-and-found-dog', 'dog-behavior-and-legal', 'keeping-your-dog', 'low-cost-dog-care', 'breed-specific-dog-rescue']);
+const EXOTIC_GUIDES = new Set(['exotic-boarding-and-planning', 'exotic-pet-emergency', 'lost-and-found-exotic', 'rehoming-an-exotic-pet']);
+const WILD_GUIDES = new Set(['found-an-injured-bird', 'found-wildlife']);
+const EXOTIC_KINDS = ['rabbit', 'small-mammal', 'bird-companion', 'reptile', 'amphibian', 'fish', 'invertebrate', 'farm'];
+const WILD_KINDS = ['bird-wild', 'pigeon', 'wildlife', 'marine'];
+/** Kinds of help a cat or dog guide answers even when no animal is named. */
+const CAT_BY_NATURE = new Set(['tnr', 'trap-bank', 'colony-care', 'working-cat', 'neonatal']);
+const DOG_BY_NATURE = new Set(['breed-specific']);
+
+function fitAnimal(guide: string | null, s: Signals, q: string): string | null {
+  if (!guide) return null;
+  // A person bitten or scratched: the city's advice is about the person.
+  if (personBitten(q)) return guide;
+  const read = understand(q);
+  const named = read.animals as string[];
+  const fits = CAT_GUIDES.has(guide) ? ['cat'] : DOG_GUIDES.has(guide) ? ['dog'] : EXOTIC_GUIDES.has(guide) ? EXOTIC_KINDS : WILD_GUIDES.has(guide) ? WILD_KINDS : null;
+  if (!fits) return guide;
+  // The signals keep "wild": a baby wild rabbit fits the wildlife guide.
+  if ([...named, ...(read.animals.length ? s.animals : [])].some((a) => fits.includes(a))) return guide;
+  const has = (n: string) => (read.need ? read.need === n : s.needs.includes(n));
+  if (!named.length) {
+    // What Find help's reader says was asked, not every word's tag: "humane
+    // education" tags a trap word and went to the TNR guide.
+    const asked = (n: string) => read.need === n;
+    if (CAT_GUIDES.has(guide) && [...CAT_BY_NATURE].some(asked)) return guide;
+    if (DOG_GUIDES.has(guide) && ([...DOG_BY_NATURE].some(asked) || /\bbreed|husk|pit ?bull|shepherd|retriever|terrier|beagle|poodle|chihuahua|dachshund|bulldog|corgi\b/i.test(q))) return guide;
+    if (WILD_GUIDES.has(guide) || EXOTIC_GUIDES.has(guide)) return guide;
+  }
+  // Another animal, or none named: by the kind of help, among guides for any animal.
+  if (named.some((a) => EXOTIC_KINDS.includes(a))) {
+    if (has('poison-control') || has('emergency-vet') || has('exotic-vet')) return 'exotic-pet-emergency';
+    if (has('surrender')) return 'rehoming-an-exotic-pet';
+    if (has('lost-found')) return 'lost-and-found-exotic';
+    if (has('boarding')) return 'exotic-boarding-and-planning';
+    return null;
+  }
+  if (named.some((a) => WILD_KINDS.includes(a))) return named.some((a) => a === 'bird-wild' || a === 'pigeon') ? 'found-an-injured-bird' : 'found-wildlife';
+  if (has('poison-control') || has('emergency-vet')) return 'animal-emergency';
+  if (has('financial-aid')) return 'help-paying-for-care';
+  return null;
+}
+
+/** Which section of a guide answers a kind of help, by the start of its heading. */
+const SECTION_FOR: Record<string, Record<string, string>> = {
+  'food-assistance': { 'keeping-your-cat': 'Pet food pantries', 'keeping-your-dog': 'Pet food pantries', 'low-cost-dog-care': 'Pet food', 'help-paying-for-care': 'Food & supply' },
+  'spay-neuter': { 'low-cost-clinics-and-trap-banks': 'Citywide', 'low-cost-dog-care': 'Citywide - free / low-cost spay-neuter', 'starting-tnr': 'Spay/neuter' },
+  'low-cost-vet': { 'low-cost-clinics-and-trap-banks': 'Citywide', 'low-cost-dog-care': 'ASPCA community veterinary clinics' },
+  'financial-aid': { 'keeping-your-cat': 'Vet bills', 'keeping-your-dog': 'Vet bills', 'low-cost-dog-care': 'Vet bills' },
+  'behavior-training': { 'keeping-your-cat': 'Behavior / socialization - part B', 'dog-behavior-and-legal': 'Free / low-cost behavior' },
+  surrender: { 'rehoming-an-exotic-pet': 'Keep-the-animal help' },
+  'owner-support': { 'keeping-your-cat': 'ACC owner support', 'keeping-your-dog': 'ACC owner support', 'rehoming-an-exotic-pet': 'Keep-the-animal help' },
+  boarding: { 'keeping-your-cat': 'Temporary / crisis care', 'keeping-your-dog': 'Temporary / crisis care' },
+  senior: { 'cats-with-special-needs': 'Senior cats', 'keeping-your-dog': 'Hospice' },
+  retrovirus: { 'cats-with-special-needs': 'FeLV' },
+  'medical-special-needs': { 'cats-with-special-needs': 'Special-needs' },
+  'report-cruelty': { 'report-animal-abuse': 'What to do' },
+  licensing: { 'low-cost-dog-care': 'NYC dog license' },
+  legal: { 'dog-behavior-and-legal': 'Legal aid' },
+  'trap-bank': { 'starting-tnr': 'Free/loaned traps', 'low-cost-clinics-and-trap-banks': 'Trap banks' },
+  tnr: { 'starting-tnr': 'Step 1' },
+  'colony-care': { 'starting-tnr': 'Step 4' },
+  'emergency-vet': { 'animal-emergency': 'Find the nearest', 'exotic-pet-emergency': '24/7' },
+  'poison-control': { 'animal-emergency': 'If it swallowed', 'exotic-pet-emergency': 'Poison control' },
+};
+
 const SITUATION_GUIDES = new Set([
   'found-kittens-outside', 'pets-in-a-disaster', 'animal-trapped', 'animal-left-alone',
   'leaving-abuse-with-your-pet', 'keep-your-pet-if-you-lose-your-home', 'save-an-at-risk-animal', 'report-animal-abuse',
