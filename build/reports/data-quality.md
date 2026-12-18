@@ -17,15 +17,15 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 
 | Animal | Organizations |
 | --- | ---: |
-| cat | 339 |
+| cat | 338 |
 | dog | 332 |
 | rabbit | 46 |
 | bird-companion | 44 |
+| wildlife | 42 |
 | reptile | 41 |
-| wildlife | 41 |
 | farm | 40 |
 | small-mammal | 40 |
-| bird-wild | 30 |
+| bird-wild | 31 |
 | amphibian | 21 |
 | fish | 21 |
 | equine | 19 |
@@ -37,7 +37,7 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 
 | Need | Organizations |
 | --- | ---: |
-| rescue | 259 |
+| rescue | 266 |
 | adoption | 255 |
 | surrender | 132 |
 | foster | 116 |
@@ -58,8 +58,8 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 | senior | 23 |
 | sanctuary | 20 |
 | lost-found | 18 |
+| wildlife-rehab | 17 |
 | boarding | 15 |
-| wildlife-rehab | 15 |
 | behavior-training | 14 |
 | transport | 13 |
 | microchip | 12 |

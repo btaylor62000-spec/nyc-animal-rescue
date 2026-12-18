@@ -319,22 +319,40 @@ help read it as a word search (112 mixed results, 20 at a time) and the
 assistant sent them to microchip registries; Makin' Biscuits, a Queens cat
 rescue, was in neither. Now:
 
-- **A new kind of help, "Rescue groups" (`rescue`)**, set by the importer on
-  every listing that adopts out, fosters or takes animals in
+- **A new kind of help, "Rescue groups and shelters" (`rescue`)**, set by
+  the importer on every listing that adopts out, fosters or takes animals in
   (`isRescueGroup` in `scripts/import/taxonomy.ts`, after every source,
-  override and correction). **Not ACC or its programmes** (the found-cat
-  guide says ACC does not take healthy stray cats; owner: "why would ACC come
-  first when they are a high kill shelter?"), the Mayor's Alliance, a
-  rehoming website, hotlines or domestic-violence services. The records'
-  `government` type is unreliable (set by headings such as "MUNICIPAL
-  SUPPORT"), so those are named by id. Never set `rescue` by hand.
+  override and correction). Not the Mayor's Alliance, a rehoming website,
+  hotlines or domestic-violence services. Never set `rescue` by hand.
+- **ACC is in every such list, and last** (`LAST_RESORT` in
+  `src/data/topics.ts`, applied by `compareListing` in the guides, the
+  directory and the assistant, with or without a location). The first
+  version left ACC out; the owner: "they can't refuse animals it's just not
+  the first place I would go". Do not take it out again. ACC's own pages: it
+  "doesn't accept healthy stray cats"; a found pet can be brought "during
+  business hours. Please give us a call"; surrender is "by appointment only".
+  The same goes for surrender and wildlife-rehab lists.
+- **Pigeons, from NYC Bird Alliance's rehabilitator list** (read
+  2026-12-18): the Wild Bird Fund takes rock and domestic pigeons; AMC takes
+  only raptors and waterfowl; ACC is "the last resort if all else fails.
+  ACC will accept injured birds, and transport them to WBF"; Volunteers for
+  Wildlife "don't usually take starlings or pigeons". So ACC is tagged for
+  wild birds and pigeons (last), NYC Pigeon Rescue Central is a pigeon
+  rescuer (not cats), and Volunteers for Wildlife lost its pigeon tag
+  (`overrides.ts`, each with the quote). Research questions like this
+  before asking the owner.
+- **Dogs as much as cats** (owner): "dog rescue in the Bronx", "I found a
+  friendly dog in Staten Island, where should I take it", "found a stray
+  dog" are tested in every borough. "Stray" is a cat word and a dog word,
+  so a stray dog used to reach the TNR guide; a dog with no cat named no
+  longer does, and a found dog opens "Found a dog".
 - **"Cat rescues in Queens", "no kill shelter", "I found a friendly cat in
   Queens, where can I take it"** read as Rescue groups + the animal + the
   place, in Find help and the assistant alike (62 for Queens cats). A found
   pet opens the found-pet guide at its found side first (chip, flyers, found
   report); a plain list of rescues gets no guide rather than a wrong one. A
   wild animal's "rescue" is the wildlife rehabbers. Hurt or sick is still an
-  emergency. Both lost-and-found guides end with a rescue-groups list.
+  emergency. Both lost-and-found guides end with a rescue-groups-and-shelters list.
 - **No reordering by borough**: nothing says a borough's own rescue is more
   likely to help (owner). The list keeps the one order.
 - **Spanish and misspellings** are turned into English before reading

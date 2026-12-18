@@ -7,12 +7,11 @@
     "rescue-foster"
   ],
   "animals": [
-    "pigeon",
-    "bird-wild",
-    "cat"
+    "pigeon"
   ],
   "needs": [
-    "referral"
+    "referral",
+    "wildlife-rehab"
   ],
   "boroughs": [
     "manhattan",

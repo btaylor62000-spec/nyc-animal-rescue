@@ -129,6 +129,8 @@ async function results(page) {
       ['cat rescues in Queens', 'need=rescue&animal=cat&borough=queens', "Makin' Biscuits NYC"],
       ['I found a friendly cat in Queens, where can I take it?', 'need=rescue&animal=cat&borough=queens', "Makin' Biscuits NYC"],
       ['no kill shelter in Manhattan', 'need=rescue&borough=manhattan'],
+      ['dog rescue in the Bronx', 'need=rescue&animal=dog&borough=bronx'],
+      ['I found a friendly dog in Staten Island, where should I take it?', 'need=rescue&animal=dog&borough=staten-island'],
       ['free cat food in the Bronx', 'need=food-assistance&animal=cat&borough=bronx'],
       ['borrow a trap', 'need=trap-bank'],
       ['I have to give up my rabbit', 'need=surrender&animal=rabbit'],

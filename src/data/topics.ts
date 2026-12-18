@@ -78,13 +78,31 @@ export function topicQuery(t: { key: string; plain: TopicFilter | null }): URLSe
  */
 const CONFIDENCE_RANK: Record<string, number> = { High: 0, Medium: 1, Low: 2 };
 export function compareListing(
-  a: { outside: boolean; confidence: string; name: string },
-  b: { outside: boolean; confidence: string; name: string },
+  a: { outside: boolean; confidence: string; name: string; last?: boolean },
+  b: { outside: boolean; confidence: string; name: string; last?: boolean },
 ): number {
   if (a.outside !== b.outside) return a.outside ? 1 : -1;
+  if (Boolean(a.last) !== Boolean(b.last)) return a.last ? 1 : -1;
   const c = (CONFIDENCE_RANK[a.confidence] ?? 3) - (CONFIDENCE_RANK[b.confidence] ?? 3);
   if (c !== 0) return c;
   return a.name.localeCompare(b.name);
+}
+
+/*
+ * Places that close a list: listed, but not the first place to go (owner,
+ * 2026-12-18, of ACC: "they can't refuse animals it's just not the first
+ * place I would go"). ACC's own pages: surrender is "by appointment only";
+ * "ACC doesn't accept healthy stray cats"; NYC Bird Alliance lists it as "the
+ * last resort if all else fails" for an injured bird, which it passes to the
+ * Wild Bird Fund. Giving up a pet already ended with ACC on the card (owner,
+ * 2026-11-15). After the other places in the city, before places outside it.
+ */
+const ACC = /^(acc-|animal-care-centers-of-nyc)/;
+export const LAST_RESORT: Record<string, RegExp> = { rescue: ACC, surrender: ACC, 'wildlife-rehab': ACC };
+/** Whether a place closes the list for any of these kinds of help. */
+export function lastResort(id: string, needs: Iterable<string>): boolean {
+  for (const n of needs) if (LAST_RESORT[n]?.test(id)) return true;
+  return false;
 }
 
 /** Places a list names to lead it, for a need and animals: the bird list, poisoning. */

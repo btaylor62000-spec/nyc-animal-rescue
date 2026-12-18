@@ -220,6 +220,20 @@ export const OVERRIDES: Override[] = [
     addNeeds: ['adoption', 'surrender', 'lost-found', 'owner-support'],
   },
   {
+    id: 'animal-care-centers-of-nyc',
+    reason:
+      'Takes an injured wild bird or small wild animal you bring in, as a last resort (it closes the list: LAST_RESORT in topics.ts). NYC Bird Alliance\'s list of rehabilitators, read 2026-12-18 (nycbirdalliance.org, NYC Region Animal Hospitals and Rehabilitation Centers): "This is the last resort if all else fails. ACC will accept injured birds, and transport them to WBF." 311, in the trapped-animal guide: for "a common bird or small wild animal, such as a pigeon or a squirrel", ACC "will not pick it up, but takes it if you bring it to an ACC centre".',
+    addAnimals: ['bird-wild', 'pigeon', 'wildlife'],
+    addNeeds: ['wildlife-rehab'],
+  },
+  {
+    id: 'new-york-city-pigeon-rescue-central',
+    reason:
+      'Volunteers who help hurt and sick city pigeons, so it belongs in "Hurt or orphaned wildlife" for pigeons. Its own site (nycprc.org, read 2026-12-18) is about pigeons only, with rescue, first-aid and help-request pages; it names no cats ("cat" came from a word in the source row).',
+    addNeeds: ['wildlife-rehab'],
+    set: { animals: ['pigeon'] },
+  },
+  {
     id: 'mayors-alliance-for-nycs-animals',
     reason:
       'A citywide referral hub for every species; the directory rows only describe the dog and exotic views of it.',
@@ -254,8 +268,8 @@ export const OVERRIDES: Override[] = [
   },
   {
     id: 'volunteers-for-wildlife-wildlife-center-of-long-island',
-    reason: 'In Locust Valley, Nassau County. Its notes mention "eastern-Queens" situations, which tagged it as being in Queens and put it among in-city wildlife rehabbers (2026-11-15).',
-    set: { boroughs: [], outside_nyc: true },
+    reason: 'In Locust Valley, Nassau County. Its notes mention "eastern-Queens" situations, which tagged it as being in Queens and put it among in-city wildlife rehabbers (2026-11-15). Not pigeons: NYC Bird Alliance\'s rehabilitator list, read 2026-12-18, says it is "Federally licensed, so can take anything (they don\'t usually take starlings or pigeons, but can give a referral.)"; birds otherwise.',
+    set: { boroughs: [], outside_nyc: true, animals: ['wildlife', 'bird-wild', 'reptile', 'amphibian'] },
   },
   {
     id: 'house-of-pancakes-reptile-rescue',

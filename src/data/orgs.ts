@@ -145,7 +145,7 @@ export const NEED_LABELS: Record<Need, string> = {
   referral: 'Referral hub',
   'report-cruelty': 'Report cruelty or neglect',
   'domestic-violence': 'Leaving abuse with your pet',
-  rescue: 'Rescue groups',
+  rescue: 'Rescue groups and shelters',
 };
 
 export const BOROUGH_LABELS: Record<Borough, string> = {

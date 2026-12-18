@@ -12,7 +12,8 @@
   ],
   "needs": [
     "adoption",
-    "working-cat"
+    "working-cat",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",

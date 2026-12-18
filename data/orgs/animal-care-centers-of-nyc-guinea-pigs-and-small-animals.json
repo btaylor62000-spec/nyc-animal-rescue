@@ -18,7 +18,8 @@
   "needs": [
     "adoption",
     "lost-found",
-    "advocacy"
+    "advocacy",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",

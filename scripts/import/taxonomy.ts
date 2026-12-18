@@ -204,22 +204,21 @@ export const NEED_RULES: Rule<Need>[] = [
 // ---------------------------------------------------------------------------
 
 /*
- * A rescue group: Find help's "Rescue groups" (owner, 2026-12-18, someone who
- * found a friendly cat in Queens and asked for the cat rescues there; Makin'
- * Biscuits, a Queens cat rescue, was in no list she could reach). A group
- * that adopts out, fosters or takes animals in, worked out once every source,
- * override and correction has had its say, so the box can never disagree with
- * those three tags.
+ * A rescue group: Find help's "Rescue groups and shelters" (owner,
+ * 2026-12-18, someone who found a friendly cat in Queens and asked for the
+ * cat rescues there; Makin' Biscuits, a Queens cat rescue, was in no list
+ * they could reach). A group or shelter that adopts out, fosters or takes
+ * animals in, worked out once every source, override and correction has had
+ * its say, so the box can never disagree with those three tags.
  *
- * Not a rescue group, though they carry those tags: the city's shelter and its
- * programmes (the found-cat guide says ACC does not take healthy stray cats;
- * the owner, 2026-12-18: "why would ACC come first when they are a high kill
- * shelter?"), the Mayor's Alliance (a coalition and directory), a rehoming
- * website, hotlines, and domestic-violence services that foster survivors'
- * pets. The record's "government" type is no guide here: spreadsheet headings
- * such as "MUNICIPAL SUPPORT" set it on clinics and on Mr. Bones & Co.
+ * ACC is in: it is the city's shelter (owner: "they can't refuse animals it's
+ * just not the first place I would go"). It closes the list instead
+ * (LAST_RESORT in src/data/topics.ts). Not in, though they carry those tags:
+ * the Mayor's Alliance (a coalition and directory, not a place to take an
+ * animal), Rehome by Adopt a Pet (a website owners list their own pet on),
+ * hotlines, and domestic-violence services that foster survivors' pets.
  */
-const NOT_A_RESCUE_GROUP = /^(acc-|animal-care-centers-of-nyc)|^(mayors-alliance-for-nycs-animals|rehome-by-adopt-a-pet)$/;
+const NOT_A_RESCUE_GROUP = /^(mayors-alliance-for-nycs-animals|rehome-by-adopt-a-pet)$/;
 export function isRescueGroup(org: { id: string; needs: readonly string[]; org_types: readonly string[] }): boolean {
   if (NOT_A_RESCUE_GROUP.test(org.id)) return false;
   if (org.org_types.some((t) => t === 'hotline' || t === 'directory')) return false;

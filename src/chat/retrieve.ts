@@ -11,7 +11,7 @@
  * answered with a Staten Island clinic.
  */
 import { servesBoroughs, servesZip } from '../data/area.ts';
-import { compareListing, leadFor, matchesTopic, type Lead } from '../data/topics.ts';
+import { compareListing, lastResort, leadFor, matchesTopic, type Lead } from '../data/topics.ts';
 import { understand, personBitten, BITTEN_ANSWER, DISPLACED_RE, TEMP_CARE_RE } from '../data/understand.ts';
 import MiniSearch from 'minisearch';
 import { MINISEARCH_OPTIONS, processQuery, runSearch, type SearchRecordLike } from '../data/search.ts';
@@ -787,9 +787,14 @@ export class Retriever {
     // cards in both. A place or an emergency reorders by nearest and open.
     if (listIds && !origin && !signals.emergency) {
       scored.sort((a, b) => compareListing(
-        { outside: a.org.outsideNyc, confidence: a.org.confidence, name: a.org.name },
-        { outside: b.org.outsideNyc, confidence: b.org.confidence, name: b.org.name },
+        { outside: a.org.outsideNyc, confidence: a.org.confidence, name: a.org.name, last: filterNeed ? lastResort(a.org.id, [filterNeed]) : false },
+        { outside: b.org.outsideNyc, confidence: b.org.confidence, name: b.org.name, last: filterNeed ? lastResort(b.org.id, [filterNeed]) : false },
       ));
+    } else if (filterNeed) {
+      // Nearest first, but a last resort (ACC for rescue groups) stays last,
+      // as in Find help.
+      const last = (id: string) => (lastResort(id, [filterNeed]) ? 1 : 0);
+      scored.sort((a, b) => last(a.org.id) - last(b.org.id));
     }
 
     // A borough or zip in the question narrows the list the way the
@@ -957,7 +962,11 @@ export class Retriever {
     if (has('neonatal')) return 'cats-with-special-needs';
     // "Low-cost cat clinics and trap banks" has its own guide; TNR is the how-to.
     if (/\bclinics?\b|low.?cost|cheap/i.test(q) && !animal('dog') && !/\b(food|feed\w*)\b/i.test(q) && (has('tnr') || has('trap-bank') || has('spay-neuter') || has('low-cost-vet'))) return 'low-cost-clinics-and-trap-banks';
-    if (has('trap-bank') || has('tnr') || has('colony-care') || has('working-cat')) return 'starting-tnr';
+    // TNR is for cats: "stray" is a cat word and a dog word both, so "found a
+    // stray dog" went to the community-cat guide. A dog with no cat named is
+    // not a TNR question.
+    const dogOnly = animal('dog') && !/\b(cats?|kitt\w*|kitty|feline|feral|colony)\b/i.test(q);
+    if (!dogOnly && (has('trap-bank') || has('tnr') || has('colony-care') || has('working-cat'))) return 'starting-tnr';
 
     if (has('lost-found') || has('microchip')) {
       if (exotic) return 'lost-and-found-exotic';
@@ -1023,6 +1032,12 @@ export class Retriever {
     // than whichever guide shares the most words ("cat rescues in Queens"
     // opened the sick-cats section).
     if (understand(question).need === 'rescue' && !routed?.startsWith('lost-and-found')) return null;
+    // Someone who found a cat or dog gets the guide's found side, by rule:
+    // word matching opened "Lost a dog" for "I found a friendly dog".
+    if (routed?.startsWith('lost-and-found') && /\bfound\b|\btook in\b|\bstray\b/i.test(question) && !/\b(lost|missing)\b/i.test(question)) {
+      const found = [...this.chunks.values()].find((c) => c.slug === routed && /^Found a\b/.test(c.heading));
+      if (found) return { slug: found.slug, title: found.title, heading: found.heading, text: found.text };
+    }
     if (routed) {
       const inGuide = this.guideIndex
         .search(question, { combineWith: 'OR' })

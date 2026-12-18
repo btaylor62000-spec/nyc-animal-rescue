@@ -26,6 +26,7 @@ import { hasNeed, matchesTopic } from '../src/data/topics.ts';
 import { servesBoroughs, servesZip } from '../src/data/area.ts';
 import { understand } from '../src/data/understand.ts';
 import { Retriever, type Corpus } from '../src/chat/retrieve.ts';
+import { listingsFor } from '../src/data/guide-listings.ts';
 import { ANIMAL_WORDS } from '../scripts/dev/consistency-cases.ts';
 import { WORDINGS, PLURAL, SPANISH, BANK_PLACES, type Wording } from '../scripts/dev/wording-bank.ts';
 
@@ -156,11 +157,50 @@ test('the owner\'s case: a friendly cat found in Queens reaches every Queens cat
     const r = retriever.retrieve(q, 10);
     assert.equal(r.topic?.count, ids.size, q);
   }
-  // ACC is the city's shelter, not a rescue group: the found-cat guide says it
-  // does not take healthy stray cats.
-  assert.ok(![...boxes('rescue', ['cat'], {})].some((id) => /^(acc-|animal-care-centers)/.test(id)));
+  // ACC is in, as the city's shelter, and last (owner, 2026-12-18: "they
+  // can't refuse animals it's just not the first place I would go").
+  const order = listingsFor({ heading: '', need: 'rescue', animals: ['cat'] }).map((o) => o.id);
+  const firstAcc = order.findIndex((id) => /^(acc-|animal-care-centers)/.test(id));
+  assert.ok(firstAcc > 0, 'ACC is in the rescue list');
+  const inCity = order.filter((id) => !ORGS_BY_ID.get(id)!.outside_nyc);
+  assert.ok(inCity.slice(inCity.findIndex((id) => /^(acc-|animal-care-centers)/.test(id))).every((id) => /^(acc-|animal-care-centers)/.test(id)), 'ACC closes the in-city list');
+  const asked = retriever.retrieve('I found a friendly dog in Brooklyn, where can I take it?', 50);
+  assert.ok(!/^(acc-|animal-care-centers)/.test(asked.orgs[0]!.id), 'the assistant does not lead with ACC');
   // The found-cat guide comes with it, at its found side; a plain list of
   // rescues gets no guide rather than a wrong one.
   assert.equal(retriever.retrieve('I found a friendly cat in Queens, where can I take it?', 10).guide?.heading, 'Found a cat');
   assert.equal(retriever.retrieve('cat rescues in Queens', 10).guide, null);
+});
+
+test('dogs as well as cats: a dog rescue, or a friendly dog found, in every borough (owner, 2026-12-18)', () => {
+  for (const b of ['Manhattan', 'Brooklyn', 'Queens', 'the Bronx', 'Staten Island']) {
+    for (const q of [`dog rescue in ${b}`, `dog rescues in ${b}`, `I found a friendly dog in ${b}, where should I take it?`, `found a stray dog in ${b}`, `I found a dog in ${b}, who will take it?`]) {
+      const u = understand(q);
+      assert.deepEqual(u.animals, ['dog'], q);
+      const ids = boxes(u.need, u.animals, { boroughs: u.boroughs });
+      assert.ok(ids.size > 0, q);
+      const r = retriever.retrieve(q, 10);
+      assert.equal(r.topic?.count, ids.size, q);
+      assert.ok(r.orgs.every((o) => ids.has(o.id)), q);
+      // Never the community-cat guide, and a found dog opens the found side.
+      assert.notEqual(r.guide?.slug, 'starting-tnr', q);
+      if (/found/.test(q)) assert.equal(r.guide?.heading, 'Found a dog', q);
+    }
+  }
+  const order = listingsFor({ heading: '', need: 'rescue', animals: ['dog'] }).map((o) => o.id);
+  assert.ok(order.some((id) => /^(acc-|animal-care-centers)/.test(id)), 'ACC is in the dog rescue list');
+});
+
+test('an injured pigeon: the places that take pigeons, ACC last', () => {
+  // NYC Bird Alliance's rehabilitator list (read 2026-12-18): the Wild Bird
+  // Fund "can still take rock pigeons and domestic pigeons"; the Animal
+  // Medical Center takes "only raptors and waterfowl"; Volunteers for Wildlife
+  // "don't usually take starlings or pigeons"; ACC is "the last resort".
+  const u = understand('injured pigeon in Brooklyn');
+  const ids = [...boxes(u.need, u.animals, { boroughs: u.boroughs })];
+  for (const id of ['the-wild-bird-fund', 'new-york-city-pigeon-rescue-central', 'animal-care-centers-of-nyc']) assert.ok(ids.includes(id), id);
+  assert.ok(!ids.includes('animal-medical-center'));
+  assert.ok(!ORGS_BY_ID.get('volunteers-for-wildlife-wildlife-center-of-long-island')!.animals.includes('pigeon' as never));
+  const r = retriever.retrieve('injured pigeon in Brooklyn', 10);
+  assert.equal(r.orgs.at(-1)?.id, 'animal-care-centers-of-nyc');
 });
