@@ -65,6 +65,10 @@ export const NEEDS = [
   // every guide list must be something Find help can show by ticking a box).
   'report-cruelty',
   'domestic-violence',
+  // "Cat rescues in Queens" (owner, 2026-12-18): a rescue group that adopts
+  // out, fosters or takes animals in. Set by the importer from those three
+  // (scripts/import/taxonomy.ts, isRescueGroup), never by a word in the notes.
+  'rescue',
 ] as const;
 export type Need = (typeof NEEDS)[number];
 

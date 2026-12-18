@@ -13,7 +13,8 @@
   "needs": [
     "adoption",
     "foster",
-    "senior"
+    "senior",
+    "rescue"
   ],
   "boroughs": [
     "queens"

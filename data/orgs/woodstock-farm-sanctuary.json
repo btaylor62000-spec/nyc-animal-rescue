@@ -16,7 +16,8 @@
   "needs": [
     "surrender",
     "financial-aid",
-    "sanctuary"
+    "sanctuary",
+    "rescue"
   ],
   "boroughs": [],
   "citywide": false,

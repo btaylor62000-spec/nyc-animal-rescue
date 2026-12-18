@@ -13,7 +13,8 @@
   "needs": [
     "adoption",
     "foster",
-    "medical-special-needs"
+    "medical-special-needs",
+    "rescue"
   ],
   "boroughs": [],
   "citywide": false,

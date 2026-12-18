@@ -11,7 +11,8 @@
     "reptile"
   ],
   "needs": [
-    "surrender"
+    "surrender",
+    "rescue"
   ],
   "boroughs": [
     "manhattan",

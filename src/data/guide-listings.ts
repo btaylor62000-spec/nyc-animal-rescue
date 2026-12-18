@@ -129,10 +129,14 @@ export const GUIDE_LISTINGS: Record<string, ListingBlock[]> = {
   'lost-and-found-cat': [
     { heading: 'Lost and found', need: 'lost-found', animals: ['cat'] },
     { heading: 'Microchip registries', need: 'microchip' },
+    // A found cat with no owner after the steps above (owner, 2026-12-18).
+    { heading: 'Cat rescue groups', need: 'rescue', animals: ['cat'] },
   ],
   'lost-and-found-dog': [
     { heading: 'Lost and found', need: 'lost-found', animals: ['dog'] },
     { heading: 'Microchip registries', need: 'microchip' },
+    // A found dog with no owner after the steps above (owner, 2026-12-18).
+    { heading: 'Dog rescue groups', need: 'rescue', animals: ['dog'] },
   ],
   'lost-and-found-exotic': [{ heading: 'Lost and found', need: 'lost-found', animals: EXOTIC }],
   'low-cost-dog-care': [

@@ -12,7 +12,8 @@
   "needs": [
     "adoption",
     "foster",
-    "behavior-training"
+    "behavior-training",
+    "rescue"
   ],
   "boroughs": [
     "manhattan"

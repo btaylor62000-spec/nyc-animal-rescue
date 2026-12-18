@@ -12,7 +12,8 @@
   ],
   "needs": [
     "adoption",
-    "sanctuary"
+    "sanctuary",
+    "rescue"
   ],
   "boroughs": [],
   "citywide": false,

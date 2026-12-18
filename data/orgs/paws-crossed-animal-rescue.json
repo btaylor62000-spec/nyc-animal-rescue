@@ -13,7 +13,8 @@
   ],
   "needs": [
     "adoption",
-    "advocacy"
+    "advocacy",
+    "rescue"
   ],
   "boroughs": [
     "bronx"

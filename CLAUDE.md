@@ -312,6 +312,47 @@ A declared evacuation (hurricane, flood) keeps the disaster guide. The
 boarding tag no longer fires on "No post-surgery boarding" (HSNY's clinic)
 or "private-boarding based" (NYC Second Chance boarding its own rescues).
 
+### Changed 2026-12-18 (later): rescue groups, and checks that find weak spots
+
+Someone who found a friendly cat asked for "the cat rescues in Queens". Find
+help read it as a word search (112 mixed results, 20 at a time) and the
+assistant sent them to microchip registries; Makin' Biscuits, a Queens cat
+rescue, was in neither. Now:
+
+- **A new kind of help, "Rescue groups" (`rescue`)**, set by the importer on
+  every listing that adopts out, fosters or takes animals in
+  (`isRescueGroup` in `scripts/import/taxonomy.ts`, after every source,
+  override and correction). **Not ACC or its programmes** (the found-cat
+  guide says ACC does not take healthy stray cats; owner: "why would ACC come
+  first when they are a high kill shelter?"), the Mayor's Alliance, a
+  rehoming website, hotlines or domestic-violence services. The records'
+  `government` type is unreliable (set by headings such as "MUNICIPAL
+  SUPPORT"), so those are named by id. Never set `rescue` by hand.
+- **"Cat rescues in Queens", "no kill shelter", "I found a friendly cat in
+  Queens, where can I take it"** read as Rescue groups + the animal + the
+  place, in Find help and the assistant alike (62 for Queens cats). A found
+  pet opens the found-pet guide at its found side first (chip, flyers, found
+  report); a plain list of rescues gets no guide rather than a wrong one. A
+  wild animal's "rescue" is the wildlife rehabbers. Hurt or sick is still an
+  emergency. Both lost-and-found guides end with a rescue-groups list.
+- **No reordering by borough**: nothing says a borough's own rescue is more
+  likely to help (owner). The list keeps the one order.
+- **Spanish and misspellings** are turned into English before reading
+  (`PLAIN_WORDS` in `understand.ts`): "veterinario de emergencia", "perdí mi
+  gato", "emergancy vet".
+- **`tests/wording-bank.test.ts`** asks about 6,500 everyday wordings
+  (`scripts/dev/wording-bank.ts`: several per kind of help, Spanish, typos)
+  for every animal and place, and checks each is read right, that the
+  assistant gives exactly Find help's places and count, and that **every
+  listing is reachable** by an everyday question for each kind of help,
+  animal and borough it covers. On its first run it found 946 misread
+  questions and 83 unreachable listings, all fixed. When a real question is
+  misread, add its wording to the bank and fix the reader.
+- **The weekly site check** (`scripts/e2e/site-check.cjs`, section 4) types
+  a dozen of these into the live search box and compares with the
+  tick-boxes. It cannot judge whether advice is right: ACC first would have
+  passed every check.
+
 ### Changed 2026-11-26: the Mayor's Office of Animal Welfare answered
 
 Asked by the owner in writing, the Mayor's Office of Animal Welfare said: a

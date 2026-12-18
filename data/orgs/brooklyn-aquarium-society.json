@@ -15,7 +15,8 @@
   ],
   "needs": [
     "surrender",
-    "education"
+    "education",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn"

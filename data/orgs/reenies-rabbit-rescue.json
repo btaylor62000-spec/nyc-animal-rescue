@@ -16,7 +16,8 @@
   ],
   "needs": [
     "adoption",
-    "boarding"
+    "boarding",
+    "rescue"
   ],
   "boroughs": [
     "manhattan",

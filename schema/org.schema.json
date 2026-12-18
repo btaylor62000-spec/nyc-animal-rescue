@@ -146,7 +146,8 @@
           "pet-loss",
           "referral",
           "report-cruelty",
-          "domestic-violence"
+          "domestic-violence",
+          "rescue"
         ]
       }
     },

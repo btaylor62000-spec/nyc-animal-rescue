@@ -12,7 +12,8 @@
     "reptile"
   ],
   "needs": [
-    "surrender"
+    "surrender",
+    "rescue"
   ],
   "boroughs": [
     "queens"

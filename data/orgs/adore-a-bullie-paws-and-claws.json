@@ -11,7 +11,8 @@
   "needs": [
     "adoption",
     "foster",
-    "spay-neuter"
+    "spay-neuter",
+    "rescue"
   ],
   "boroughs": [
     "manhattan",

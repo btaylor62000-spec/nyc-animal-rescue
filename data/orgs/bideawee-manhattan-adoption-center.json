@@ -12,7 +12,8 @@
   ],
   "needs": [
     "adoption",
-    "surrender"
+    "surrender",
+    "rescue"
   ],
   "boroughs": [
     "manhattan"

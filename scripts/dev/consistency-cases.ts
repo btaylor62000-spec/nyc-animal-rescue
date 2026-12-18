@@ -40,6 +40,7 @@ export const NEED_WORDS: Record<string, { phrase: string; animal?: string }> = {
   licensing: { phrase: 'dog license', animal: 'dog' },
   'pet-loss': { phrase: 'pet loss support' },
   referral: { phrase: 'referral hotline' },
+  rescue: { phrase: 'rescue group' },
 };
 export const ANIMAL_WORDS: Record<string, string> = {
   cat: 'cat', dog: 'dog', rabbit: 'rabbit', 'small-mammal': 'guinea pig', 'bird-companion': 'parrot',

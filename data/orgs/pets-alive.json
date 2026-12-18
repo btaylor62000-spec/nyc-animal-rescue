@@ -14,7 +14,8 @@
   "needs": [
     "adoption",
     "medical-special-needs",
-    "senior"
+    "senior",
+    "rescue"
   ],
   "boroughs": [],
   "citywide": false,

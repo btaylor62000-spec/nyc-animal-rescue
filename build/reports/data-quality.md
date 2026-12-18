@@ -37,6 +37,7 @@ Generated 2026-12-18 from the source workbooks and the wildlife guide.
 
 | Need | Organizations |
 | --- | ---: |
+| rescue | 259 |
 | adoption | 255 |
 | surrender | 132 |
 | foster | 116 |

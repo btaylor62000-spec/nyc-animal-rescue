@@ -44,7 +44,9 @@ test('the search box, the assistant and the tick-boxes agree for every kind of h
     for (const animal of w.animal ? [w.animal] : [null, ...Object.keys(ANIMAL_WORDS)]) {
       for (const place of PLACES) {
         const q = `${w.phrase}${animal && !w.animal ? ` for my ${ANIMAL_WORDS[animal]}` : ''}${place.words ? ` ${place.words}` : ''}`;
-        const expected = boxes(need, animal ? [animal] : [], place.area);
+        // Rescue groups for a wild animal are the wildlife rehabbers.
+        const wild = need === 'rescue' && animal && ['bird-wild', 'pigeon', 'wildlife', 'marine'].includes(animal);
+        const expected = boxes(wild ? 'wildlife-rehab' : need, animal ? [animal] : [], place.area);
         const u = understand(q);
         const box = u.need ? boxes(u.need, u.animals, { zip: u.zip ?? undefined, boroughs: u.boroughs }) : null;
         if (!box || !same(box, expected)) wrong.push(`search box: "${q}" gives ${box?.size ?? 'a word search'}, boxes ${expected.size}`);

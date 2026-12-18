@@ -12,7 +12,8 @@
   "needs": [
     "adoption",
     "foster",
-    "colony-care"
+    "colony-care",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",

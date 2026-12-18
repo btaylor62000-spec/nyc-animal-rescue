@@ -12,7 +12,8 @@
   ],
   "needs": [
     "adoption",
-    "referral"
+    "referral",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn"

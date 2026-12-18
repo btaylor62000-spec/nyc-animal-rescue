@@ -14,7 +14,8 @@
   "needs": [
     "adoption",
     "tnr",
-    "sanctuary"
+    "sanctuary",
+    "rescue"
   ],
   "boroughs": [
     "queens"

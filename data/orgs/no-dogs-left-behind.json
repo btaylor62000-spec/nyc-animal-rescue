@@ -10,7 +10,8 @@
     "dog"
   ],
   "needs": [
-    "adoption"
+    "adoption",
+    "rescue"
   ],
   "boroughs": [
     "manhattan"

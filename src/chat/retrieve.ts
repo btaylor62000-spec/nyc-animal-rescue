@@ -470,6 +470,7 @@ const NEED_PRIORITY = [
   'breed-specific',
   'adoption',
   'foster',
+  'rescue',
 ] as const;
 
 export function primaryNeed(needs: string[], abuse = false, injured = false): string | null {
@@ -1017,6 +1018,11 @@ export class Retriever {
       const meanwhile = [...this.chunks.values()].find((c) => c.slug === routed && c.heading.startsWith('Somewhere safe for your pet'));
       if (meanwhile) return { slug: meanwhile.slug, title: meanwhile.title, heading: meanwhile.heading, text: meanwhile.text };
     }
+    // Rescue groups: the found-pet guide when someone found the animal (its
+    // steps come before handing a cat or dog on); otherwise no guide, rather
+    // than whichever guide shares the most words ("cat rescues in Queens"
+    // opened the sick-cats section).
+    if (understand(question).need === 'rescue' && !routed?.startsWith('lost-and-found')) return null;
     if (routed) {
       const inGuide = this.guideIndex
         .search(question, { combineWith: 'OR' })

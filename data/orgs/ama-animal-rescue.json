@@ -14,7 +14,8 @@
   "needs": [
     "adoption",
     "tnr",
-    "medical-special-needs"
+    "medical-special-needs",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",

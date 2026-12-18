@@ -9,7 +9,8 @@
     "cat"
   ],
   "needs": [
-    "adoption"
+    "adoption",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn"

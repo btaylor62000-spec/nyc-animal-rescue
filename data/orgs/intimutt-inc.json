@@ -10,7 +10,8 @@
   "needs": [
     "tnr",
     "foster",
-    "adoption"
+    "adoption",
+    "rescue"
   ],
   "boroughs": [
     "queens"

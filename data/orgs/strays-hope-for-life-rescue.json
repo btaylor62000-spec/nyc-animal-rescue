@@ -11,7 +11,8 @@
   ],
   "needs": [
     "adoption",
-    "foster"
+    "foster",
+    "rescue"
   ],
   "boroughs": [
     "brooklyn",
