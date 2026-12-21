@@ -393,6 +393,45 @@ rescue, was in neither. Now:
   tick-boxes. It cannot judge whether advice is right: ACC first would have
   passed every check.
 
+### Changed 2026-12-21: flagged items are worked automatically
+
+The owner had to forward the weekly check's emails five times before
+anything was done with them. The fix of 2026-12-09 only made GitHub email
+the owner; nothing acted on what the check flagged. Now:
+
+- **A Claude scheduled task, "Work the weekly check's flagged items"**
+  (`trig_01979xUSCconc7rVYy6ZGT7p`, Mondays 1:37pm New York time), sweeps
+  all GitHub output: issue #1, the weekly-check pull request and its
+  "Needs a person" list, discovery issues, guide-audit pull requests and
+  failed runs. It researches each flagged item, fixes what the evidence
+  settles on this branch based on `origin/weekly-check` (so one pull request
+  carries both), and opens the pull request. It uses the owner's Claude
+  plan, not GitHub (the owner does not want GitHub spending Claude tokens).
+- **It tells the owner through `.github/workflows/notify-owner.yml`**, which
+  comments as github-actions[bot] mentioning the owner, with a hidden
+  `claude-weekly-report <date>` marker. Comments made with `gh` in a
+  session come from boombaporiginalrap, the owner's own account, and
+  **GitHub emails nobody about their own comments**: never report through
+  `gh` alone. The workflow runs only from `main`.
+- **A flagged week no longer emails the owner the raw list.** The weekly
+  check's comment says Claude researches it; the owner's email is Claude's
+  report, saying what was settled and only what needs a person. A week with
+  nothing flagged, or a tripped safety valve, still mentions the owner at
+  once.
+- **The watchdog is the safety net**: two days after a flagged week with no
+  report marker (the task failed or hit a usage limit), it mentions the
+  owner once with `watchdog-weekly-fallback`.
+
+The first three items settled this way (week of 2026-12-21):
+**Bronx Tails Cat Rescue** is active (its About page; the flag was its host
+resetting repeated connections). Its social links come from that page, and
+a volunteer's personal email was removed at the cat workbook row (rule 3).
+**Friends & Vets Helping Pets'** hosting is gone (WP Engine's "not
+configured" page); the website is removed and it stays "verify".
+**Reenie's Rabbit Rescue** is now **ReHeart Rescue, Inc.** (its Petfinder
+listing; Woodstock Sanctuary's page says "formerly Reenies Rabbit
+Rescue"); the expired Wix site is removed, the listing stays active.
+
 ### Changed 2026-11-26: the Mayor's Office of Animal Welfare answered
 
 Asked by the owner in writing, the Mayor's Office of Animal Welfare said: a

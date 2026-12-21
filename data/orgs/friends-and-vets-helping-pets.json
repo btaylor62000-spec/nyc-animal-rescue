@@ -35,7 +35,7 @@
       "value": "info@friendsandvetshelpingpets.org"
     }
   ],
-  "website": "https://friendsandvetshelpingpets.org",
+  "website": null,
   "intake_urls": [],
   "social": [],
   "geo": null,
@@ -45,7 +45,7 @@
     "zip": "40591"
   },
   "hours": null,
-  "notes": "Grants for curable, lifesaving treatment such as tumors, broken bones, ambulatory care, expensive medication or prosthetics after surgery. Not routine care. For people up to 200% of the federal poverty guidelines, who must show financial need. Nationwide. Contacts from the Minnesota Board on Aging's resource directory (updated 2026-05-19), read by the site owner; its own site could not be read from here.",
+  "notes": "Grants for curable, lifesaving treatment such as tumors, broken bones, ambulatory care, expensive medication or prosthetics after surgery. Not routine care. For people up to 200% of the federal poverty guidelines, who must show financial need. Nationwide. Its website stopped working in December 2026 (the address leads to a hosting company's \"not configured\" page), and nothing found since says whether the fund still gives grants: ring or email before relying on it.",
   "type_raw": "Grants toward vet bills for curable conditions (national)",
   "confidence": "Low",
   "status": "verify",
@@ -77,6 +77,15 @@
       "to": "verify",
       "source": "weekly-check",
       "note": "Their website has been unreachable for 3 weekly checks running."
+    },
+    {
+      "date": "2026-12-21",
+      "field": "website",
+      "from": "https://friendsandvetshelpingpets.org",
+      "to": null,
+      "evidence_url": "http://friendsandvetshelpingpets.org",
+      "source": "manual",
+      "note": "Weekly check 2026-12-21 flagged it (unreachable 3 weeks); checked the same day: https fails with a certificate for another name, http answers WP Engine's 404 \"This domain is successfully pointed at WP Engine, but is not configured for an account on our platform\". Its GoFundMe charity page answers 404. No current page says it still gives grants, so the weekly check's \"may no longer be active\" stays; website removed so no reader is sent to a hosting error; phone and email kept."
     }
   ],
   "privacy_hold": false,

@@ -97,6 +97,26 @@ jobs:
               "The weekly check has not completed for $age days, and starting it automatically has not worked. Its runs are on the Actions tab; the most recent failure says why."
           fi
 
+          # Flagged items are Claude's to research first, and its report comes
+          # through notify-owner.yml with a hidden "claude-weekly-report"
+          # marker. If two days after the weekly check flagged items no report
+          # has come (Claude's scheduled task failed, or hit a usage limit),
+          # tell the owner here, once, so nothing waits unseen.
+          gh api "repos/$REPO/issues?labels=weekly-check&state=open&per_page=5" --jq '.[].number' |
+          while read -r num; do
+            comments=$(gh api "repos/$REPO/issues/$num/comments?per_page=100")
+            flagged_at=$(echo "$comments" | jq -r '[.[] | select(.user.login == "github-actions[bot]" and (.body | test("Claude researches these")))] | last | .created_at // empty')
+            [ -z "$flagged_at" ] && continue
+            after=$(echo "$comments" | jq --arg t "$flagged_at" '[.[] | select(.created_at > $t and (.body | test("claude-weekly-report|watchdog-weekly-fallback")))] | length')
+            waited=$(( (now - $(date -u -d "$flagged_at" +%s)) / 86400 ))
+            if [ "$after" = "0" ] && [ "$waited" -ge 2 ] && [ "$(date -u +%H)" -ge 12 ]; then
+              gh api "repos/$REPO/issues/$num/comments" -f body="$WHO Claude has not reported on this week's flagged items, two days after the weekly check. The list is in this issue, above, and this week's pull request is ready to merge for everything else.
+
+          <!-- watchdog-weekly-fallback -->" >/dev/null
+              echo "Told the owner Claude had not reported on #$num."
+            fi
+          done
+
           # Monthly: due on the 1st; overdue from the 2nd (its own tries run
           # on the 1st to the 4th), and the owner is told from the 6th.
           day=$(date -u +%-d)

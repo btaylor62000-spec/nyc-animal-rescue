@@ -34,10 +34,6 @@
     {
       "value": "bronxtailscatrescue@gmail.com",
       "label": "general"
-    },
-    {
-      "value": "tnrjamie@gmail.com",
-      "label": "TNR"
     }
   ],
   "website": "https://bronxtails.org",
@@ -47,18 +43,29 @@
       "label": "Adopt"
     }
   ],
-  "social": [],
+  "social": [
+    {
+      "platform": "instagram",
+      "handle": "BronxTailsCatRescue",
+      "url": "https://www.instagram.com/BronxTailsCatRescue/"
+    },
+    {
+      "platform": "facebook",
+      "handle": "BronxTailsCatRescue",
+      "url": "https://www.facebook.com/BronxTailsCatRescue"
+    }
+  ],
   "geo": null,
   "address": null,
   "hours": null,
   "notes": "All-volunteer 501(c)(3), no shelter, no surrenders. TNR + colony care + rescue in Bronx/Harlem; runs ASPCA TNR transports. FeLV+ cat adoption specialty. Bronx-primary but adopts to anyone in/around NYC and does some Brooklyn. Active 2026. Intake: TNR advice via FB/IG DM Other channel: IG/FB @bronxtailscatrescue",
   "type_raw": "TNR / rescue+adoption",
-  "confidence": "High",
+  "confidence": "Medium",
   "status": "active",
   "status_note": null,
   "source_urls": [
     "https://bronxtails.org/about/",
-    "https://www.adoptapet.com/shelter/83848-bronx-tails-cat-rescue-bronx-new-york"
+    "https://bronxtails.org/contact/"
   ],
   "last_verified": "2026-08-26",
   "section": "BRONX (Bronx-based / Bronx-serving cat groups)",
@@ -66,9 +73,28 @@
     "research/NYC_Cat_Rescue_TNR_Reference.xlsx"
   ],
   "last_checked": "2026-12-21",
-  "check_status": "needs-review",
+  "check_status": "ok",
   "consecutive_failures": 0,
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-21",
+      "field": "social",
+      "from": null,
+      "to": "instagram + facebook BronxTailsCatRescue",
+      "evidence_url": "https://bronxtails.org/about/",
+      "source": "manual",
+      "note": "Weekly check 2026-12-21 flagged it (none of its pages could be read); checked the same day: the site is up and its About page says it does TNR, medical care for feral cats and adoption in the Bronx and Harlem. The host resets connections when a robot comes back (it asks for 10 seconds between requests, which the checker obeys), so the flag was the host, not a closure. Instagram and Facebook links read from its About page."
+    },
+    {
+      "date": "2026-12-21",
+      "field": "confidence",
+      "from": "High",
+      "to": "Medium",
+      "evidence_url": "https://bronxtails.org/contact/",
+      "source": "manual",
+      "note": "Its own pages no longer show an email address (the contact page asks people to write through it). A second address in the research, which read as one volunteer's own, was removed from the workbook row (rule 3, as with the breed rescues on 2026-11-16); the rescue's own address is kept, at Medium because its site no longer shows it."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }
