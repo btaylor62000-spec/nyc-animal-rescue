@@ -94,13 +94,13 @@
     "https://bestfriends.org/new-york-city/who-we-are",
     "https://bestfriends.org/new-york-city"
   ],
-  "last_verified": "2026-12-14",
+  "last_verified": "2026-12-21",
   "section": "MANHATTAN (Manhattan-based cat groups)",
   "source_files": [
     "research/NYC_Cat_Rescue_TNR_Reference.xlsx",
     "research/NYC_Dog_Rescue_Reference.xlsx"
   ],
-  "last_checked": "2026-12-14",
+  "last_checked": "2026-12-21",
   "check_status": "ok",
   "consecutive_failures": 0,
   "change_log": [

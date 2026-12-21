@@ -55,12 +55,12 @@
     "https://www.paulthecatguy.com/",
     "https://www.guidestar.org/profile/81-4379122"
   ],
-  "last_verified": "2026-12-14",
+  "last_verified": "2026-12-21",
   "section": "CITYWIDE BACKBONE & MULTI-BOROUGH (take Brooklyn cases)",
   "source_files": [
     "research/NYC_Cat_Rescue_TNR_Reference.xlsx"
   ],
-  "last_checked": "2026-12-14",
+  "last_checked": "2026-12-21",
   "check_status": "ok",
   "consecutive_failures": 0,
   "change_log": [],

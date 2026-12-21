@@ -47,9 +47,9 @@
   "hours": null,
   "notes": "Grants for curable, lifesaving treatment such as tumors, broken bones, ambulatory care, expensive medication or prosthetics after surgery. Not routine care. For people up to 200% of the federal poverty guidelines, who must show financial need. Nationwide. Contacts from the Minnesota Board on Aging's resource directory (updated 2026-05-19), read by the site owner; its own site could not be read from here.",
   "type_raw": "Grants toward vet bills for curable conditions (national)",
-  "confidence": "Medium",
-  "status": "active",
-  "status_note": null,
+  "confidence": "Low",
+  "status": "verify",
+  "status_note": "This organization may no longer be active — their website has not responded for several weeks.",
   "source_urls": [
     "https://mn.gov/adresources/"
   ],
@@ -58,10 +58,27 @@
   "source_files": [
     "research/NYC_Reviewer_Additions.xlsx"
   ],
-  "last_checked": "2026-12-14",
-  "check_status": "unreachable",
-  "consecutive_failures": 2,
-  "change_log": [],
+  "last_checked": "2026-12-21",
+  "check_status": "needs-review",
+  "consecutive_failures": 3,
+  "change_log": [
+    {
+      "date": "2026-12-21",
+      "field": "confidence",
+      "from": "Medium",
+      "to": "Low",
+      "source": "weekly-check",
+      "note": "Their website has been unreachable for 3 weekly checks running."
+    },
+    {
+      "date": "2026-12-21",
+      "field": "status",
+      "from": "active",
+      "to": "verify",
+      "source": "weekly-check",
+      "note": "Their website has been unreachable for 3 weekly checks running."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }
