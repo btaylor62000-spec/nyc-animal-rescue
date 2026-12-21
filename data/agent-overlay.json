@@ -5820,10 +5820,12 @@
       "last_checked": "2026-12-21",
       "check_status": "unchecked",
       "consecutive_failures": 0,
-      "website": null,
-      "source_urls": [],
+      "website": "https://northbrooklyncats.org",
+      "source_urls": [
+        "https://northbrooklyncats.org"
+      ],
       "confidence": "Medium",
-      "notes": "All-volunteer 501(c)(3), no shelter. Help requests must include the location and one or two photos and come from the person needing help, not a third party. Its website was down on 2026-12-14 (the web host's blank page); reach it through Instagram or its adoption and foster form. Weekly adoption event Sundays 1-4pm at Bushwick Bark, 181 Irving Ave 11237 (check Instagram first).",
+      "notes": "All-volunteer 501(c)(3), no shelter. Help requests must include the location and one or two photos and come from the person needing help, not a third party. Weekly adoption event Sundays 1-4pm at Bushwick Bark, 181 Irving Ave 11237 (check Instagram first).",
       "change_log": [
         {
           "date": "2026-12-14",
@@ -5833,6 +5835,15 @@
           "evidence_url": "http://northbrooklyncats.org",
           "source": "manual",
           "note": "Weekly check 2026-12-14 flagged it; confirmed the same day: https answers with the web host's certificate (nyc007.arandomserver.com / hawkhost.com) and http with the host's default page (/cgi-sys/defaultwebpage.cgi), i.e. the site is no longer on its hosting. Nothing says the group has stopped (Petfinder NY922 and Adopt-a-Pet 78205 still list it); its monday.com adoption form answers 200. Website removed so no reader is sent to a blank page; the monthly guide audit re-checks the domain and restores it if the group's site returns."
+        },
+        {
+          "date": "2026-12-21",
+          "field": "website",
+          "from": null,
+          "to": "https://northbrooklyncats.org",
+          "evidence_url": "https://northbrooklyncats.org",
+          "source": "manual",
+          "note": "Monthly guide audit: the site is back on its own domain. Title 'Home - North Brooklyn Cats'; text: 'We're a small nonprofit helping community cats in North Brooklyn, NYC, through Trap-Neuter-Return and adoptions', with its adoption event (every Sunday 1pm-4pm, Bushwick Bark), a help-request form and its Instagram link. Website and source URL restored; the note about the site being down removed."
         }
       ]
     },

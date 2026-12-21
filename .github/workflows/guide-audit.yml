@@ -18,11 +18,17 @@
 name: Monthly guide audit
 
 on:
-  # Not scheduled since 2026-12-21: the owner does not want GitHub spending
-  # Claude tokens, so the audit is done by Claude's daily sweep (see
-  # CLAUDE.md, "Claude watches GitHub every day"), which follows
-  # .github/guide-audit/prompt.md on the 1st. Kept to start by hand only.
+  schedule:
+    # Every two hours on the 1st to the 4th, off the hour, as discovery does:
+    # GitHub drops and delays scheduled starts. A try after a successful one
+    # stops within seconds, and the watchdog starts it if the month has none.
+    - cron: '19 */2 1-4 * *'
   workflow_dispatch:
+    inputs:
+      again:
+        description: Run again even though this month's report exists (it is replaced)
+        type: boolean
+        default: false
 
 concurrency:
   group: guide-audit
@@ -55,6 +61,10 @@ jobs:
           # Done already: a pull request this month, or this month's report on
           # main (an audit opened from another branch, as December 2026 was).
           reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
+          # "again": the December 2026 audit ran from a session whose network
+          # refused most organizations' sites, so it checked little; the owner
+          # asked for it to be run properly (2026-12-21).
+          if [ "${{ inputs.again }}" = "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$opened" != "0" ] || [ -n "$reported" ]; then echo "This month's audit already exists."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           since=$(date -u +%Y-%m-01T00:00:00Z)
