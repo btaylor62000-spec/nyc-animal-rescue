@@ -136,12 +136,10 @@ jobs:
             fi
           fi
 
-          # The monthly guide audit (guide-audit.yml) opens a pull request and
-          # mentions the owner itself. Until 2026-12-09 it was a Claude
-          # scheduled task, which failed twice unseen; this still announces any
-          # audit pull request nobody has been told about. Overdue from the
-          # 2nd, it is started here like the others; from the 5th, or after
-          # two failures, the owner is told, once a month.
+          # The monthly guide audit is done by Claude's daily sweep on the 1st
+          # (not on GitHub since 2026-12-21: no Claude tokens spent by GitHub).
+          # This announces any audit pull request nobody has been told about,
+          # and from the 5th tells the owner, once a month, if none has come.
           month=$(date -u +%Y-%m)
           gh api "repos/$REPO/pulls?state=open&per_page=50" \
             --jq '.[] | select(.head.ref | startswith("guide-audit-")) | "\(.number) \(.title)"' |
@@ -155,10 +153,7 @@ jobs:
           audits=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref == \"guide-audit-$month\")] | length")
           reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
           if [ "$audits" = "0" ] && [ -z "$reported" ] && [ "$day" -ge 2 ]; then
-            au_fail=$(fails guide-audit.yml "$month_start")
-            if [ "$au_fail" -lt 2 ] && ! busy guide-audit.yml; then
-              gh workflow run guide-audit.yml --repo "$REPO" && echo "Started the guide audit."
-            fi
+            au_fail=0
             if [ "$day" -ge 5 ] || [ "$au_fail" -ge 2 ]; then
               # Once a month: skip if this notice was already given this month.
               num=$(gh api "repos/$REPO/issues?state=all&labels=guide-audit&per_page=20" --jq '[.[] | select(.title == "Monthly guide audit has not run")][0].number // empty')
@@ -166,7 +161,7 @@ jobs:
               [ -n "$num" ] && given=$(gh api "repos/$REPO/issues/$num/comments?since=$(date -u +%Y-%m-01T00:00:00Z)&per_page=100" --jq '[.[] | select(.user.login == "github-actions[bot]")] | length')
               if [ "$given" = "0" ]; then
                 tell guide-audit "Monthly guide audit has not run" \
-                  "This month's guide audit has not opened its pull request ($au_fail failed runs this month). It runs on GitHub as \"Monthly guide audit\" on the Actions tab; the most recent run says why."
+                  "This month's guide audit has not opened its pull request. Claude's daily sweep does it on the 1st; it has not reported, so it may have hit a usage limit. Ask Claude to run it."
               fi
             fi
           fi

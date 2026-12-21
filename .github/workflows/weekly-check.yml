@@ -232,7 +232,7 @@ jobs:
               try { await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: process.env.NOTIFY.split(' ') }); } catch {}
               await github.rest.issues.createComment({ owner, repo, issue_number: number,
                 body: flagged
-                  ? `This week's check is ready: ${title}. Claude researches the flagged items on Monday afternoon and tells the owner what is left to merge.`
+                  ? `This week's check is ready: ${title}. Claude researches the flagged items the same day and tells the owner what is left to merge.`
                   : `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} this week's check is ready: ${title}. Nothing changes on the site until you merge it.` });
             };
 
@@ -319,10 +319,10 @@ jobs:
             //
             // Flagged items are Claude's to research first (owner, 2026-12-21:
             // "I don't want to have to manually inform you of any GitHub
-            // output"). A scheduled task wakes Claude on Monday afternoon; it
+            // output"). A scheduled task wakes Claude every afternoon; it
             // fixes what research settles and tells the owner through
             // notify-owner.yml, which GitHub emails. So this comment mentions
-            // nobody. If Claude has not reported by Wednesday, the watchdog
+            // nobody. If Claude has not reported in two days, the watchdog
             // mentions the owner with this list. A tripped safety valve means
             // the check itself broke, and is told at once.
             if (needsAttention) {
@@ -332,7 +332,7 @@ jobs:
                   body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} The weekly check stopped itself and saved nothing. The details are in this issue, above.` });
               } else {
                 await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
-                  body: `${n} item${n === '1' ? '' : 's'} flagged. Claude researches these on Monday afternoon and reports here; the owner is emailed then, or by the watchdog on Wednesday if no report has come.` });
+                  body: `${n} item${n === '1' ? '' : 's'} flagged. Claude researches these the same day and reports here; the owner is emailed then, or by the watchdog two days later if no report has come.` });
               }
             }
 

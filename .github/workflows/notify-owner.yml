@@ -1,8 +1,8 @@
 # Tells the owner something, as GitHub's own bot.
 #
 # Claude works on the weekly check's flagged items by itself (a scheduled task
-# wakes it every Monday afternoon; see CLAUDE.md, "Flagged items are worked
-# automatically"). It reaches GitHub as boombaporiginalrap, the account the
+# wakes it every afternoon; see CLAUDE.md, "Claude watches GitHub every
+# day"). It reaches GitHub as boombaporiginalrap, the account the
 # owner reads GitHub as, and GitHub never emails anyone about their own
 # comments: every report it posted that way would reach nobody. So it starts
 # this workflow instead, and the comment comes from github-actions[bot],

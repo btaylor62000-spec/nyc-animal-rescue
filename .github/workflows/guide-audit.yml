@@ -18,11 +18,10 @@
 name: Monthly guide audit
 
 on:
-  schedule:
-    # Every two hours on the 1st to the 4th, off the hour, as discovery does:
-    # GitHub drops and delays scheduled starts. A try after a successful one
-    # stops within seconds, and the watchdog starts it if the month has none.
-    - cron: '19 */2 1-4 * *'
+  # Not scheduled since 2026-12-21: the owner does not want GitHub spending
+  # Claude tokens, so the audit is done by Claude's daily sweep (see
+  # CLAUDE.md, "Claude watches GitHub every day"), which follows
+  # .github/guide-audit/prompt.md on the 1st. Kept to start by hand only.
   workflow_dispatch:
 
 concurrency:

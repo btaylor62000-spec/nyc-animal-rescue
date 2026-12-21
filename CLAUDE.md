@@ -19,7 +19,7 @@ you change them, recount rather than adjust.
 | Repository | `btaylor62000-spec/nyc-animal-rescue` (public) |
 | Hosting | Cloudflare Pages, auto-deploys on every push to `main` |
 | Assistant | Working, with Workers AI and Turnstile both switched on |
-| Scheduled checks | All three on GitHub and self-starting: the weekly check tries every two hours Monday to Wednesday (UTC), discovery and the guide audit (since 2026-12-09; needs the `CLAUDE_CODE_OAUTH_TOKEN` secret) every two hours on the 1st to the 4th, and `.github/workflows/watchdog.yml` starts any one outright if it is overdue. **The owner is emailed only when a person is needed** (a comment mentioning `NOTIFY` in each workflow: boombaporiginalrap, the account the owner reads GitHub as, and btaylor62000-spec, which owns the repository; until 2026-12-09 only the second was mentioned and no notice ever reached the owner on the weekly issue, the discovery issue or the weekly pull request); quiet weeks send nothing. Rewriting an issue's text emails nobody, which is how flagged items went unseen until then. Weekly ran for the first time 2026-09-21 and **pushed five wrong changes to production** — see below. Since 2026-09-22 it opens a pull request for anything a reader could see; only bookkeeping goes to `main` |
+| Scheduled checks | **Claude checks GitHub every day** (since 2026-12-21: every run, every failure, every flagged item, and the monthly guide audit on the 1st; see *Claude watches GitHub every day*). On GitHub, self-starting: the weekly check tries every two hours Monday to Wednesday (UTC), discovery every two hours on the 1st to the 4th, and `.github/workflows/watchdog.yml` starts any one outright if it is overdue. **The owner is emailed only when a person is needed** (a comment mentioning `NOTIFY` in each workflow: boombaporiginalrap, the account the owner reads GitHub as, and btaylor62000-spec, which owns the repository; until 2026-12-09 only the second was mentioned and no notice ever reached the owner on the weekly issue, the discovery issue or the weekly pull request); quiet weeks send nothing. Rewriting an issue's text emails nobody, which is how flagged items went unseen until then. Weekly ran for the first time 2026-09-21 and **pushed five wrong changes to production** — see below. Since 2026-09-22 it opens a pull request for anything a reader could see; only bookkeeping goes to `main` |
 | Sources | Three reference workbooks, the wildlife document, the city's pet food pantry list, and `research/NYC_Reviewer_Additions.xlsx` for what reviewers found missing:  85 rows as of 2026-11-05, each checked on the organization's own site or marked as supplied by a reviewer where the site turns robots away. It carries optional **Hours** and **Address** columns |
 | Guides | 26 (*When a pet dies* and the legality guide removed by the owner 2026-11-15; four added 2026-11-15: found kittens, when a pet dies, an animal left alone, an animal trapped; *Leaving an abusive home with your pet* added 2026-11-05, out of the housing guide; the separate Animal Help Now page removed 2026-11-06, its answers woven into the guides where each belongs, `AHNOW_WEAVE` in `guide-pages.ts`, tested). Since 2026-11-15 every guide is on the home page as a numbered line, most urgent first (`GUIDE_TIERS`, tested; before that, since 2026-11-05, by situation in `GUIDE_GROUPS`, which is still tested and now supplies the "just need a phone number?" links), every listed organization a guide names links to its listing with a per-section contacts box built from the records (`src/data/guide-mentions.ts`), and every question on ahnow.org/resources.php is linked from the guide it belongs in. One written 2026-11-04 from NYC Emergency Management's own guidance (pets in a disaster); three from reviewers' material: reporting abuse, the shelter's urgent ("at-risk") list -- renamed 2026-11-04 because nobody outside rescue knows "New Hope" -- and keeping your pet when facing homelessness (checked line by line against the city's 311 and DHS pages on 2026-11-04) |
 | Directory | Recounted 2026-11-15: 428 listed of 445 records (closed, moved-away and two guidance-only reporting lines are not listed; their pages still exist). 424 listed entries carry a date they were last confirmed; 4 never have. 46 emergency vets, every one with hours, 33 of them open 24/7, including four just outside the city added 2026-11-15 (Garden State Woodbridge, Oradell, VEG Greenwich, Long Island Veterinary Specialists) and the New Jersey, Long Island, Westchester and Rockland VEG hospitals. Hours that only *say* 24 hours somewhere, unconfirmed, never show "Open now" -- see `DOUBTFUL` in `src/data/hours.ts`. CompleteCare turned out to be a daytime vet and Elmhurst has closed (reviewer's calls, 2026-11-04); Urgent Vets Queens was confirmed 24/7 on the same calls. No hospital in the Bronx is confirmed 24 hours. Ordered open now, then nearest (device location, a typed zip, or a zip in the question), then evidence -- see *Nearest, open now, best evidenced* |
@@ -393,34 +393,44 @@ rescue, was in neither. Now:
   tick-boxes. It cannot judge whether advice is right: ACC first would have
   passed every check.
 
-### Changed 2026-12-21: flagged items are worked automatically
+### Changed 2026-12-21: Claude watches GitHub every day
 
 The owner had to forward the weekly check's emails five times before
 anything was done with them. The fix of 2026-12-09 only made GitHub email
-the owner; nothing acted on what the check flagged. Now:
+the owner; nothing acted on what the checks raised. Owner: "I need you to
+not have to rely on me... you should be able to make sure github is working
+properly and addressing anything it flags." Now:
 
-- **A Claude scheduled task, "Work the weekly check's flagged items"**
-  (`trig_01979xUSCconc7rVYy6ZGT7p`, Mondays 1:37pm New York time), sweeps
-  all GitHub output: issue #1, the weekly-check pull request and its
-  "Needs a person" list, discovery issues, guide-audit pull requests and
-  failed runs. It researches each flagged item, fixes what the evidence
-  settles on this branch based on `origin/weekly-check` (so one pull request
-  carries both), and opens the pull request. It uses the owner's Claude
-  plan, not GitHub (the owner does not want GitHub spending Claude tokens).
+- **A Claude scheduled task, "Claude watches GitHub every day"**
+  (`trig_01979xUSCconc7rVYy6ZGT7p`, 2:13pm New York time), checks every
+  workflow ran on time and succeeded, reads the log of any failure and
+  fixes its cause, starts an overdue job, and works everything raised:
+  issue #1, the weekly-check pull request's "Needs a person" list,
+  discovery, the site check, waiting community submissions. It researches
+  each flagged item, fixes what the evidence settles on this branch based
+  on `origin/weekly-check` (so one pull request carries both), and opens
+  the pull request. It never merges. A healthy day tells nobody.
+- **The monthly guide audit is part of that sweep, on the 1st**, following
+  `.github/guide-audit/prompt.md`. `guide-audit.yml` is no longer scheduled
+  and the watchdog no longer starts it: the owner does not want GitHub
+  spending Claude tokens (2026-12-10). This replaces "do not move it back"
+  below: the old Claude task failed because it could not push and its
+  reports emailed nobody, and this sweep does both.
 - **It tells the owner through `.github/workflows/notify-owner.yml`**, which
   comments as github-actions[bot] mentioning the owner, with a hidden
-  `claude-weekly-report <date>` marker. Comments made with `gh` in a
-  session come from boombaporiginalrap, the owner's own account, and
-  **GitHub emails nobody about their own comments**: never report through
-  `gh` alone. The workflow runs only from `main`.
+  `claude-weekly-report <date>` or `claude-sweep <date>` marker. Comments
+  made with `gh` in a session come from boombaporiginalrap, the owner's own
+  account, and **GitHub emails nobody about their own comments**: never
+  report through `gh` alone. The workflow runs only from `main`.
 - **A flagged week no longer emails the owner the raw list.** The weekly
   check's comment says Claude researches it; the owner's email is Claude's
   report, saying what was settled and only what needs a person. A week with
   nothing flagged, or a tripped safety valve, still mentions the owner at
   once.
-- **The watchdog is the safety net**: two days after a flagged week with no
-  report marker (the task failed or hit a usage limit), it mentions the
-  owner once with `watchdog-weekly-fallback`.
+- **The watchdog is the safety net** if the sweep does not run (a usage
+  limit): two days after a flagged week with no report marker it mentions
+  the owner once (`watchdog-weekly-fallback`), and from the 5th it says so
+  if no guide audit came.
 
 The first three items settled this way (week of 2026-12-21):
 **Bronx Tails Cat Rescue** is active (its About page; the flag was its host
@@ -691,11 +701,14 @@ someone asks. **Find help's tick-boxes are the source of truth.**
   The live evals (`--live`) need a Cloudflare API token with Workers AI
   access, which this project does not have yet.
 
-### A guide audit runs every month (on GitHub since 2026-12-09)
+### A guide audit runs every month (in Claude's daily sweep since 2026-12-21)
+
+Since 2026-12-21 Claude's daily sweep does the audit on the 1st (see
+*Claude watches GitHub every day*); the workflow below is no longer
+scheduled. What follows describes the workflow, still startable by hand.
 
 `.github/workflows/guide-audit.yml` runs Claude (anthropics/claude-code-action)
-on the 1st to the 4th, every two hours until one succeeds, with the
-instructions in `.github/guide-audit/prompt.md`. It re-checks the emergency
+with the instructions in `.github/guide-audit/prompt.md`. It re-checks the emergency
 contacts and the at-a-glance cards against the organizations' own sites,
 compares AmbuVet's after-hours vet list with the directory, lists situations
 no guide covers and the two Council bills' status, and commits on a
@@ -714,7 +727,7 @@ Until 2026-12-09 it was a scheduled task in the owner's claude.ai account.
 That task failed on a usage limit on 2026-12-01, and when started again it
 finished the audit but could not push (the task had no write access to the
 repository). The owner asked for it to be on GitHub with the other checks;
-the Claude task is disabled. Do not move it back.
+the Claude task is disabled. (Superseded 2026-12-21: the audit is part of Claude's daily sweep, because the owner does not want GitHub spending Claude tokens.)
 
 **Personal contacts are settled; do not reopen them.** People whose consent
 is recorded under `cleared` in `data/privacy-holds.json` stay listed as
