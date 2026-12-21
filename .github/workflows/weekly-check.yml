@@ -225,10 +225,15 @@ jobs:
             // the owner never heard about one (2026-11-23). Assign it to the
             // repository owner and mention them in a comment each week: both
             // send GitHub's email, new or updated.
+            // With flagged items, Claude's report (after its research, built
+            // on this branch) is the week's one email, so this one waits.
+            const flagged = /## Needs a person \((?!0\))/.test(report);
             const tell = async (number) => {
               try { await github.rest.issues.addAssignees({ owner, repo, issue_number: number, assignees: process.env.NOTIFY.split(' ') }); } catch {}
               await github.rest.issues.createComment({ owner, repo, issue_number: number,
-                body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} this week's check is ready: ${title}. Nothing changes on the site until you merge it.` });
+                body: flagged
+                  ? `This week's check is ready: ${title}. Claude researches the flagged items the same day and tells the owner what is left to merge.`
+                  : `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} this week's check is ready: ${title}. Nothing changes on the site until you merge it.` });
             };
 
             const open = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${head}`, base, per_page: 5 });
@@ -311,13 +316,24 @@ jobs:
             // had to come and look (2026-12-01). When a person is needed, say
             // so in a comment that mentions the owner: that is what GitHub
             // emails. A week that needs nobody sends nothing.
+            //
+            // Flagged items are Claude's to research first (owner, 2026-12-21:
+            // "I don't want to have to manually inform you of any GitHub
+            // output"). A scheduled task wakes Claude every afternoon; it
+            // fixes what research settles and tells the owner through
+            // notify-owner.yml, which GitHub emails. So this comment mentions
+            // nobody. If Claude has not reported in two days, the watchdog
+            // mentions the owner with this list. A tripped safety valve means
+            // the check itself broke, and is told at once.
             if (needsAttention) {
               const n = (body.match(/## Needs a person \((\d+)\)/) || [])[1];
-              const what = /safety valve/i.test(body)
-                ? 'The weekly check stopped itself and saved nothing.'
-                : `The weekly check needs a person for ${n} item${n === '1' ? '' : 's'}.`;
-              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
-                body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} ${what} The list is in this issue, above.` });
+              if (/safety valve/i.test(body)) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                  body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} The weekly check stopped itself and saved nothing. The details are in this issue, above.` });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                  body: `${n} item${n === '1' ? '' : 's'} flagged. Claude researches these the same day and reports here; the owner is emailed then, or by the watchdog two days later if no report has come.` });
+              }
             }
 
       - name: Fail the run if the safety valve tripped

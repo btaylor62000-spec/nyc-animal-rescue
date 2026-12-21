@@ -1,0 +1,54 @@
+# Tells the owner something, as GitHub's own bot.
+#
+# Claude works on the weekly check's flagged items by itself (a scheduled task
+# wakes it every afternoon; see CLAUDE.md, "Claude watches GitHub every
+# day"). It reaches GitHub as boombaporiginalrap, the account the
+# owner reads GitHub as, and GitHub never emails anyone about their own
+# comments: every report it posted that way would reach nobody. So it starts
+# this workflow instead, and the comment comes from github-actions[bot],
+# mentioning the owner, which GitHub emails.
+#
+# The hidden marker lets the watchdog see that this week's flagged items were
+# reported on; if none is, the watchdog tells the owner itself.
+name: Notify the owner
+
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: 'Issue or pull request to comment on'
+        required: true
+      message:
+        description: 'What to tell the owner (plain words)'
+        required: true
+      marker:
+        description: 'Hidden marker for the watchdog, e.g. claude-weekly-report 2026-12-21'
+        required: false
+        default: ''
+
+permissions:
+  issues: write
+  pull-requests: write
+
+env:
+  NOTIFY: boombaporiginalrap btaylor62000-spec
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment as the bot, mentioning the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ inputs.number }}
+          MESSAGE: ${{ inputs.message }}
+          MARKER: ${{ inputs.marker }}
+        run: |
+          WHO=$(for u in $NOTIFY; do printf "@%s " "$u"; done)
+          body="$WHO$MESSAGE"
+          [ -n "$MARKER" ] && body="$body
+
+          <!-- $MARKER -->"
+          gh api "repos/$REPO/issues/$NUMBER/comments" -f body="$body" >/dev/null
+          echo "Told the owner on #$NUMBER."

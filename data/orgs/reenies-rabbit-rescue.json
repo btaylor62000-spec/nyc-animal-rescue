@@ -45,13 +45,8 @@
       "value": "reeniesrabbitrescue@gmail.com"
     }
   ],
-  "website": "https://www.reeniesrabbitrescue.com",
-  "intake_urls": [
-    {
-      "url": "https://www.reeniesrabbitrescue.com/contact/",
-      "label": "Contact form"
-    }
-  ],
+  "website": null,
+  "intake_urls": [],
   "social": [
     {
       "platform": "instagram",
@@ -67,23 +62,56 @@
   "geo": null,
   "address": null,
   "hours": null,
-  "notes": "Helping NY-area bunnies since 2014; now guinea pigs, pocket pets and cats too. Offers bonding, boarding, grooming and advice. Based in Orange County (out-of-city) but serves the wider NY area - flagged as regional, not NYC-local. Also runs a wildlife-rehab program. Intake: /adopt/ Intake: /wildlife-rehab/ Other channel: Petfinder ny1289",
+  "notes": "Helping NY-area bunnies since 2014; now guinea pigs, pocket pets and cats too. Offers bonding, boarding, grooming and advice. Based in Salisbury Mills, Orange County (outside the city), but serves the wider NY area. Now called ReHeart Rescue, Inc., by its Petfinder listing. Its old website has expired (December 2026), so reach it by phone, text, email or Instagram.",
   "type_raw": "Rescue / adoption / bonding / boarding; also wildlife rehab",
-  "confidence": "Medium",
+  "confidence": "Low",
   "status": "active",
   "status_note": null,
-  "source_urls": [
-    "https://www.reeniesrabbitrescue.com/contact/"
-  ],
+  "source_urls": [],
   "last_verified": "2026-11-23",
   "section": "RABBITS (largest NYC exotic-rescue category)",
   "source_files": [
     "research/NYC_Exotic_SmallAnimal_Wildlife_Reference.xlsx"
   ],
-  "last_checked": "2026-12-14",
-  "check_status": "unreachable",
-  "consecutive_failures": 2,
-  "change_log": [],
+  "last_checked": "2026-12-21",
+  "check_status": "needs-review",
+  "consecutive_failures": 3,
+  "change_log": [
+    {
+      "date": "2026-12-21",
+      "field": "confidence",
+      "from": "Medium",
+      "to": "Low",
+      "source": "weekly-check",
+      "note": "Their website has been unreachable for 3 weekly checks running."
+    },
+    {
+      "date": "2026-12-21",
+      "field": "status",
+      "from": "active",
+      "to": "verify",
+      "source": "weekly-check",
+      "note": "Their website has been unreachable for 3 weekly checks running."
+    },
+    {
+      "date": "2026-12-21",
+      "field": "website",
+      "from": "https://www.reeniesrabbitrescue.com",
+      "to": null,
+      "evidence_url": "http://www.reeniesrabbitrescue.com",
+      "source": "manual",
+      "note": "Weekly check 2026-12-21 flagged it (unreachable 3 weeks); checked the same day: the domain redirects to expiredwixdomain.com (\"This domain isn't connected to a site\"). Website and its contact form removed so no reader is sent there."
+    },
+    {
+      "date": "2026-12-21",
+      "field": "status",
+      "from": "verify",
+      "to": "active",
+      "evidence_url": "https://www.petfinder.com/member/us/ny/salisbury-mills/re-heart-rescue-inc-ny10007/",
+      "source": "manual",
+      "note": "Not closed but renamed: Petfinder lists ReHeart Rescue, Inc. in Salisbury Mills, rescuing \"rabbits, guinea pigs and some cats\", and Woodstock Farm Sanctuary's page (https://woodstocksanctuary.org/rabbits/frannys-story) calls it \"ReHeart Rescue (formerly Reenies Rabbit Rescue)\" (both read through search results; Petfinder refuses robots). Phone, email and Instagram kept at Low confidence until a person confirms them."
+    }
+  ],
   "privacy_hold": false,
   "community": null
 }

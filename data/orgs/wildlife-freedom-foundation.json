@@ -66,9 +66,9 @@
   "source_files": [
     "research/NYC_Exotic_SmallAnimal_Wildlife_Reference.xlsx"
   ],
-  "last_checked": "2026-12-14",
-  "check_status": "ok",
-  "consecutive_failures": 0,
+  "last_checked": "2026-12-21",
+  "check_status": "unreachable",
+  "consecutive_failures": 1,
   "change_log": [],
   "privacy_hold": false,
   "community": null

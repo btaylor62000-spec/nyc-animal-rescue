@@ -61,12 +61,12 @@
   "source_urls": [
     "https://www.readyforrescue.org/"
   ],
-  "last_verified": "2026-12-14",
+  "last_verified": "2026-12-21",
   "section": "MANHATTAN (Manhattan-based dog rescues)",
   "source_files": [
     "research/NYC_Dog_Rescue_Reference.xlsx"
   ],
-  "last_checked": "2026-12-14",
+  "last_checked": "2026-12-21",
   "check_status": "ok",
   "consecutive_failures": 0,
   "change_log": [],
