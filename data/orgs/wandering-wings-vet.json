@@ -1,0 +1,72 @@
+{
+  "id": "wandering-wings-vet",
+  "name": "Wandering Wings Vet",
+  "aka": [],
+  "parent_org": null,
+  "org_types": [
+    "exotic-vet"
+  ],
+  "animals": [
+    "bird-companion"
+  ],
+  "needs": [
+    "exotic-vet"
+  ],
+  "boroughs": [
+    "manhattan",
+    "brooklyn",
+    "queens",
+    "bronx",
+    "staten-island"
+  ],
+  "citywide": true,
+  "outside_nyc": false,
+  "neighborhoods": null,
+  "zips": [],
+  "region_note": null,
+  "phones": [
+    {
+      "value": "5167430823",
+      "display": "(516) 743-0823"
+    }
+  ],
+  "emails": [],
+  "website": "https://wanderingwingsvet.com/",
+  "intake_urls": [],
+  "social": [],
+  "geo": null,
+  "address": null,
+  "hours": null,
+  "notes": "Avian and exotic animals\n\nAdded by a visitor to this site on 2026-12-26. Their website showed this contact detail on that day, but nobody here has checked it, and we do not know whether they are still operating. Confirm before relying on it.",
+  "type_raw": null,
+  "confidence": "Low",
+  "status": "active",
+  "status_note": null,
+  "source_urls": [
+    "https://wanderingwingsvet.com/"
+  ],
+  "last_verified": null,
+  "section": "Added by visitors",
+  "source_files": [
+    "community"
+  ],
+  "last_checked": null,
+  "check_status": "new-unverified",
+  "consecutive_failures": 0,
+  "change_log": [
+    {
+      "date": "2026-12-26",
+      "field": "record",
+      "from": null,
+      "to": "added",
+      "evidence_url": "https://wanderingwingsvet.com/",
+      "source": "community",
+      "note": "Submitted by a visitor. The contact given was found on the website given, and nothing else has been checked."
+    }
+  ],
+  "privacy_hold": false,
+  "community": {
+    "added_on": "2026-12-26",
+    "corrected_on": null
+  }
+}
