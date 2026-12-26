@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "kind": "add",
+  "org_id": "wandering-wings-vet",
+  "submitted_at": "2026-12-26T22:28:58.875Z",
+  "submitter_email": null,
+  "reason": null,
+  "fields": {
+    "name": "Wandering Wings Vet",
+    "website": "https://wanderingwingsvet.com/",
+    "phone": "5167430823",
+    "what": "Avian and exotic animals",
+    "boroughs": [
+      "manhattan",
+      "brooklyn",
+      "queens",
+      "bronx",
+      "staten-island"
+    ]
+  },
+  "check": {
+    "page": "https://wanderingwingsvet.com/",
+    "phone_seen": true,
+    "email_seen": false,
+    "site_read": true,
+    "note": null,
+    "checked_at": "2026-12-26T22:28:58.875Z"
+  }
+}
