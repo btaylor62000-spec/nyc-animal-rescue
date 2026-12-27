@@ -9885,6 +9885,53 @@
           "note": "Its own site, read 2026-11-05, is live, with a contact form, adoption and foster pages and community programmes; it gives no phone or email."
         }
       ]
+    },
+    "wandering-wings-vet": {
+      "last_checked": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "check_status": "ok",
+      "consecutive_failures": 0,
+      "confidence": "High",
+      "animals": [
+        "bird-companion",
+        "farm",
+        "reptile",
+        "amphibian",
+        "rabbit",
+        "small-mammal"
+      ],
+      "emails": [
+        {
+          "value": "nest@wanderingwingsvet.com"
+        }
+      ],
+      "source_urls": [
+        "https://wanderingwingsvet.com/contact/",
+        "https://wanderingwingsvet.com/species-we-treat/",
+        "https://wanderingwingsvet.com/hospital-policies/",
+        "https://wanderingwingsvet.com/emergency/"
+      ],
+      "notes": "A mobile vet for birds and exotic pets: it comes to your home in its mobile hospital, Monday to Friday, by appointment. It treats every kind of bird (pet birds, backyard chickens and ducks, raptors), reptiles and amphibians (not snakes), rabbits, guinea pigs, ferrets and other small mammals. Its own site says it serves \"the East Coast and South Florida\" and that \"service availability may vary depending on your location\": ask whether it comes to you. Office hours Monday to Friday 8am to 6pm; an after-hours phone line gives advice weekday evenings 6pm to 10pm, weekday mornings 7am to 8am and weekends 10am to 6pm. It is not an emergency hospital. In its words: if your pet \"is having difficulty breathing, has suffered major trauma, is actively bleeding, is unconscious, or cannot stand\", \"Proceed immediately to the nearest emergency veterinary hospital.\" Added by a visitor on 2026-12-26 and checked on its own site on 2026-12-27.",
+      "change_log": [
+        {
+          "date": "2026-12-27",
+          "field": "confidence",
+          "from": "Low",
+          "to": "High",
+          "evidence_url": "https://wanderingwingsvet.com/contact/",
+          "source": "manual",
+          "note": "Visitor's addition checked on the vet's own site: \"Call or Text (516) 743-0823\" and \"Email Us nest@wanderingwingsvet.com\" on its contact page, which also gives office hours Monday to Friday 8:00 AM to 6:00 PM. Its policies page: \"a mobile concierge veterinary practice serving the East Coast and South Florida regions\"; it names no borough, so the listing says to ask. Hours are kept in the notes, not as opening hours, because it is a house-call vet with no place to go to."
+        },
+        {
+          "date": "2026-12-27",
+          "field": "animals",
+          "from": "bird-companion",
+          "to": "bird-companion, farm, reptile, amphibian, rabbit, small-mammal",
+          "evidence_url": "https://wanderingwingsvet.com/species-we-treat/",
+          "source": "manual",
+          "note": "Its species page: all birds including backyard poultry and raptors; all lizards, turtles, tortoises and amphibians (\"We do not see snakes\"); rabbits, guinea pigs, ferrets, chinchillas and other small mammals."
+        }
+      ]
     }
   }
 }
