@@ -1,28 +1,21 @@
-# Weekly data check — 2026-12-21
+# Weekly data check — 2026-12-28
 
-Checked **520** organizations.
+Checked **521** organizations.
 
 | Outcome | Count |
 | --- | ---: |
-| Unchanged | 418 |
-| …of those, contacts re-confirmed on their own site | 233 |
-| Flagged for a person | 3 |
-| Website unreachable | 7 |
+| Unchanged | 426 |
+| …of those, contacts re-confirmed on their own site | 242 |
+| Flagged for a person | 0 |
+| Website unreachable | 0 |
 | Site turns automated checks away (a person checks these) | 15 |
-| Not checkable (social only, or no website) | 79 |
+| Not checkable (social only, or no website) | 80 |
 
-## Needs a person (3)
+## Nothing to do
 
-Nothing here has been changed. The checker reports what it saw and a person decides what it means.
+No contact details changed and nothing needs attention. The directory is as it was.
 
-- Bronx Tails Cat Rescue: None of the recorded pages on the organization’s own domain could be read.  
-  [entry](https://nycanimalrescue.org/org/bronx-tails-cat-rescue) · `data/orgs/bronx-tails-cat-rescue.json`
-- Friends & Vets Helping Pets: website unreachable for 3 weeks running  
-  [entry](https://nycanimalrescue.org/org/friends-and-vets-helping-pets) · `data/orgs/friends-and-vets-helping-pets.json`
-- Reenie's Rabbit Rescue: website unreachable for 3 weeks running  
-  [entry](https://nycanimalrescue.org/org/reenies-rabbit-rescue) · `data/orgs/reenies-rabbit-rescue.json`
-
-## Addresses not seen on their own site (15)
+## Addresses not seen on their own site (16)
 
 The stored street address was not found on the pages read. Often that only means the site shows it on a map or a page the check did not open, so this is a list to look through, not a set of errors. If an organization has moved, record the new address or close the old entry by hand.
 
@@ -38,6 +31,7 @@ The stored street address was not found on the pages read. Often that only means
 - Metropolitan Council on Jewish Poverty: 5361 Preston Court (https://www.metcouncil.org)
 - Neighborhood Cats: 30 Prince St (https://www.neighborhoodcats.org)
 - Project Hospitality: 205 Canal St. (https://projecthospitality.org)
+- Queens Low Cost Vet: 28-27 Steinway St (https://queensvet.online/)
 - St. Mina Animal Clinic: 76-23 Jamaica Ave (https://stminaveterinaryclinic.com/)
 - The Campaign Against Hunger: 2004 Fulton St. (https://www.tcahnyc.org)
 - YMCA Community Market - Coney Island: 2980 West 29th St. (https://ymcanyc.org)
@@ -50,7 +44,6 @@ These sites are up but show automated checks a bot test or "access denied", so t
 | --- | --- | --- |
 | Col. Potter Cairn Rescue Network | https://cairnrescue.blogspot.com | never |
 | Catstoria Cat Rescue Inc. (Kitty Haven) | https://catstoria.com | 2026-11-04 |
-| Korean K9 Rescue (KK9R) | https://www.koreank9rescue.org | 2026-11-04 |
 | Lost Cat (lost-cat.org) | https://www.lost-cat.org/en-us/ | 2026-11-04 |
 | Lost Dog (lost-dog.org) | https://www.lost-dog.org/en-us/ | 2026-11-04 |
 | NYC Second Chance Rescue | https://nycsecondchancerescue.org | 2026-11-04 |
@@ -63,6 +56,7 @@ These sites are up but show automated checks a bot test or "access denied", so t
 | Pibbles & More Animal Rescue (PMAR) | https://www.pmarinc.org | 2026-11-23 |
 | Voice for the Animals Foundation | https://www.vftafoundation.org | 2026-11-23 |
 | Air Twiga Animal Rescue | https://www.airtwiga.org | 2026-11-30 |
+| Kittens and Barbells Rescue, Inc. | https://dolphin-coyote-9c2r.squarespace.com | 2026-12-21 |
 
 ---
 

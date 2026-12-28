@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-21",
-  "checked": 844,
+  "date": "2026-12-28",
+  "checked": 843,
   "counts": {
-    "ok": 717,
+    "ok": 740,
     "gone": 4,
     "parked": 0,
     "taken": 1,
-    "elsewhere": 3,
-    "blocked": 78,
-    "down": 41
+    "elsewhere": 4,
+    "blocked": 80,
+    "down": 14
   },
   "problems": [
     {
       "url": "http://bigcitylittlekitty.blogspot.com",
       "verdict": "blocked",
       "status": 429,
-      "finalUrl": "http://www.google.com/sorry/index?continue=http://bigcitylittlekitty.blogspot.com/&q=EgQzOaBzGJeWo9kGIi1gY7q4ezL1_tItZXzCYel370iIWi05fvdkRm2Q8G05OuMrZZ4VM7nKObwAixAyAnJSWgFDYOuo7sv9_dDbowE",
+      "finalUrl": "http://www.google.com/sorry/index?continue=http://bigcitylittlekitty.blogspot.com/&q=EgSs1m3nGNWnyNkGIi1yhCP7z4aL64pYqVAbOZHdAH4U9L4z9uCCCczSPui58BPJDXQbCPQwU8ZkMssyAnJSWgFDYP71vNno1_uLKg",
       "places": [
         {
           "kind": "listing",
@@ -85,6 +85,26 @@
           "kind": "guide",
           "id": "exotic-pet-emergency",
           "name": "Exotic pet emergencies",
+          "field": "guide text"
+        }
+      ]
+    },
+    {
+      "url": "https://cairnrescue.blogspot.com",
+      "verdict": "blocked",
+      "status": 429,
+      "finalUrl": "https://www.google.com/sorry/index?continue=https://cairnrescue.blogspot.com/&q=EgSs1m3nGN2nyNkGIi3i2of6qVppUxYOGepipQicQKXFY5_oKssnVdhUHhxbSerTI0VAsLmOUIXrrHAyAnJSWgFDYKmuqvGFhcDKzQE",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "col-potter-cairn-rescue-network",
+          "name": "Col. Potter Cairn Rescue Network",
+          "field": "website"
+        },
+        {
+          "kind": "guide",
+          "id": "breed-specific-dog-rescue",
+          "name": "Breed-specific dog rescue",
           "field": "guide text"
         }
       ]
@@ -195,6 +215,72 @@
       ]
     },
     {
+      "url": "https://dolphin-coyote-9c2r.squarespace.com",
+      "verdict": "blocked",
+      "status": 0,
+      "finalUrl": "https://dolphin-coyote-9c2r.squarespace.com",
+      "error": "robots.txt asks us not to",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "kittens-and-barbells-rescue-inc",
+          "name": "Kittens and Barbells Rescue, Inc.",
+          "field": "website"
+        },
+        {
+          "kind": "guide",
+          "id": "cats-with-special-needs",
+          "name": "Cats needing specialist help",
+          "field": "guide text"
+        }
+      ]
+    },
+    {
+      "url": "https://dolphin-coyote-9c2r.squarespace.com/adoptus",
+      "verdict": "blocked",
+      "status": 0,
+      "finalUrl": "https://dolphin-coyote-9c2r.squarespace.com/adoptus",
+      "error": "robots.txt asks us not to",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "kittens-and-barbells-rescue-inc",
+          "name": "Kittens and Barbells Rescue, Inc.",
+          "field": "Adoption application"
+        }
+      ]
+    },
+    {
+      "url": "https://dolphin-coyote-9c2r.squarespace.com/apply-foster",
+      "verdict": "blocked",
+      "status": 0,
+      "finalUrl": "https://dolphin-coyote-9c2r.squarespace.com/apply-foster",
+      "error": "robots.txt asks us not to",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "kittens-and-barbells-rescue-inc",
+          "name": "Kittens and Barbells Rescue, Inc.",
+          "field": "Foster application"
+        }
+      ]
+    },
+    {
+      "url": "https://dolphin-coyote-9c2r.squarespace.com/contact",
+      "verdict": "blocked",
+      "status": 0,
+      "finalUrl": "https://dolphin-coyote-9c2r.squarespace.com/contact",
+      "error": "robots.txt asks us not to",
+      "places": [
+        {
+          "kind": "listing",
+          "id": "kittens-and-barbells-rescue-inc",
+          "name": "Kittens and Barbells Rescue, Inc.",
+          "field": "Contact form"
+        }
+      ]
+    },
+    {
       "url": "https://facebook.com/groups/nycemergencyanimalrescue",
       "verdict": "blocked",
       "status": 0,
@@ -282,20 +368,6 @@
           "kind": "guide",
           "id": "save-an-at-risk-animal",
           "name": "Save a shelter animal from euthanasia: ACC's at-risk list (the New Hope Program)",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://koreank9rescue.org",
-      "verdict": "blocked",
-      "status": 403,
-      "finalUrl": "https://koreank9rescue.org/",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "breed-specific-dog-rescue",
-          "name": "Breed-specific dog rescue",
           "field": "guide text"
         }
       ]
@@ -956,6 +1028,20 @@
       ]
     },
     {
+      "url": "https://www.healthypawspetinsurance.com",
+      "verdict": "blocked",
+      "status": 403,
+      "finalUrl": "https://www.healthypawspetinsurance.com/",
+      "places": [
+        {
+          "kind": "guide",
+          "id": "help-paying-for-care",
+          "name": "Help paying for veterinary care",
+          "field": "guide text"
+        }
+      ]
+    },
+    {
       "url": "https://www.instagram.com/nycanimalrescuegirls",
       "verdict": "blocked",
       "status": 0,
@@ -967,48 +1053,6 @@
           "id": "new-york-city-animal-rescue-girls",
           "name": "New York City Animal Rescue Girls",
           "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.koreank9rescue.org",
-      "verdict": "blocked",
-      "status": 403,
-      "finalUrl": "https://www.koreank9rescue.org/",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "korean-k9-rescue",
-          "name": "Korean K9 Rescue (KK9R)",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.koreank9rescue.org/adopt/",
-      "verdict": "blocked",
-      "status": 403,
-      "finalUrl": "https://www.koreank9rescue.org/adopt/",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "korean-k9-rescue",
-          "name": "Korean K9 Rescue (KK9R)",
-          "field": "Adopt"
-        }
-      ]
-    },
-    {
-      "url": "https://www.koreank9rescue.org/contact-us/",
-      "verdict": "blocked",
-      "status": 403,
-      "finalUrl": "https://www.koreank9rescue.org/contact-us/",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "korean-k9-rescue",
-          "name": "Korean K9 Rescue (KK9R)",
-          "field": "Contact"
         }
       ]
     },
@@ -1306,103 +1350,21 @@
       ]
     },
     {
-      "url": "http://www.twentypawsrescue.com",
+      "url": "http://www.njsrn.org",
       "verdict": "down",
-      "status": 0,
-      "finalUrl": "http://www.twentypawsrescue.com",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "save-an-at-risk-animal",
-          "name": "Save a shelter animal from euthanasia: ACC's at-risk list (the New Hope Program)",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://bronxtails.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://bronxtails.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "status": 502,
+      "finalUrl": "http://www.njsrn.org/",
       "places": [
         {
           "kind": "listing",
-          "id": "bronx-tails-cat-rescue",
-          "name": "Bronx Tails Cat Rescue",
+          "id": "new-jersey-schnauzer-rescue-network",
+          "name": "New Jersey Schnauzer Rescue Network",
           "field": "website"
         },
         {
           "kind": "guide",
-          "id": "cats-with-special-needs",
-          "name": "Cats needing specialist help",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://bronxtails.org/adopt",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://bronxtails.org/adopt",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "save-an-at-risk-animal",
-          "name": "Save a shelter animal from euthanasia: ACC's at-risk list (the New Hope Program)",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://bushwickstreetcats.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://bushwickstreetcats.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "bushwick-street-cats",
-          "name": "Bushwick Street Cats",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://bushwickstreetcats.org/contact/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://bushwickstreetcats.org/contact/",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "bushwick-street-cats",
-          "name": "Bushwick Street Cats",
-          "field": "Help Request form"
-        }
-      ]
-    },
-    {
-      "url": "https://ccpdt.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://ccpdt.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "dog-behavior-and-legal",
-          "name": "Dog behaviour, training and legal questions",
-          "field": "guide text"
-        },
-        {
-          "kind": "guide",
-          "id": "keeping-your-dog",
-          "name": "Help keeping your dog",
+          "id": "breed-specific-dog-rescue",
+          "name": "Breed-specific dog rescue",
           "field": "guide text"
         }
       ]
@@ -1424,21 +1386,6 @@
           "kind": "guide",
           "id": "keeping-your-dog",
           "name": "Help keeping your dog",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://foranimalsinc.com",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://foranimalsinc.com",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "cats-with-special-needs",
-          "name": "Cats needing specialist help",
           "field": "guide text"
         }
       ]
@@ -1468,66 +1415,6 @@
           "kind": "guide",
           "id": "lost-and-found-cat",
           "name": "Lost or found a cat",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://friendsandvetshelpingpets.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://friendsandvetshelpingpets.org",
-      "error": "fetch failed (ERR_TLS_CERT_ALTNAME_INVALID)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "friends-and-vets-helping-pets",
-          "name": "Friends & Vets Helping Pets",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://gothamcitykitties.com",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://gothamcitykitties.com",
-      "error": "fetch failed (ETIMEDOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "gotham-city-kitties",
-          "name": "Gotham City Kitties",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://gothamcitykitties.com/contact/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://gothamcitykitties.com/contact/",
-      "error": "fetch failed (ETIMEDOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "gotham-city-kitties",
-          "name": "Gotham City Kitties",
-          "field": "Contact form"
-        }
-      ]
-    },
-    {
-      "url": "https://humanesocietyny.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://humanesocietyny.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "low-cost-dog-care",
-          "name": "Low-cost dog vet care, spay/neuter and licensing",
           "field": "guide text"
         }
       ]
@@ -1602,51 +1489,6 @@
       ]
     },
     {
-      "url": "https://nydanerescue.com",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://nydanerescue.com",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "breed-specific-dog-rescue",
-          "name": "Breed-specific dog rescue",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://queensvet.online/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://queensvet.online/",
-      "error": "fetch failed (ETIMEDOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "queens-low-cost-vet",
-          "name": "Queens Low Cost Vet",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://safehavensforpets.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://safehavensforpets.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "leaving-abuse-with-your-pet",
-          "name": "Leaving an abusive home with your pet",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
       "url": "https://tobyproject.org",
       "verdict": "down",
       "status": 0,
@@ -1658,21 +1500,6 @@
           "id": "the-toby-project",
           "name": "The Toby Project (Brooklyn feral coordinator)",
           "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.ccpdt.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.ccpdt.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "keeping-your-cat",
-          "name": "Help keeping your cat",
-          "field": "guide text"
         }
       ]
     },
@@ -1692,51 +1519,6 @@
       ]
     },
     {
-      "url": "https://www.emptycagescollective.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.emptycagescollective.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "empty-cages-collective",
-          "name": "Empty Cages Collective (ECC)",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.emptycagescollective.org/guinea-pigs-of-ecc.html",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.emptycagescollective.org/guinea-pigs-of-ecc.html",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "empty-cages-collective",
-          "name": "Empty Cages Collective (ECC)",
-          "field": "Guinea-pig adoption info"
-        }
-      ]
-    },
-    {
-      "url": "https://www.foranimalsinc.com",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.foranimalsinc.com",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "for-animals-inc",
-          "name": "For Animals Inc.",
-          "field": "website"
-        }
-      ]
-    },
-    {
       "url": "https://www.humanelongisland.org",
       "verdict": "down",
       "status": 0,
@@ -1752,21 +1534,6 @@
       ]
     },
     {
-      "url": "https://www.humanesocietyny.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.humanesocietyny.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "humane-society-of-new-york",
-          "name": "Humane Society of New York (HSNY)",
-          "field": "website"
-        }
-      ]
-    },
-    {
       "url": "https://www.mightymutts.org",
       "verdict": "down",
       "status": 0,
@@ -1777,72 +1544,6 @@
           "kind": "listing",
           "id": "mighty-mutts-and-ollies-place",
           "name": "Mighty Mutts & Ollie's Place",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.reeniesrabbitrescue.com",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.reeniesrabbitrescue.com",
-      "error": "fetch failed (ECONNREFUSED)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "reenies-rabbit-rescue",
-          "name": "Reenie's Rabbit Rescue",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.reeniesrabbitrescue.com/contact/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.reeniesrabbitrescue.com/contact/",
-      "error": "fetch failed (ECONNREFUSED)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "reenies-rabbit-rescue",
-          "name": "Reenie's Rabbit Rescue",
-          "field": "Contact form"
-        }
-      ]
-    },
-    {
-      "url": "https://www.safehavensforpets.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.safehavensforpets.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "guide",
-          "id": "keep-your-pet-if-you-lose-your-home",
-          "name": "Keeping your pet if you are losing your home",
-          "field": "guide text"
-        },
-        {
-          "kind": "guide",
-          "id": "report-animal-abuse",
-          "name": "Reporting animal abuse or neglect",
-          "field": "guide text"
-        }
-      ]
-    },
-    {
-      "url": "https://www.safehavensforpets.org/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.safehavensforpets.org/",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "safe-havens-for-pets",
-          "name": "Safe Havens for Pets (Animal Welfare Institute)",
           "field": "website"
         }
       ]
@@ -1878,77 +1579,16 @@
       ]
     },
     {
-      "url": "https://www.twentypawsrescue.com",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.twentypawsrescue.com",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "url": "https://nydanerescue.com",
+      "verdict": "elsewhere",
+      "status": 200,
+      "finalUrl": "https://www.magdrl.org/",
       "places": [
         {
-          "kind": "listing",
-          "id": "twenty-paws-rescue",
-          "name": "Twenty Paws Rescue",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.twentypawsrescue.com/contact-us/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.twentypawsrescue.com/contact-us/",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "twenty-paws-rescue",
-          "name": "Twenty Paws Rescue",
-          "field": "Contact form"
-        }
-      ]
-    },
-    {
-      "url": "https://www.twentypawsrescue.com/forms-applications/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.twentypawsrescue.com/forms-applications/",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "twenty-paws-rescue",
-          "name": "Twenty Paws Rescue",
-          "field": "Adoption and foster applications"
-        }
-      ]
-    },
-    {
-      "url": "https://www.wildlifefreedomfoundation.org",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.wildlifefreedomfoundation.org",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "wildlife-freedom-foundation",
-          "name": "Wildlife Freedom Foundation (WFF)",
-          "field": "website"
-        }
-      ]
-    },
-    {
-      "url": "https://www.wildlifefreedomfoundation.org/contact/",
-      "verdict": "down",
-      "status": 0,
-      "finalUrl": "https://www.wildlifefreedomfoundation.org/contact/",
-      "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-      "places": [
-        {
-          "kind": "listing",
-          "id": "wildlife-freedom-foundation",
-          "name": "Wildlife Freedom Foundation (WFF)",
-          "field": "Contact"
+          "kind": "guide",
+          "id": "breed-specific-dog-rescue",
+          "name": "Breed-specific dog rescue",
+          "field": "guide text"
         }
       ]
     },
@@ -1975,8 +1615,8 @@
     {
       "url": "https://wholeyou.nyc",
       "verdict": "elsewhere",
-      "status": 202,
-      "finalUrl": "https://www.healthsolutions.org/find-services/wholeyounyc/",
+      "status": 200,
+      "finalUrl": "https://healthsolutions.org/find-services/wholeyounyc/",
       "places": [
         {
           "kind": "guide",
