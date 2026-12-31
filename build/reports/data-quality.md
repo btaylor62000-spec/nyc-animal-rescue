@@ -43,7 +43,7 @@ Generated 2026-12-31 from the source workbooks and the wildlife guide.
 | foster | 117 |
 | tnr | 102 |
 | breed-specific | 82 |
-| spay-neuter | 74 |
+| spay-neuter | 73 |
 | owner-support | 71 |
 | referral | 58 |
 | low-cost-vet | 54 |
@@ -88,8 +88,8 @@ Generated 2026-12-31 from the source workbooks and the wildlife guide.
 | Confidence | Organizations |
 | --- | ---: |
 | Medium | 255 |
-| High | 215 |
-| Low | 52 |
+| High | 216 |
+| Low | 51 |
 
 ### By operating status
 
@@ -186,7 +186,7 @@ The weekly automated check cannot verify these, because Instagram and Facebook c
 - **NARN - Central Brooklyn (NARN-CB)** — last verified 2026-08-26 (128 days ago)
 - …and 46 more
 
-### Never verified (54)
+### Never verified (53)
 
 Mostly entries extracted from guide prose, which carried no verification date of their own. They are set to Medium confidence and will get a real date after the first successful automated check.
 

@@ -13,7 +13,6 @@
     "adoption",
     "foster",
     "tnr",
-    "spay-neuter",
     "education",
     "rescue"
   ],
@@ -33,25 +32,38 @@
   ],
   "website": "https://parkslopecats.org/",
   "intake_urls": [],
-  "social": [],
+  "social": [
+    {
+      "platform": "instagram",
+      "handle": "parkslopecats",
+      "url": "https://www.instagram.com/parkslopecats/"
+    },
+    {
+      "platform": "facebook",
+      "handle": "parkslopecats",
+      "url": "https://www.facebook.com/parkslopecats"
+    }
+  ],
   "geo": null,
   "address": null,
   "hours": null,
-  "notes": "ark Slope Cats of Brooklyn, New York, brings together cat-rescuers and animal rights’ advocates who are helping cats and kittens find fosters and adopters, helping with TNR, spay/neuter resources, vet care, as well as information and education. For questions, contact ParkSlopeCats@gmail.com You can follow us on social here: Instagram, FB (public page) & the private community group. Park Slope Cats’ mission is to help find fosters, adopters and resources for homeless rescued kitties being housed mainly in the Park Slope area of Brooklyn, NYC; to curb NYC’s cat overpopulation through TNR and spay/neuter awareness; and to find ways to help our rescued cats with vet-care and food/medical needs\n\nAdded by a visitor to this site on 2026-12-31. Their website showed this contact detail on that day, but nobody here has checked it, and we do not know whether they are still operating. Confirm before relying on it.",
+  "notes": "A cat rescue in Park Slope, Brooklyn: fostering, adoption and TNR, for cats housed mainly in the Park Slope area. It is full and not taking cats in. Its contact page (update dated 15 March 2026): \"WE CANNOT TAKE IN ANY MORE CATS OR KITTENS RIGHT NOW UNTIL FURTHER NOTICE UNLESS YOU ARE WILLING TO FOSTER THE FOUND CAT/KITTEN YOURSELF OR HAVE A FRIEND/RELATIVE TO DO SO.\" It asks people who have found a cat, or want to surrender one, to contact ACC, North Shore Animal League, Animal Haven or Puppy Kitty NYCity, and says it \"can guide you on how to find help through other local rescuers.\" To adopt, it asks for its adoption application by email. It is urgently looking for fosters and for food and litter. Added by a visitor on 2026-12-31 and checked on its own site the same day.",
   "type_raw": null,
-  "confidence": "Low",
+  "confidence": "High",
   "status": "active",
   "status_note": null,
   "source_urls": [
-    "https://parkslopecats.org/"
+    "https://parkslopecats.org/contact/",
+    "https://parkslopecats.org/about/",
+    "https://parkslopecats.org/adopt/"
   ],
-  "last_verified": null,
+  "last_verified": "2026-12-31",
   "section": "Added by visitors",
   "source_files": [
     "community"
   ],
-  "last_checked": null,
-  "check_status": "new-unverified",
+  "last_checked": "2026-12-31",
+  "check_status": "ok",
   "consecutive_failures": 0,
   "change_log": [
     {
@@ -62,6 +74,24 @@
       "evidence_url": "https://parkslopecats.org/",
       "source": "community",
       "note": "Submitted by a visitor. The contact given was not found on their website, which often means it is rendered in the browser or kept on another page. Nothing here has been checked by a person."
+    },
+    {
+      "date": "2026-12-31",
+      "field": "confidence",
+      "from": "Low",
+      "to": "High",
+      "evidence_url": "https://parkslopecats.org/contact/",
+      "source": "manual",
+      "note": "Visitor's addition checked on its own site: parkslopecats@gmail.com is the address on its contact, about and adopt pages (the form's check missed it: it was only looking at the home page). Instagram and Facebook from the same pages. Its contact page says it cannot take in cats or kittens until further notice; that is in the notes, in its words. The listing stays active: being full is not stopping (see 'What the automated run got wrong' in CLAUDE.md)."
+    },
+    {
+      "date": "2026-12-31",
+      "field": "needs",
+      "from": "adoption, foster, tnr, spay-neuter, education",
+      "to": "adoption, foster, tnr, education",
+      "evidence_url": "https://parkslopecats.org/about/",
+      "source": "manual",
+      "note": "\"spay/neuter resources\" in the visitor's description put it in the spay/neuter clinic list; it has no clinic. Its about page: it helps cats \"find fosters and adopters\", with \"TNR, spay/neuter resources, vet care, as well as information and education\"."
     }
   ],
   "privacy_hold": false,
