@@ -1,0 +1,72 @@
+{
+  "id": "park-slope-cats",
+  "name": "Park Slope Cats",
+  "aka": [],
+  "parent_org": null,
+  "org_types": [
+    "government"
+  ],
+  "animals": [
+    "cat"
+  ],
+  "needs": [
+    "adoption",
+    "foster",
+    "tnr",
+    "spay-neuter",
+    "education",
+    "rescue"
+  ],
+  "boroughs": [
+    "brooklyn"
+  ],
+  "citywide": false,
+  "outside_nyc": false,
+  "neighborhoods": null,
+  "zips": [],
+  "region_note": null,
+  "phones": [],
+  "emails": [
+    {
+      "value": "parkslopecats@gmail.com"
+    }
+  ],
+  "website": "https://parkslopecats.org/",
+  "intake_urls": [],
+  "social": [],
+  "geo": null,
+  "address": null,
+  "hours": null,
+  "notes": "ark Slope Cats of Brooklyn, New York, brings together cat-rescuers and animal rights’ advocates who are helping cats and kittens find fosters and adopters, helping with TNR, spay/neuter resources, vet care, as well as information and education. For questions, contact ParkSlopeCats@gmail.com You can follow us on social here: Instagram, FB (public page) & the private community group. Park Slope Cats’ mission is to help find fosters, adopters and resources for homeless rescued kitties being housed mainly in the Park Slope area of Brooklyn, NYC; to curb NYC’s cat overpopulation through TNR and spay/neuter awareness; and to find ways to help our rescued cats with vet-care and food/medical needs\n\nAdded by a visitor to this site on 2026-12-31. Their website showed this contact detail on that day, but nobody here has checked it, and we do not know whether they are still operating. Confirm before relying on it.",
+  "type_raw": null,
+  "confidence": "Low",
+  "status": "active",
+  "status_note": null,
+  "source_urls": [
+    "https://parkslopecats.org/"
+  ],
+  "last_verified": null,
+  "section": "Added by visitors",
+  "source_files": [
+    "community"
+  ],
+  "last_checked": null,
+  "check_status": "new-unverified",
+  "consecutive_failures": 0,
+  "change_log": [
+    {
+      "date": "2026-12-31",
+      "field": "record",
+      "from": null,
+      "to": "added",
+      "evidence_url": "https://parkslopecats.org/",
+      "source": "community",
+      "note": "Submitted by a visitor. The contact given was not found on their website, which often means it is rendered in the browser or kept on another page. Nothing here has been checked by a person."
+    }
+  ],
+  "privacy_hold": false,
+  "community": {
+    "added_on": "2026-12-31",
+    "corrected_on": null
+  }
+}

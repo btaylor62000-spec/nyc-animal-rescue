@@ -1,10 +1,10 @@
 # Data quality report
 
-Generated 2026-12-27 from the source workbooks and the wildlife guide.
+Generated 2026-12-31 from the source workbooks and the wildlife guide.
 
 ## Totals
 
-- **521** organizations after de-duplication
+- **522** organizations after de-duplication
 - **92** duplicate clusters merged
 - **26** guide pages generated
 - **20** entries flagged as not currently active
@@ -17,7 +17,7 @@ Generated 2026-12-27 from the source workbooks and the wildlife guide.
 
 | Animal | Organizations |
 | --- | ---: |
-| cat | 338 |
+| cat | 339 |
 | dog | 332 |
 | rabbit | 47 |
 | bird-companion | 45 |
@@ -37,13 +37,13 @@ Generated 2026-12-27 from the source workbooks and the wildlife guide.
 
 | Need | Organizations |
 | --- | ---: |
-| rescue | 266 |
-| adoption | 255 |
+| rescue | 267 |
+| adoption | 256 |
 | surrender | 132 |
-| foster | 116 |
-| tnr | 101 |
+| foster | 117 |
+| tnr | 102 |
 | breed-specific | 82 |
-| spay-neuter | 73 |
+| spay-neuter | 74 |
 | owner-support | 71 |
 | referral | 58 |
 | low-cost-vet | 54 |
@@ -53,7 +53,7 @@ Generated 2026-12-27 from the source workbooks and the wildlife guide.
 | colony-care | 36 |
 | financial-aid | 30 |
 | medical-special-needs | 28 |
-| education | 25 |
+| education | 26 |
 | legal | 24 |
 | senior | 23 |
 | sanctuary | 20 |
@@ -77,7 +77,7 @@ Generated 2026-12-27 from the source workbooks and the wildlife guide.
 
 | Borough | Organizations |
 | --- | ---: |
-| brooklyn | 282 |
+| brooklyn | 283 |
 | queens | 242 |
 | manhattan | 239 |
 | staten-island | 210 |
@@ -89,13 +89,13 @@ Generated 2026-12-27 from the source workbooks and the wildlife guide.
 | --- | ---: |
 | Medium | 255 |
 | High | 215 |
-| Low | 51 |
+| Low | 52 |
 
 ### By operating status
 
 | Status | Organizations |
 | --- | ---: |
-| active | 501 |
+| active | 502 |
 | retired | 13 |
 | hiatus | 3 |
 | relocated | 3 |
@@ -144,49 +144,49 @@ The weekly automated check cannot verify these, because Instagram and Facebook c
 
 ### Verification older than 90 days (86)
 
-- **A Tail of Two Kitties** — last verified 2026-08-26 (124 days ago)
-- **AdvoCat Rescue, Inc.** — last verified 2026-08-26 (124 days ago)
-- **Amazing Animals Rescue and Adoptions** — last verified 2026-08-26 (124 days ago)
-- **ASPCA Spay/Neuter - NYC (Same-Day Waitlist + mobile + clinics)** — last verified 2026-08-26 (124 days ago)
-- **Astoria Cat Rescue, Inc.** — last verified 2026-08-26 (124 days ago)
-- **Backyard Cats of Bed-Stuy** — last verified 2026-08-26 (124 days ago)
-- **Barbey Street Cats** — last verified 2026-08-26 (124 days ago)
-- **Bed Stuy Kitty Crew** — last verified 2026-08-26 (124 days ago)
-- **Bedford Corners Community Cats (BC3)** — last verified 2026-08-26 (124 days ago)
-- **Bronx Community Cats** — last verified 2026-08-26 (124 days ago)
-- **Bronx Tails Cat Rescue** — last verified 2026-08-26 (124 days ago)
-- **Brooklyn Bridge Animal Welfare Coalition (BBAWC) / Brooklyn Cat Cafe** — last verified 2026-08-26 (124 days ago)
-- **Brooklyn Kitty Committee, Inc.** — last verified 2026-08-26 (124 days ago)
-- **Brooklyn Waterfront Cats** — last verified 2026-08-26 (124 days ago)
-- **Bushwick Street Cats** — last verified 2026-08-26 (124 days ago)
-- **Carroll Street Cat Club** — last verified 2026-08-26 (124 days ago)
-- **Cat Castle NYC** — last verified 2026-08-26 (124 days ago)
-- **Cats In The Cradle Rescue (CITCR)** — last verified 2026-08-26 (124 days ago)
-- **Cats 'n Queens** — last verified 2026-08-26 (124 days ago)
-- **Cats of Meow York (COMY)** — last verified 2026-08-26 (124 days ago)
-- **Eastchester Bay Stray Cat Project, Inc.** — last verified 2026-08-26 (124 days ago)
-- **Flatbush Cats** — last verified 2026-08-26 (124 days ago)
-- **For Animals Inc.** — last verified 2026-08-26 (124 days ago)
-- **For Blake's Sake Rescue, Inc.** — last verified 2026-08-26 (124 days ago)
-- **Good Home Pet Adoptions** — last verified 2026-08-26 (124 days ago)
-- **Greenpoint Cats** — last verified 2026-08-26 (124 days ago)
-- **Greenpoint Cats Club** — last verified 2026-08-26 (124 days ago)
-- **India Street Cats** — last verified 2026-08-26 (124 days ago)
-- **Itty Bitty City Kitties** — last verified 2026-08-26 (124 days ago)
-- **LIC Feral Feeders and Cat Rescue** — last verified 2026-08-26 (124 days ago)
-- **Lincoln Terrace Park Cats (LTPC)** — last verified 2026-08-26 (124 days ago)
-- **Los Sures Cats Williamsburg** — last verified 2026-08-26 (124 days ago)
-- **Loving Touch, Inc.** — last verified 2026-08-26 (124 days ago)
-- **Magnificat Cat Rescue and Rehoming** — last verified 2026-08-26 (124 days ago)
-- **Mama Chris Animal Rescue, Inc.** — last verified 2026-08-26 (124 days ago)
-- **MeowRoof** — last verified 2026-08-26 (124 days ago)
-- **Midwood Kitty Cats / Cats of Midwood** — last verified 2026-08-26 (124 days ago)
-- **Monroe Street Cats (Bed Stuy)** — last verified 2026-08-26 (124 days ago)
-- **Muffin's Pet Connection - MAMA Program** — last verified 2026-08-26 (124 days ago)
-- **NARN - Central Brooklyn (NARN-CB)** — last verified 2026-08-26 (124 days ago)
+- **A Tail of Two Kitties** — last verified 2026-08-26 (128 days ago)
+- **AdvoCat Rescue, Inc.** — last verified 2026-08-26 (128 days ago)
+- **Amazing Animals Rescue and Adoptions** — last verified 2026-08-26 (128 days ago)
+- **ASPCA Spay/Neuter - NYC (Same-Day Waitlist + mobile + clinics)** — last verified 2026-08-26 (128 days ago)
+- **Astoria Cat Rescue, Inc.** — last verified 2026-08-26 (128 days ago)
+- **Backyard Cats of Bed-Stuy** — last verified 2026-08-26 (128 days ago)
+- **Barbey Street Cats** — last verified 2026-08-26 (128 days ago)
+- **Bed Stuy Kitty Crew** — last verified 2026-08-26 (128 days ago)
+- **Bedford Corners Community Cats (BC3)** — last verified 2026-08-26 (128 days ago)
+- **Bronx Community Cats** — last verified 2026-08-26 (128 days ago)
+- **Bronx Tails Cat Rescue** — last verified 2026-08-26 (128 days ago)
+- **Brooklyn Bridge Animal Welfare Coalition (BBAWC) / Brooklyn Cat Cafe** — last verified 2026-08-26 (128 days ago)
+- **Brooklyn Kitty Committee, Inc.** — last verified 2026-08-26 (128 days ago)
+- **Brooklyn Waterfront Cats** — last verified 2026-08-26 (128 days ago)
+- **Bushwick Street Cats** — last verified 2026-08-26 (128 days ago)
+- **Carroll Street Cat Club** — last verified 2026-08-26 (128 days ago)
+- **Cat Castle NYC** — last verified 2026-08-26 (128 days ago)
+- **Cats In The Cradle Rescue (CITCR)** — last verified 2026-08-26 (128 days ago)
+- **Cats 'n Queens** — last verified 2026-08-26 (128 days ago)
+- **Cats of Meow York (COMY)** — last verified 2026-08-26 (128 days ago)
+- **Eastchester Bay Stray Cat Project, Inc.** — last verified 2026-08-26 (128 days ago)
+- **Flatbush Cats** — last verified 2026-08-26 (128 days ago)
+- **For Animals Inc.** — last verified 2026-08-26 (128 days ago)
+- **For Blake's Sake Rescue, Inc.** — last verified 2026-08-26 (128 days ago)
+- **Good Home Pet Adoptions** — last verified 2026-08-26 (128 days ago)
+- **Greenpoint Cats** — last verified 2026-08-26 (128 days ago)
+- **Greenpoint Cats Club** — last verified 2026-08-26 (128 days ago)
+- **India Street Cats** — last verified 2026-08-26 (128 days ago)
+- **Itty Bitty City Kitties** — last verified 2026-08-26 (128 days ago)
+- **LIC Feral Feeders and Cat Rescue** — last verified 2026-08-26 (128 days ago)
+- **Lincoln Terrace Park Cats (LTPC)** — last verified 2026-08-26 (128 days ago)
+- **Los Sures Cats Williamsburg** — last verified 2026-08-26 (128 days ago)
+- **Loving Touch, Inc.** — last verified 2026-08-26 (128 days ago)
+- **Magnificat Cat Rescue and Rehoming** — last verified 2026-08-26 (128 days ago)
+- **Mama Chris Animal Rescue, Inc.** — last verified 2026-08-26 (128 days ago)
+- **MeowRoof** — last verified 2026-08-26 (128 days ago)
+- **Midwood Kitty Cats / Cats of Midwood** — last verified 2026-08-26 (128 days ago)
+- **Monroe Street Cats (Bed Stuy)** — last verified 2026-08-26 (128 days ago)
+- **Muffin's Pet Connection - MAMA Program** — last verified 2026-08-26 (128 days ago)
+- **NARN - Central Brooklyn (NARN-CB)** — last verified 2026-08-26 (128 days ago)
 - …and 46 more
 
-### Never verified (53)
+### Never verified (54)
 
 Mostly entries extracted from guide prose, which carried no verification date of their own. They are set to Medium confidence and will get a real date after the first successful automated check.
 
