@@ -5,7 +5,7 @@ Generated 2026-12-31 from the source workbooks and the wildlife guide.
 ## Totals
 
 - **522** organizations after de-duplication
-- **92** duplicate clusters merged
+- **93** duplicate clusters merged
 - **26** guide pages generated
 - **20** entries flagged as not currently active
 - **3** entries with no way at all to make contact
@@ -215,7 +215,7 @@ Mostly entries extracted from guide prose, which carried no verification date of
 
 ## De-duplication
 
-### Merged (92)
+### Merged (93)
 
 - `empty-cages-collective` ← 2 records
 - `good-home-pet-adoptions` ← 2 records
@@ -309,6 +309,7 @@ Mostly entries extracted from guide prose, which carried no verification date of
 - `aspca-community-veterinary-clinic` ← 2 records
 - `the-center-for-avian-and-exotic-medicine` ← 2 records
 - `vinegar-hill-veterinary-group` ← 2 records
+- `park-slope-cats` ← 2 records
 
 ### Deliberately kept apart (1)
 
