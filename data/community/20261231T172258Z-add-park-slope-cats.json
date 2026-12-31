@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "kind": "add",
+  "org_id": "park-slope-cats",
+  "submitted_at": "2026-12-31T17:22:58.860Z",
+  "submitter_email": null,
+  "reason": null,
+  "fields": {
+    "name": "Park Slope Cats",
+    "website": "https://parkslopecats.org/",
+    "email": "parkslopecats@gmail.com",
+    "what": "ark Slope Cats of Brooklyn, New York, brings together cat-rescuers and animal rights’ advocates who are helping cats and kittens find fosters and adopters, helping with TNR, spay/neuter resources, vet care, as well as information and education. For questions, contact ParkSlopeCats@gmail.com You can follow us on social here: Instagram, FB (public page) & the private community group. Park Slope Cats’ mission is to help find fosters, adopters and resources for homeless rescued kitties being housed mainly in the Park Slope area of Brooklyn, NYC; to curb NYC’s cat overpopulation through TNR and spay/neuter awareness; and to find ways to help our rescued cats with vet-care and food/medical needs",
+    "boroughs": [
+      "brooklyn"
+    ]
+  },
+  "check": {
+    "page": "https://parkslopecats.org/",
+    "phone_seen": false,
+    "email_seen": false,
+    "site_read": true,
+    "note": "The contact given was not found on their website, which often means it is rendered in the browser or kept on another page.",
+    "checked_at": "2026-12-31T17:22:58.860Z"
+  }
+}
