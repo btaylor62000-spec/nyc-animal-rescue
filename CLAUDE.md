@@ -393,6 +393,29 @@ rescue, was in neither. Now:
   tick-boxes. It cannot judge whether advice is right: ACC first would have
   passed every check.
 
+### Changed 2026-12-31: looking for what discovery misses
+
+Visitors added Wandering Wings Vet (a mobile bird and exotic vet) and Park
+Slope Cats (a Brooklyn rescue on Petfinder) because nothing here had found
+them: discovery reads only ACC's New Hope partners, RescueGroups.org and the
+city's Animal Welfare page. Now:
+
+- **The monthly guide audit searches for missing resources** (item 9 of
+  `.github/guide-audit/prompt.md`) for every kind of help: Petfinder and
+  Adoptapet organization pages by borough, neighbourhood searches, house-call
+  and exotic vets (AAV, ARAV, House Rabbit Society lists), pantries, funds,
+  boarding, wildlife organizations. It adds nothing: it lists each, with its
+  own site, under "## Possibly missing" in its report, and the daily
+  oversight checks each one on its own site before listing it.
+- **The add-a-resource form also reads the site's own contact page**
+  (`contactPageUrl` in `src/contribute/protocol.ts`, same site only) when the
+  contact is not on the page given. Park Slope Cats' email is only on its
+  contact page, which is also where it says it is full.
+- **Park Slope Cats is full** ("WE CANNOT TAKE IN ANY MORE CATS OR KITTENS
+  RIGHT NOW UNTIL FURTHER NOTICE", its contact page, update dated 15 March
+  2026). Its notes say so; it stays listed and active, because being full is
+  not stopping.
+
 ### Changed 2026-12-21: Claude watches GitHub every day
 
 The owner had to forward the weekly check's emails five times before

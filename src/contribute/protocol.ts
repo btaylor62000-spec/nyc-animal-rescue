@@ -137,6 +137,40 @@ export function siteKey(url: string | null | undefined): string | null {
   }
 }
 
+/**
+ * The organization's own contact page, linked from the page a visitor gave.
+ * Many sites keep their email or number only there: Park Slope Cats'
+ * address is on its contact, about and adopt pages and not its home page,
+ * so a check of the home page alone called a correct email unconfirmed
+ * (2026-12-31). Only a link on the same site counts, so a visitor cannot
+ * point the check at somebody else's page.
+ */
+export function contactPageUrl(html: string, pageUrl: string): string | null {
+  let base: URL;
+  try {
+    base = new URL(pageUrl);
+  } catch {
+    return null;
+  }
+  const host = base.hostname.replace(/^www\./, '').toLowerCase();
+  const links = html.matchAll(/<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi);
+  for (const [, href = '', inner = ''] of links) {
+    const text = inner.replace(/<[^>]+>/g, ' ');
+    if (!/contact/i.test(href) && !/\bcontact\b/i.test(text)) continue;
+    let u: URL;
+    try {
+      u = new URL(href, base);
+    } catch {
+      continue;
+    }
+    if (!/^https?:$/.test(u.protocol)) continue;
+    if (u.hostname.replace(/^www\./, '').toLowerCase() !== host) continue;
+    if (u.pathname === base.pathname) continue;
+    return u.toString();
+  }
+  return null;
+}
+
 export function normalizeWebsiteInput(raw: string): string | null {
   let v = raw.trim();
   if (!v) return null;

@@ -1,6 +1,6 @@
-import { test } from 'node:test';
+import { test, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { validate, normalizeWebsiteInput, siteKey, type Submission } from '../src/contribute/protocol.ts';
+import { contactPageUrl, validate, normalizeWebsiteInput, siteKey, type Submission } from '../src/contribute/protocol.ts';
 import { applyCorrections, submissionToOrg } from '../scripts/import/community.ts';
 import { org } from './helpers/agent.ts';
 
@@ -222,4 +222,19 @@ test('two rescues with pages on the same shared site are not duplicates', () => 
   assert.equal(siteKey('https://www.makinbiscuits.org/adopt'), siteKey('https://makinbiscuits.org'));
   // A shared site's home page identifies nobody.
   assert.equal(siteKey('https://www.petfinder.com/'), null);
+});
+
+describe('the form looks on the contact page too', () => {
+  const home = 'https://parkslopecats.org/';
+  it('finds a contact link on the same site, by its address or its words', () => {
+    assert.equal(contactPageUrl('<a href="/about/">About</a><a href="https://parkslopecats.org/contact/">Contact</a>', home), 'https://parkslopecats.org/contact/');
+    assert.equal(contactPageUrl('<a href="/get-in-touch"><span>Contact us</span></a>', home), 'https://parkslopecats.org/get-in-touch');
+    assert.equal(contactPageUrl('<a href="https://www.parkslopecats.org/contact-us">x</a>', 'https://parkslopecats.org/'), 'https://www.parkslopecats.org/contact-us');
+  });
+  it('never follows a link to another site, a mail link or the same page', () => {
+    assert.equal(contactPageUrl('<a href="https://example.com/contact">Contact</a>', home), null);
+    assert.equal(contactPageUrl('<a href="mailto:a@b.org">Contact</a>', home), null);
+    assert.equal(contactPageUrl('<a href="/">Contact</a>', home), null);
+    assert.equal(contactPageUrl('<a href="/adopt/">Adopt</a>', home), null);
+  });
 });

@@ -14,7 +14,7 @@
  * low-confidence tier that the assistant never cites. Corrections overwrite
  * the record -- a decision taken on 2026-09-22 with that limit understood.
  */
-import { LIMITS, siteKey, validate, type ContributeRequest, type ContributeResponse, type Submission } from '../../src/contribute/protocol.ts';
+import { LIMITS, contactPageUrl, siteKey, validate, type ContributeRequest, type ContributeResponse, type Submission } from '../../src/contribute/protocol.ts';
 import { containsEmail, containsPhone, htmlToText } from '../../scripts/agent/extract.ts';
 import { isPlaceholderPhone } from '../../scripts/agent/rules.ts';
 import holds from '../../data/privacy-holds.json';
@@ -71,7 +71,7 @@ const HELD_DIGITS = new Set<string>(
   (holds as { held?: Array<{ value: string | string[] }> }).held?.flatMap((h) => (Array.isArray(h.value) ? h.value : [h.value])).map((v) => v.replace(/\D/g, '')) ?? [],
 );
 
-async function readSite(url: string): Promise<{ text: string; finalUrl: string } | { error: string }> {
+async function readSite(url: string): Promise<{ text: string; html: string; finalUrl: string } | { error: string }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -96,7 +96,7 @@ async function readSite(url: string): Promise<{ text: string; finalUrl: string }
     }
     await reader.cancel().catch(() => undefined);
     const html = new TextDecoder().decode(concat(chunks));
-    return { text: htmlToText(html), finalUrl: res.url || url };
+    return { text: htmlToText(html), html, finalUrl: res.url || url };
   } catch (err) {
     const aborted = err instanceof Error && err.name === 'AbortError';
     return { error: aborted ? 'Their website took too long to answer.' : 'Their website could not be reached.' };
@@ -261,6 +261,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       page = site.finalUrl;
       phoneSeen = fields.phone ? containsPhone(site.text, fields.phone) : false;
       emailSeen = fields.email ? containsEmail(site.text, fields.email) : false;
+      // Not on the page given: try its own contact page once before calling
+      // the contact unconfirmed. That page is also where a rescue says it is
+      // full or closed, which the person checking it needs to read.
+      const contactUrl = contactGiven && !phoneSeen && !emailSeen ? contactPageUrl(site.html, site.finalUrl) : null;
+      if (contactUrl) {
+        const contact = await readSite(contactUrl);
+        if (!('error' in contact)) {
+          phoneSeen = fields.phone ? containsPhone(contact.text, fields.phone) : false;
+          emailSeen = fields.email ? containsEmail(contact.text, fields.email) : false;
+          if (phoneSeen || emailSeen) page = contact.finalUrl;
+        }
+      }
       if (contactGiven && !phoneSeen && !emailSeen) {
         checkNote = 'The contact given was not found on their website, which often means it is rendered in the browser or kept on another page.';
       }
