@@ -9983,6 +9983,51 @@
           "note": "\"spay/neuter resources\" in the visitor's description put it in the spay/neuter clinic list; it has no clinic. Its about page: it helps cats \"find fosters and adopters\", with \"TNR, spay/neuter resources, vet care, as well as information and education\"."
         }
       ]
+    },
+    "beyond-wild-mobile-vet": {
+      "last_checked": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "check_status": "ok",
+      "consecutive_failures": 0,
+      "confidence": "High",
+      "source_urls": [
+        "https://beyondwildvet.com/"
+      ],
+      "notes": "A mobile, house-call vet in New York City for birds, reptiles, rabbits and other small mammals, dogs and cats. Its own site: \"New York City · At-Home Veterinary Care\", and \"If your pet isn't listed, just ask.\" Appointments are by request on its site, by phone or by email; it gives no opening hours. It is not an emergency hospital: for an emergency, go to an emergency vet. Found by this site's monthly search and checked on its own site on 2027-01-01.",
+      "change_log": [
+        {
+          "date": "2027-01-01",
+          "field": "confidence",
+          "from": "Low",
+          "to": "High",
+          "evidence_url": "https://beyondwildvet.com/",
+          "source": "manual",
+          "note": "Found by the monthly guide audit's search for missing resources and checked on its own site: the phone and email are its own tel: and mailto: links."
+        }
+      ]
+    },
+    "nj-house-call-vet": {
+      "last_checked": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "check_status": "ok",
+      "consecutive_failures": 0,
+      "confidence": "High",
+      "source_urls": [
+        "https://njhousecallvet.com/"
+      ],
+      "notes": "A house-call vet for dogs, cats and exotic pets, based in New Jersey. Its own site lists its service area as \"New York City: Manhattan, the Bronx, Brooklyn, Staten Island and Queens\", as well as seven New Jersey counties. It offers weekend and emergency home visits and telemedicine, by appointment (\"Text or email for an appointment\"); surgery and hospital stays are referred to a clinic. It is not an emergency hospital: for an emergency, go to an emergency vet. Found by this site's monthly search and checked on its own site on 2027-01-01.",
+      "change_log": [
+        {
+          "date": "2027-01-01",
+          "field": "confidence",
+          "from": "Low",
+          "to": "High",
+          "evidence_url": "https://njhousecallvet.com/",
+          "source": "manual",
+          "note": "Found by the monthly guide audit's search for missing resources and checked on its own site: the phone and email are its own tel: and mailto: links."
+        }
+      ],
+      "region_note": "Based in New Jersey; its own site says it serves all five boroughs."
     }
   }
 }

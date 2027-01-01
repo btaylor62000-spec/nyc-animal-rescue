@@ -1,0 +1,94 @@
+{
+  "id": "nj-house-call-vet",
+  "name": "NJ House Call Vet",
+  "aka": [],
+  "parent_org": null,
+  "org_types": [],
+  "animals": [
+    "dog",
+    "cat",
+    "bird-companion",
+    "reptile",
+    "rabbit",
+    "small-mammal"
+  ],
+  "needs": [
+    "exotic-vet"
+  ],
+  "boroughs": [
+    "manhattan",
+    "brooklyn",
+    "queens",
+    "bronx",
+    "staten-island"
+  ],
+  "citywide": true,
+  "outside_nyc": false,
+  "neighborhoods": null,
+  "zips": [],
+  "region_note": "Based in New Jersey; its own site says it serves all five boroughs.",
+  "phones": [
+    {
+      "value": "8622451391",
+      "display": "(862) 245-1391"
+    }
+  ],
+  "emails": [
+    {
+      "value": "njhousecallvet@gmail.com"
+    }
+  ],
+  "website": "https://njhousecallvet.com",
+  "intake_urls": [],
+  "social": [],
+  "geo": null,
+  "address": null,
+  "hours": null,
+  "notes": "A house-call vet for dogs, cats and exotic pets, based in New Jersey. Its own site lists its service area as \"New York City: Manhattan, the Bronx, Brooklyn, Staten Island and Queens\", as well as seven New Jersey counties. It offers weekend and emergency home visits and telemedicine, by appointment (\"Text or email for an appointment\"); surgery and hospital stays are referred to a clinic. It is not an emergency hospital: for an emergency, go to an emergency vet. Found by this site's monthly search and checked on its own site on 2027-01-01.",
+  "type_raw": null,
+  "confidence": "High",
+  "status": "active",
+  "status_note": null,
+  "source_urls": [
+    "https://njhousecallvet.com/"
+  ],
+  "last_verified": "2027-01-01",
+  "section": "Discovered — the monthly guide audit’s search for missing resources",
+  "source_files": [
+    "discovery"
+  ],
+  "last_checked": "2027-01-01",
+  "check_status": "ok",
+  "consecutive_failures": 0,
+  "change_log": [
+    {
+      "date": "2027-01-01",
+      "field": "record",
+      "from": null,
+      "to": "added",
+      "evidence_url": "https://njhousecallvet.com",
+      "source": "monthly-discovery",
+      "note": "Listed on the monthly guide audit’s search for missing resources."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "contacts",
+      "from": null,
+      "to": "8622451391, njhousecallvet@gmail.com",
+      "evidence_url": "https://njhousecallvet.com/",
+      "source": "monthly-discovery",
+      "note": "Read from the organization’s own site when it was found. Not confirmed by a person."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "confidence",
+      "from": "Low",
+      "to": "High",
+      "evidence_url": "https://njhousecallvet.com/",
+      "source": "manual",
+      "note": "Found by the monthly guide audit's search for missing resources and checked on its own site: the phone and email are its own tel: and mailto: links."
+    }
+  ],
+  "privacy_hold": false,
+  "community": null
+}
