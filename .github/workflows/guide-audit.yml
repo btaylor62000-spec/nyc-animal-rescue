@@ -60,7 +60,9 @@ jobs:
           opened=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref == \"guide-audit-$month\")] | length")
           # Done already: a pull request this month, or this month's report on
           # main (an audit opened from another branch, as December 2026 was).
-          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
+          # A missing file is a 404 whose error body gh still prints, which made
+          # "reported" non-empty and stood January 2027's audit down unrun.
+          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null) || reported=""
           # "again": the December 2026 audit ran from a session whose network
           # refused most organizations' sites, so it checked little; the owner
           # asked for it to be run properly (2026-12-21).
@@ -171,9 +173,22 @@ jobs:
           [ -n "$needs" ] || needs="See $report."
           [ "$FINISHED" = "success" ] || needs="The audit did not finish; what it did is here.
           $needs"
-          gh api "repos/$REPO/issues/$num/comments" -f body="$WHO the monthly guide audit is ready for you.
+          # Claude works the report first, on the same day: what it lists as
+          # possibly missing, and what it says needs the owner (the owner,
+          # 2027-01-01: "you need to follow up on all of the checks
+          # independently"). Claude's report, through notify-owner.yml with a
+          # "claude-sweep" marker, is the owner's email; the watchdog tells
+          # the owner if none has come two days later. An unfinished audit
+          # still mentions the owner at once.
+          if [ "$FINISHED" = "success" ]; then
+            gh api "repos/$REPO/issues/$num/comments" -f body="The monthly guide audit is done. Claude checks what it found today, including every organization under \"Possibly missing\", and reports what it settled and what needs you. <!-- claude-checks-these -->
 
           $needs" >/dev/null
+          else
+            gh api "repos/$REPO/issues/$num/comments" -f body="$WHO the monthly guide audit did not finish.
+
+          $needs" >/dev/null
+          fi
           # It ran: close the "has not run" notice if one is open.
           old=$(gh api "repos/$REPO/issues?state=open&labels=guide-audit&per_page=20" --jq '[.[] | select(.title == "Monthly guide audit has not run")][0].number // empty')
           [ -z "$old" ] || gh api -X PATCH "repos/$REPO/issues/$old" -f state=closed >/dev/null

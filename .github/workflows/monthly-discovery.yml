@@ -159,10 +159,18 @@ jobs:
               number = (await github.rest.issues.create({ owner, repo, title, body, labels: ['monthly-discovery'] })).data.number;
               if (!needsAttention) await github.rest.issues.update({ owner, repo, issue_number: number, state: 'closed' });
             }
-            if (needsAttention) {
+            // New candidates are Claude's to check first, on each one's own
+            // site, the same day (the owner, 2027-01-01: "you need to follow up
+            // on all of the checks independently"); its report comes through
+            // notify-owner.yml with a "claude-sweep" marker, and the watchdog
+            // tells the owner if none has come two days later. A failed run
+            // or an unsearched source still mentions the owner at once.
+            if (needsAttention && (failed || unsearched)) {
               const what = failed ? 'Monthly discovery failed this month; the logs are linked from the Actions tab.'
-                : found > 0 ? `Monthly discovery found ${found} new organization${found === 1 ? '' : 's'} for you to look at.`
                 : 'Monthly discovery could not search one of its sources this month.';
               await github.rest.issues.createComment({ owner, repo, issue_number: number,
                 body: `${process.env.NOTIFY.split(' ').map(u => '@' + u).join(' ')} ${what} Details are in this issue, above.` });
+            } else if (found > 0) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: number,
+                body: `Monthly discovery found ${found} new organization${found === 1 ? '' : 's'}. Claude checks each on its own site today and reports what it added and why. <!-- claude-checks-these -->` });
             }

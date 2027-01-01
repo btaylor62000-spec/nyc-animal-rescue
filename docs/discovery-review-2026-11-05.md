@@ -286,3 +286,17 @@ They are listed on the site's status page (Entries flagged for review) and in
   still operating); Volunteers of America (main line and email from its own
   contact page). Humane World's tip line: the page is now a report form;
   the reviewer's flyer email stays.
+
+## Later candidates
+
+### 2027-01-01: Good World Animal Rescue and Protection, Inc. (gwarp.org) — not listed
+
+Found by discovery on RescueGroups.org (zip 10004). Read on its own site on
+2027-01-01, in the checker's browser with its own user agent (the site is
+drawn in the browser; a plain request shows only a shell titled "Paws &
+Effect"). It is a New York 501(c)(3), but its shelter is in Baku,
+Azerbaijan: "RESCUE WITHOUT BORDERS AZERBAIJAN USA & CANADA", rescuing
+animals there and flying them to adopters in the US and Canada. Nothing on
+its pages says it takes in animals from the city or helps New Yorkers with
+one. Left unpublished for the same reason as the out-of-city rescues above.
+Contact page: contact@gwarp.org, Instagram @gwarp.official.
