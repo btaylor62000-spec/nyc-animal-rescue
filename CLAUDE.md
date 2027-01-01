@@ -416,6 +416,26 @@ city's Animal Welfare page. Now:
   2026). Its notes say so; it stays listed and active, because being full is
   not stopping.
 
+### Changed 2027-01-01: every check hands its findings to Claude first
+
+The January guide audit never ran, and discovery emailed the owner its new
+candidate before anyone had looked at it; the owner had to ask. Causes:
+
+- **A missing report counted as a finished one.** The audit's `due` job and
+  the watchdog asked GitHub for `docs/guide-audit-YYYY-MM.md`; for a file that
+  does not exist `gh api` still prints the 404 body, so the answer was never
+  empty and both stood down, reporting success. Fixed in both (`|| reported=""`).
+  December had only run because it was started by hand with `again`.
+- **Discovery and the audit mentioned the owner directly**, with findings
+  nobody had researched, as the weekly check did until 2026-12-21. Now both
+  hand over to Claude with a `claude-checks-these` comment that emails nobody;
+  Claude's report through `notify-owner.yml` (marker `claude-sweep`) is the
+  owner's email, and the watchdog tells the owner once if no report has come
+  two days later (`watchdog-claude-fallback`). A failed run, an unsearched
+  source or an unfinished audit still mentions the owner at once.
+- **The oversight ran once a day**, at 2:13pm, hours after the checks that
+  start overnight. It now runs at 8:13am, 2:13pm and 8:13pm New York time.
+
 ### Changed 2026-12-21: Claude watches GitHub every day
 
 The owner had to forward the weekly check's emails five times before

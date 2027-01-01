@@ -117,6 +117,25 @@ jobs:
             fi
           done
 
+          # The same for discovery's new candidates and the guide audit's
+          # report: Claude checks them first and reports with a
+          # "claude-sweep" marker. Two days after the job handed them over
+          # ("claude-checks-these") with no report, tell the owner once.
+          for num in $( (gh api "repos/$REPO/issues?labels=monthly-discovery&state=open&per_page=5" --jq '.[].number';
+                         gh api "repos/$REPO/pulls?state=open&per_page=50" --jq '.[] | select(.head.ref | startswith("guide-audit-")) | .number') ); do
+            comments=$(gh api "repos/$REPO/issues/$num/comments?per_page=100")
+            handed_at=$(echo "$comments" | jq -r '[.[] | select(.user.login == "github-actions[bot]" and (.body | test("claude-checks-these")))] | last | .created_at // empty')
+            [ -z "$handed_at" ] && continue
+            after=$(echo "$comments" | jq --arg t "$handed_at" '[.[] | select(.created_at > $t and (.body | test("claude-sweep|watchdog-claude-fallback")))] | length')
+            waited=$(( (now - $(date -u -d "$handed_at" +%s)) / 86400 ))
+            if [ "$after" = "0" ] && [ "$waited" -ge 2 ]; then
+              gh api "repos/$REPO/issues/$num/comments" -f body="$WHO Claude has not reported on this, two days after it was handed over. What was found is above.
+
+          <!-- watchdog-claude-fallback -->" >/dev/null
+              echo "Told the owner Claude had not reported on #$num."
+            fi
+          done
+
           # Monthly: due on the 1st; overdue from the 2nd (its own tries run
           # on the 1st to the 4th), and the owner is told from the 6th.
           day=$(date -u +%-d)
@@ -153,7 +172,9 @@ jobs:
             fi
           done
           audits=$(gh api "repos/$REPO/pulls?state=all&per_page=50" --jq "[.[] | select(.head.ref == \"guide-audit-$month\")] | length")
-          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null || true)
+          # A missing file is a 404 whose error body gh still prints, which made
+          # "reported" non-empty and stood January 2027's audit down unrun.
+          reported=$(gh api "repos/$REPO/contents/docs/guide-audit-$month.md" --jq .name 2>/dev/null) || reported=""
           if [ "$audits" = "0" ] && [ -z "$reported" ] && [ "$day" -ge 2 ]; then
             au_fail=$(fails guide-audit.yml "$month_start")
             if [ "$au_fail" -lt 2 ] && ! busy guide-audit.yml; then
