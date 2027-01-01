@@ -1,8 +1,13 @@
-# Monthly discovery — 2026-12-01
+# Monthly discovery — 2027-01-01
 
-Found **0** organizations not already in the directory. 262 are awaiting verification in total.
+Found **1** organizations not already in the directory. 263 are awaiting verification in total.
 
 Nothing here is live on the site as a verified entry. Candidates are added as "newly found, not yet verified", and are kept out of the assistant’s answers until a weekly check finds a working contact on their own site.
+
+## New candidates
+
+- **Good World Animal Rescue and Protection, Inc.** — https://gwarp.org/  
+  From RescueGroups.org
 
 ## Sources that no longer exist
 
@@ -14,20 +19,20 @@ Counts from the state register. **No names or contact details from it are publis
 
 | Borough | Licensed | Rabies-certified |
 | --- | ---: | ---: |
-| bronx | 10 | 0 |
-| brooklyn | 35 | 0 |
-| manhattan | 55 | 0 |
-| queens | 34 | 0 |
-| staten-island | 6 | 0 |
+| bronx | 18 | 0 |
+| brooklyn | 62 | 0 |
+| manhattan | 88 | 0 |
+| queens | 54 | 0 |
+| staten-island | 15 | 0 |
 
-Nearby counties people are referred to: SUFFOLK (130), WESTCHESTER (66), NASSAU (65), ORANGE (43), PUTNAM (10), ROCKLAND (9).
+Nearby counties people are referred to: SUFFOLK (252), NASSAU (99), WESTCHESTER (86), ORANGE (49), ROCKLAND (20), PUTNAM (17).
 
 ### Gaps
 
-- bronx: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
-- brooklyn: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
 - manhattan: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
+- brooklyn: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
 - queens: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
+- bronx: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
 - staten-island: nobody on the register is rabies-certified, so raccoons, skunks and bats cannot be taken here — these go to surrounding counties, or to 311 and the Urban Park Rangers
 
 ---

@@ -1,6 +1,6 @@
 {
   "$comment": "Organizations found on authoritative rosters that are not yet in the directory. The importer turns these into records marked \"newly found, not yet verified\": low confidence, labelled on the site, and kept out of the assistant’s answers until a weekly check finds a working contact on their own site.",
-  "updated": "2026-12-01T20:00:49.780Z",
+  "updated": "2027-01-01T07:40:05.234Z",
   "candidates": [
     {
       "name": "2000 Spays and Neuters",
@@ -1118,6 +1118,19 @@
       "sourceUrl": "https://www.nycacc.org/new-hope-partners",
       "firstSeen": "2026-09-17",
       "contactsChecked": "2026-09-22"
+    },
+    {
+      "name": "Good World Animal Rescue and Protection, Inc.",
+      "website": "https://gwarp.org/",
+      "source": "RescueGroups.org",
+      "sourceUrl": "https://rescuegroups.org",
+      "firstSeen": "2027-01-01",
+      "zip": "10004",
+      "emails": [
+        "contact@gwarp.org"
+      ],
+      "contactsFrom": "RescueGroups.org, as the organization lists itself there",
+      "contactsChecked": "2027-01-01"
     },
     {
       "name": "Gotham City Kitties",
