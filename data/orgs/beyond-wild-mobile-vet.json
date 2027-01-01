@@ -1,0 +1,94 @@
+{
+  "id": "beyond-wild-mobile-vet",
+  "name": "Beyond Wild Mobile Vet",
+  "aka": [],
+  "parent_org": null,
+  "org_types": [],
+  "animals": [
+    "bird-companion",
+    "reptile",
+    "rabbit",
+    "small-mammal",
+    "dog",
+    "cat"
+  ],
+  "needs": [
+    "exotic-vet"
+  ],
+  "boroughs": [
+    "manhattan",
+    "brooklyn",
+    "queens",
+    "bronx",
+    "staten-island"
+  ],
+  "citywide": true,
+  "outside_nyc": false,
+  "neighborhoods": null,
+  "zips": [],
+  "region_note": null,
+  "phones": [
+    {
+      "value": "9293629363",
+      "display": "(929) 362-9363"
+    }
+  ],
+  "emails": [
+    {
+      "value": "info@beyondwildvet.com"
+    }
+  ],
+  "website": "https://beyondwildvet.com",
+  "intake_urls": [],
+  "social": [],
+  "geo": null,
+  "address": null,
+  "hours": null,
+  "notes": "A mobile, house-call vet in New York City for birds, reptiles, rabbits and other small mammals, dogs and cats. Its own site: \"New York City · At-Home Veterinary Care\", and \"If your pet isn't listed, just ask.\" Appointments are by request on its site, by phone or by email; it gives no opening hours. It is not an emergency hospital: for an emergency, go to an emergency vet. Found by this site's monthly search and checked on its own site on 2027-01-01.",
+  "type_raw": null,
+  "confidence": "High",
+  "status": "active",
+  "status_note": null,
+  "source_urls": [
+    "https://beyondwildvet.com/"
+  ],
+  "last_verified": "2027-01-01",
+  "section": "Discovered — the monthly guide audit’s search for missing resources",
+  "source_files": [
+    "discovery"
+  ],
+  "last_checked": "2027-01-01",
+  "check_status": "ok",
+  "consecutive_failures": 0,
+  "change_log": [
+    {
+      "date": "2027-01-01",
+      "field": "record",
+      "from": null,
+      "to": "added",
+      "evidence_url": "https://beyondwildvet.com",
+      "source": "monthly-discovery",
+      "note": "Listed on the monthly guide audit’s search for missing resources."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "contacts",
+      "from": null,
+      "to": "9293629363, info@beyondwildvet.com",
+      "evidence_url": "https://beyondwildvet.com/",
+      "source": "monthly-discovery",
+      "note": "Read from the organization’s own site when it was found. Not confirmed by a person."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "confidence",
+      "from": "Low",
+      "to": "High",
+      "evidence_url": "https://beyondwildvet.com/",
+      "source": "manual",
+      "note": "Found by the monthly guide audit's search for missing resources and checked on its own site: the phone and email are its own tel: and mailto: links."
+    }
+  ],
+  "privacy_hold": false,
+  "community": null
+}

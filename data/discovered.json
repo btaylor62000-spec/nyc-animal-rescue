@@ -3138,6 +3138,80 @@
         "adoption",
         "foster"
       ]
+    },
+    {
+      "name": "Beyond Wild Mobile Vet",
+      "website": "https://beyondwildvet.com",
+      "source": "the monthly guide audit’s search for missing resources",
+      "sourceUrl": "https://beyondwildvet.com",
+      "firstSeen": "2027-01-01",
+      "contactsChecked": "2027-01-01",
+      "phones": [
+        "9293629363"
+      ],
+      "emails": [
+        "info@beyondwildvet.com"
+      ],
+      "contactsFrom": "https://beyondwildvet.com/",
+      "publish": true,
+      "publishedOn": "2027-01-01",
+      "citywide": true,
+      "boroughs": [
+        "manhattan",
+        "brooklyn",
+        "queens",
+        "bronx",
+        "staten-island"
+      ],
+      "checkedBy": "Read on its own site on 2027-01-01.",
+      "animals": [
+        "bird-companion",
+        "reptile",
+        "rabbit",
+        "small-mammal",
+        "dog",
+        "cat"
+      ],
+      "needs": [
+        "exotic-vet"
+      ]
+    },
+    {
+      "name": "NJ House Call Vet",
+      "website": "https://njhousecallvet.com",
+      "source": "the monthly guide audit’s search for missing resources",
+      "sourceUrl": "https://njhousecallvet.com",
+      "firstSeen": "2027-01-01",
+      "contactsChecked": "2027-01-01",
+      "phones": [
+        "8622451391"
+      ],
+      "emails": [
+        "njhousecallvet@gmail.com"
+      ],
+      "contactsFrom": "https://njhousecallvet.com/",
+      "publish": true,
+      "publishedOn": "2027-01-01",
+      "citywide": true,
+      "boroughs": [
+        "manhattan",
+        "brooklyn",
+        "queens",
+        "bronx",
+        "staten-island"
+      ],
+      "checkedBy": "Read on its own site on 2027-01-01.",
+      "animals": [
+        "dog",
+        "cat",
+        "bird-companion",
+        "reptile",
+        "rabbit",
+        "small-mammal"
+      ],
+      "needs": [
+        "exotic-vet"
+      ]
     }
   ]
 }

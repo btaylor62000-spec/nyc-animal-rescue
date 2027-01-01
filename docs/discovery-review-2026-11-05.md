@@ -300,3 +300,12 @@ animals there and flying them to adopters in the US and Canada. Nothing on
 its pages says it takes in animals from the city or helps New Yorkers with
 one. Left unpublished for the same reason as the out-of-city rescues above.
 Contact page: contact@gwarp.org, Instagram @gwarp.official.
+
+### 2027-01-01: the January guide audit's "Possibly missing" list
+
+Each read on its own site on 2027-01-01 with the checker's user agent.
+
+- **Beyond Wild Mobile Vet** (beyondwildvet.com): listed. A New York City house-call vet for birds, reptiles, small mammals, dogs and cats; phone and email from its own links.
+- **NJ House Call Vet** (njhousecallvet.com): listed. Based in New Jersey, but its home page names its service area as "New York City: Manhattan, the Bronx, Brooklyn, Staten Island and Queens". Dogs, cats and exotics.
+- **Brixies Rescue, Inc.** (brixiesrescueinc.net): not listed. Its own site's only address is a mailing address in Cincinnati, Ohio, and its adoptable dogs are mostly shown in Kentucky with transport. Directories place it in the Bronx, but its own site does not say it serves the city.
+- **Earth Angels Canine Rescue**: not listed. Neither earthangelsnyc.org nor earthangelsnyc.com resolves, its Petfinder page refuses automated readers, and directories disagree on its phone number. Nothing could be confirmed. Next month's audit looks again.

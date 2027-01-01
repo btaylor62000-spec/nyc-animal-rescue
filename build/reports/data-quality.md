@@ -4,7 +4,7 @@ Generated 2027-01-01 from the source workbooks and the wildlife guide.
 
 ## Totals
 
-- **522** organizations after de-duplication
+- **524** organizations after de-duplication
 - **93** duplicate clusters merged
 - **26** guide pages generated
 - **20** entries flagged as not currently active
@@ -17,14 +17,14 @@ Generated 2027-01-01 from the source workbooks and the wildlife guide.
 
 | Animal | Organizations |
 | --- | ---: |
-| cat | 339 |
-| dog | 332 |
-| rabbit | 47 |
-| bird-companion | 45 |
-| reptile | 42 |
+| cat | 341 |
+| dog | 334 |
+| rabbit | 49 |
+| bird-companion | 47 |
+| reptile | 44 |
+| small-mammal | 43 |
 | wildlife | 42 |
 | farm | 41 |
-| small-mammal | 41 |
 | bird-wild | 31 |
 | amphibian | 22 |
 | fish | 21 |
@@ -67,9 +67,9 @@ Generated 2027-01-01 from the source workbooks and the wildlife guide.
 | domestic-violence | 11 |
 | pet-loss | 9 |
 | neonatal | 7 |
+| exotic-vet | 7 |
 | trap-bank | 5 |
 | retrovirus | 5 |
-| exotic-vet | 5 |
 | working-cat | 2 |
 | poison-control | 2 |
 
@@ -77,25 +77,25 @@ Generated 2027-01-01 from the source workbooks and the wildlife guide.
 
 | Borough | Organizations |
 | --- | ---: |
-| brooklyn | 283 |
-| queens | 242 |
-| manhattan | 239 |
-| staten-island | 210 |
-| bronx | 208 |
+| brooklyn | 285 |
+| queens | 244 |
+| manhattan | 241 |
+| staten-island | 212 |
+| bronx | 210 |
 
 ### By confidence
 
 | Confidence | Organizations |
 | --- | ---: |
 | Medium | 255 |
-| High | 216 |
+| High | 218 |
 | Low | 51 |
 
 ### By operating status
 
 | Status | Organizations |
 | --- | ---: |
-| active | 502 |
+| active | 504 |
 | retired | 13 |
 | hiatus | 3 |
 | relocated | 3 |
